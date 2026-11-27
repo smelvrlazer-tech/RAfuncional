@@ -142,7 +142,7 @@
   min-width: 0;
 }
 
-/* Celular: marca e Sair numa linha, abas logo abaixo com o traço da aba atual. */
+/* Celular: marca e Sair no cabeçalho; navegação principal fixa no rodapé. */
 .lateral {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

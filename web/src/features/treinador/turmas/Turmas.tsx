@@ -74,9 +74,24 @@ export function Turmas() {
   const [desativar, setDesativar] = useState<Desativar | null>(null)
   const [enviando, setEnviando] = useState<string | null>(null)
   const [erroDialogo, setErroDialogo] = useState<string | null>(null)
+  const [diasAbertos, setDiasAbertos] = useState<Set<number> | null>(null)
 
   const turmas = dados ?? []
-  const semTurma = ORDEM_DIAS.filter((d) => !turmas.some((t) => t.dia_semana === d))
+  const diasComTurma = ORDEM_DIAS.filter((d) => turmas.some((t) => t.dia_semana === d))
+  const semTurma = ORDEM_DIAS.filter((d) => !diasComTurma.includes(d))
+  const hojeSemana = diaDaSemana(chaveDiaSP(new Date()))
+  // No celular, abre o dia atual; se não houver turma hoje, abre o primeiro dia com horário.
+  const diaInicial = (diasComTurma as readonly number[]).includes(hojeSemana) ? hojeSemana : diasComTurma[0]
+  const diasAbertosAtuais = diasAbertos ?? new Set(diaInicial === undefined ? [] : [diaInicial])
+
+  function alternarDia(dia: number) {
+    setDiasAbertos((atuais) => {
+      const proximos = new Set(atuais ?? (diaInicial === undefined ? [] : [diaInicial]))
+      if (proximos.has(dia)) proximos.delete(dia)
+      else proximos.add(dia)
+      return proximos
+    })
+  }
 
   async function salvo(mensagem: string, rel?: RelatorioTurma) {
     setForm(null)
@@ -211,26 +226,34 @@ export function Turmas() {
           </div>
         ) : (
           <div className="grade-dias">
-            {ORDEM_DIAS.filter((d) => !semTurma.includes(d)).map((d) => (
-              <section key={d} className="dia-turmas" aria-labelledby={`dia-${d}`}>
-                <h2 className="dia-turmas__titulo" id={`dia-${d}`}>{DIAS_SEMANA[d]}</h2>
-                <ul className="turmas">
-                  {turmas.filter((t) => t.dia_semana === d).map((t) => (
-                    <li key={t.id} className={`turma ${t.ativa ? '' : 'turma--inativa'}`}>
-                      <span className="turma__hora">{formatarHoraTurma(t.hora_inicio)}</span>
-                      <div className="turma__info">
-                        <p className="turma__nome">{t.nome}</p>
-                        <p className="turma__meta">
-                          {t.duracao_min} min · {t.vagas} vagas
-                          {!t.ativa && <Chip tom="cancelada">Inativa</Chip>}
-                        </p>
-                      </div>
-                      {acoes(t)}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {diasComTurma.map((d) => {
+              const doDia = turmas.filter((t) => t.dia_semana === d)
+              const aberto = diasAbertosAtuais.has(d)
+              return (
+                <section key={d} className="dia-turmas" aria-labelledby={`dia-${d}`}>
+                  <button type="button" className="dia-turmas__cabecalho" aria-expanded={aberto}
+                    aria-controls={`turmas-dia-${d}`} onClick={() => alternarDia(d)}>
+                    <span className="dia-turmas__titulo" id={`dia-${d}`}>{DIAS_SEMANA[d]}</span>
+                    <span className="dia-turmas__contagem">{doDia.length} {doDia.length === 1 ? 'turma' : 'turmas'}</span>
+                  </button>
+                  <ul id={`turmas-dia-${d}`} className="turmas" hidden={!aberto}>
+                    {doDia.map((t) => (
+                      <li key={t.id} className={`turma ${t.ativa ? '' : 'turma--inativa'}`}>
+                        <span className="turma__hora">{formatarHoraTurma(t.hora_inicio)}</span>
+                        <div className="turma__info">
+                          <p className="turma__nome">{t.nome}</p>
+                          <p className="turma__meta">
+                            {t.duracao_min} min · {t.vagas} vagas
+                            {!t.ativa && <Chip tom="cancelada">Inativa</Chip>}
+                          </p>
+                        </div>
+                        {acoes(t)}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )
+            })}
           </div>
         )}
         {semTurma.length > 0 && (

@@ -113,7 +113,7 @@ export function Alunos() {
                 ))}
               </div>
             </div>
-            <div className="tabela-rolagem" tabIndex={0} role="region" aria-label="Lista de alunos (role para o lado)">
+            <div className="tabela-rolagem alunos-tabela" tabIndex={0} role="region" aria-label="Lista de alunos (role para o lado)">
               <table className="tabela">
                 <caption className="sr-only">Alunos cadastrados, com telefone, aulas no mês e situação</caption>
                 <thead>
@@ -160,6 +160,49 @@ export function Alunos() {
                 </tbody>
               </table>
             </div>
+            <ul className="alunos-cards" aria-label="Alunos em cartões">
+              {visiveis.length === 0 ? (
+                <li className="alunos-cards__vazio">Nenhum aluno encontrado.</li>
+              ) : visiveis.map((a) => (
+                <li key={a.id}>
+                  <article className={`aluno-card ${a.ativo ? '' : 'aluno-card--inativo'}`}>
+                    <header className="aluno-card__cabecalho">
+                      <Avatar nome={a.nome} foto={a.foto_url} className="avatar--mini" />
+                      <div className="aluno-card__identidade">
+                        <strong className="aluno-card__nome">{a.nome}</strong>
+                        {a.telefone
+                          ? <a className="aluno-card__telefone" href={`tel:${a.telefone.replace(/[^\d+]/g, '')}`}>{a.telefone}</a>
+                          : <span className="aluno-card__telefone aluno-card__telefone--vazio">Telefone não informado</span>}
+                      </div>
+                      {a.ativo ? <span className="situacao-ativo">Ativo</span> : <Chip tom="cancelada">Inativo</Chip>}
+                    </header>
+                    <div className="aluno-card__dados">
+                      <div className="aluno-card__aulas">
+                        <span className="aluno-card__rotulo">Aulas em {nomeDoMes(hoje)}</span>
+                        <strong>{aulasMes.dados ? (aulasMes.dados.get(a.id) ?? 0) : '–'}</strong>
+                      </div>
+                      <label className="aluno-card__plano">
+                        <span className="aluno-card__rotulo">Plano</span>
+                        <select className="campo__entrada plano-select" value={a.plano_aulas_semana ?? ''}
+                          aria-label={`Plano de ${a.nome}`} onChange={(e) => void mudarPlano(a, e.target.value)}>
+                          <option value="">Sem plano</option>
+                          {[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>{n}x por semana</option>)}
+                        </select>
+                      </label>
+                    </div>
+                    <div className="aluno-card__acoes">
+                      <Botao variante="texto" onClick={() => setAlvoSenha(a)} aria-label={`Nova senha para ${a.nome}`}>
+                        Nova senha
+                      </Botao>
+                      <Botao variante="texto" onClick={() => { setErroDialogo(null); setAlvo(a) }}
+                        aria-label={`${a.ativo ? 'Desativar' : 'Reativar'} ${a.nome}`}>
+                        {a.ativo ? 'Desativar' : 'Reativar'}
+                      </Botao>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
           </EstadoLista>
         </section>
 

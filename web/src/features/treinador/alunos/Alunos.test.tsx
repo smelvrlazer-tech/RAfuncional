@@ -12,8 +12,8 @@ vi.mock('../../../lib/supabase', async () => {
 })
 
 const ALUNOS = [
-  { id: 'a', nome: 'Ana Souza', telefone: '(11) 98888-1111', papel: 'aluno', ativo: true },
-  { id: 'b', nome: 'Bruno Lima', telefone: null, papel: 'aluno', ativo: false },
+  { id: 'a', nome: 'Ana Souza', telefone: '(11) 98888-1111', papel: 'aluno', ativo: true, plano_aulas_semana: 5 },
+  { id: 'b', nome: 'Bruno Lima', telefone: null, papel: 'aluno', ativo: false, plano_aulas_semana: 2 },
 ]
 const CONVITES = [
   { id: 'c1', codigo: 'ABCDEF123456', nome_previsto: 'Maria', status: 'pendente', expira_em: '2099-01-01T00:00:00Z', criado_em: '2026-09-20T12:00:00Z', perfis: null },
@@ -41,6 +41,17 @@ describe('Alunos', () => {
     expect(h.estado.chamadas.find((c) => c.tabela === 'perfis')!.args('eq')).toEqual(['papel', 'aluno'])
   })
 
+  it('oferece fichas mobile com telefone, frequência, plano e ações do aluno', async () => {
+    render(<Alunos />)
+    const cards = await screen.findByRole('list', { name: 'Alunos em cartões' })
+    expect(within(cards).getByText('Ana Souza')).toBeInTheDocument()
+    expect(within(cards).getByRole('link', { name: '(11) 98888-1111' })).toHaveAttribute('href', 'tel:11988881111')
+    expect(within(cards).getByLabelText('Plano de Ana Souza')).toHaveValue('5')
+    expect(within(cards).getByRole('button', { name: 'Nova senha para Ana Souza' })).toBeInTheDocument()
+    expect(within(cards).getByRole('button', { name: 'Desativar Ana Souza' })).toBeInTheDocument()
+    expect(within(cards).getByText('Ativo')).toBeInTheDocument()
+  })
+
   it('gera convite: link com a origem do app e WhatsApp com mensagem pronta', async () => {
     h.estado.rpc.mockResolvedValue({ data: { codigo: 'A1B2C3D4E5F6' }, error: null })
     render(<Alunos />)
@@ -59,7 +70,8 @@ describe('Alunos', () => {
   it('desativar aluno: confirma avisando que os check-ins futuros não são cancelados e chama a RPC', async () => {
     h.estado.rpc.mockResolvedValue({ data: { id: 'a', ativo: false }, error: null })
     render(<Alunos />)
-    await userEvent.click(await screen.findByRole('button', { name: 'Desativar Ana Souza' }))
+    const tabela = await screen.findByRole('table')
+    await userEvent.click(within(tabela).getByRole('button', { name: 'Desativar Ana Souza' }))
     const dialogo = screen.getByRole('dialog', { name: 'Desativar Ana Souza?' })
     expect(dialogo).toHaveAccessibleDescription(/não são cancelados automaticamente/)
     await userEvent.click(within(dialogo).getByRole('button', { name: 'Desativar aluno' }))

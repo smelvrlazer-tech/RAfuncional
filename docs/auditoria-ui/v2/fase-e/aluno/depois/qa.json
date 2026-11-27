@@ -1,0 +1,295 @@
+{
+  "rotulo": "depois",
+  "papel": "aluno",
+  "telas": {
+    "375-inicio": {
+      "altura": 1065,
+      "blocos": 6,
+      "interativos": 7,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20,
+        29,
+        30,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "375-agenda": {
+      "altura": 812,
+      "blocos": 2,
+      "interativos": 18,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        28,
+        29
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "375-aulas": {
+      "altura": 1580,
+      "blocos": 3,
+      "interativos": 4,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20,
+        28,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "375-avisos": {
+      "altura": 828,
+      "blocos": 0,
+      "interativos": 8,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "375-perfil": {
+      "altura": 1535,
+      "blocos": 4,
+      "interativos": 13,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        18,
+        20,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "375-detalhe": {
+      "altura": 812,
+      "blocos": 3,
+      "interativos": 2,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "768-inicio": {
+      "altura": 1047,
+      "blocos": 6,
+      "interativos": 7,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20,
+        29,
+        31,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "768-agenda": {
+      "altura": 1024,
+      "blocos": 2,
+      "interativos": 18,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        28,
+        29
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "768-aulas": {
+      "altura": 1556,
+      "blocos": 3,
+      "interativos": 4,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20,
+        28,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "768-avisos": {
+      "altura": 1024,
+      "blocos": 0,
+      "interativos": 8,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "768-perfil": {
+      "altura": 1496,
+      "blocos": 4,
+      "interativos": 13,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        18,
+        20,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "768-detalhe": {
+      "altura": 1048,
+      "blocos": 3,
+      "interativos": 2,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "1440-inicio": {
+      "altura": 900,
+      "blocos": 6,
+      "interativos": 7,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20,
+        29,
+        38,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "1440-agenda": {
+      "altura": 900,
+      "blocos": 5,
+      "interativos": 18,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20,
+        28,
+        29,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "1440-aulas": {
+      "altura": 1231,
+      "blocos": 3,
+      "interativos": 4,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20,
+        28,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "1440-avisos": {
+      "altura": 900,
+      "blocos": 0,
+      "interativos": 8,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "1440-perfil": {
+      "altura": 1228,
+      "blocos": 4,
+      "interativos": 13,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        18,
+        20,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    },
+    "1440-detalhe": {
+      "altura": 900,
+      "blocos": 3,
+      "interativos": 2,
+      "tamanhosFonte": [
+        13,
+        14,
+        16,
+        20,
+        40
+      ],
+      "rolagemLateral": false,
+      "axe": []
+    }
+  },
+  "perf": {
+    "inicio": {
+      "fcpMs": 1096,
+      "lcpMs": 4436,
+      "cls": 0,
+      "kbTransferidos": 149,
+      "requisicoes": 11,
+      "conteudoUtilMs": 3585
+    },
+    "agenda": {
+      "fcpMs": 1048,
+      "lcpMs": 3088,
+      "cls": 0,
+      "kbTransferidos": 78,
+      "requisicoes": 17,
+      "conteudoUtilMs": 3303
+    },
+    "aulas": {
+      "fcpMs": 544,
+      "lcpMs": 2096,
+      "cls": 0,
+      "kbTransferidos": 58,
+      "requisicoes": 21,
+      "conteudoUtilMs": 1566
+    }
+  }
+}

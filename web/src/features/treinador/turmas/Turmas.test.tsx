@@ -30,6 +30,28 @@ describe('Turmas', () => {
     expect(screen.getByText(/Sem turmas: Terça-feira/)).toBeInTheDocument()
   })
 
+  it('agrupa por dia e permite recolher/expandir sem perder as ações das turmas', async () => {
+    h.estado.responder = (c) => ({
+      data: c.tabela === 'turmas' ? [TURMA, { ...TURMA, id: 't2', nome: 'Funcional Tarde', dia_semana: 2 }] : [],
+      error: null,
+      count: 8,
+    })
+    render(<Turmas />)
+
+    const segunda = await screen.findByRole('region', { name: 'Segunda-feira' })
+    const terca = screen.getByRole('region', { name: 'Terça-feira' })
+    const botaoSegunda = within(segunda).getByRole('button', { name: /Segunda-feira/ })
+    expect(botaoSegunda).toHaveAttribute('aria-expanded', 'true')
+    const botaoTerca = within(terca).getByRole('button', { name: /Terça-feira/ })
+    expect(botaoTerca).toHaveAttribute('aria-expanded', 'false')
+    expect(within(terca).getByText('Funcional Tarde')).not.toBeVisible()
+
+    await userEvent.click(botaoTerca)
+    expect(botaoTerca).toHaveAttribute('aria-expanded', 'true')
+    expect(within(terca).getByText('Funcional Tarde')).toBeVisible()
+    expect(within(terca).getByRole('button', { name: /Editar Funcional Tarde/ })).toBeInTheDocument()
+  })
+
   it('turma inativa (a exceção) é marcada em texto e oferece Reativar', async () => {
     h.estado.responder = (c) => ({ data: c.tabela === 'turmas' ? [{ ...TURMA, ativa: false }] : [], error: null, count: 0 })
     render(<Turmas />)

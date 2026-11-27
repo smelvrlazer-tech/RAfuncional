@@ -1,0 +1,355 @@
+/*
+ * RA Funcional — refinamento visual final
+ * Camada exclusivamente visual. Não altera rotas, dados, regras, formulários ou ações.
+ * Tokens e identidades continuam centralizados em tokens.css.
+ */
+
+:where(button, a, input, select, textarea) { -webkit-tap-highlight-color: transparent; }
+:where(.cartao, .metrica, .aula, .dia-treino, .aluno-card, .cartao-sessao, .notificacao) {
+  transition: border-color var(--rapido) ease, background-color var(--rapido) ease, box-shadow var(--rapido) ease;
+}
+
+/* Estrutura comum */
+.painel__conteudo,
+.app-aluno__conteudo { min-width: 0; }
+.tela-treinador { gap: clamp(16px, 2.2vw, 24px); }
+.controle { row-gap: 14px; }
+.controle__titulo,
+.titulo-aba__titulo { letter-spacing: -0.01em; }
+.cartao__titulo { letter-spacing: -0.015em; }
+.botao { font-weight: 650; }
+.campo__entrada { border-radius: var(--raio-g); }
+
+/* Treinador — navegação de seis destinos, sempre acessível no celular. */
+@media (max-width: 899px) {
+  .lateral {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: 10px;
+  }
+  .lateral__marca { min-height: 42px; }
+  .lateral__nav {
+    padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px));
+    background: var(--cor-papel);
+    border-top: 1px solid var(--cor-linha);
+    box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.18);
+  }
+  .lateral__nav ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    max-width: 720px;
+  }
+  .lateral__item {
+    min-width: 0;
+    min-height: 58px;
+    padding: 6px 1px 5px;
+    gap: 3px;
+    font-size: clamp(0.61rem, 2.15vw, 0.72rem);
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .lateral__item svg { width: 19px; height: 19px; }
+  .lateral__item.active {
+    color: var(--cor-acento);
+    background: var(--cor-superficie-2);
+  }
+  .lateral__item.active::after { left: 32%; right: 32%; height: 2px; }
+  .painel__conteudo {
+    padding: 18px 16px calc(94px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 359px) {
+  .lateral__item { font-size: 0.58rem; }
+  .lateral__item svg { width: 17px; height: 17px; }
+  .lateral__sair.botao--texto { padding-inline: 4px; }
+}
+@media (min-width: 900px) {
+  .painel { grid-template-columns: 224px minmax(0, 1fr); gap: 0; }
+  .lateral {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 28px 16px 24px;
+    background: var(--cor-papel);
+    border-right: 1px solid var(--cor-linha);
+  }
+  .lateral__marca { padding-inline: 8px; }
+  .lateral__nav ul { gap: 5px; }
+  .lateral__item { min-height: 48px; padding: 10px 12px; font-size: 0.94rem; }
+  .lateral__item.active { background: var(--cor-superficie-2); color: var(--cor-acento); }
+  .painel__conteudo { max-width: 1480px; padding: 36px clamp(28px, 4vw, 64px) 56px; }
+}
+
+/* Início do treinador */
+.tela-inicio-treinador { gap: 18px; }
+.inicio-treinador__capa {
+  min-height: 168px;
+  align-items: end;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.inicio-treinador__capa .controle__texto { display: flex; align-items: center; gap: 14px; }
+.inicio-treinador__capa .controle__titulo { font-size: clamp(2rem, 4vw, 3rem); }
+.inicio-treinador__capa .controle__lado { gap: 10px; }
+.metricas--quatro {
+  border: 1px solid var(--cor-linha);
+  border-radius: 12px;
+  background: var(--cor-superficie);
+  box-shadow: 0 8px 24px rgba(15,20,20,.035);
+}
+.metricas--quatro > .metrica { min-height: 112px; padding: 16px; }
+.metricas--quatro .metrica__numero { font-size: clamp(2rem, 3vw, 2.55rem); }
+.metricas--quatro .metrica__apoio { line-height: 1.4; }
+.inicio-treinador__grade { grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr); gap: 16px; }
+.inicio-treinador__grade .cartao { border-radius: 12px; padding: 18px; }
+.inicio-treinador__lado { gap: 16px; }
+.turmas-hoje__item {
+  display: grid;
+  grid-template-columns: 64px minmax(0,1fr) auto;
+  grid-template-areas: 'hora texto status' 'hora texto acao';
+  align-items: center;
+  gap: 5px 12px;
+  padding: 14px 0;
+}
+.turmas-hoje__hora { grid-area: hora; width: auto; font-size: 1.9rem; }
+.turmas-hoje__texto { grid-area: texto; }
+.turmas-hoje__item > .chip { grid-area: status; justify-self: end; }
+.turmas-hoje__item > .botao { grid-area: acao; justify-self: end; min-height: 38px; }
+.semana-barras { gap: 10px; }
+.semana-barras__coluna { max-width: 64px; height: 104px; border-radius: 6px; }
+.semana-barras__preenchido { border-radius: 6px 6px 0 0; }
+.frequencia-estudio { gap: 16px; }
+.frequencia-estudio > .cartao { border-radius: 12px; padding: 18px; }
+@media (max-width: 899px) {
+  .inicio-treinador__capa { min-height: 150px; }
+  .inicio-treinador__capa .controle__texto { gap: 10px; }
+  .inicio-treinador__capa .controle__titulo { font-size: 2.2rem; }
+  .metricas--quatro > .metrica { min-height: 104px; padding: 13px; }
+  .inicio-treinador__grade { grid-template-columns: minmax(0,1fr); }
+  .inicio-treinador__grade .cartao { padding: 16px; }
+  .turmas-hoje__item { grid-template-columns: 58px minmax(0,1fr) auto; gap: 5px 9px; }
+  .turmas-hoje__hora { font-size: 1.7rem; }
+  .turmas-hoje__item > .chip { font-size: .7rem; }
+  .turmas-hoje__item > .botao { min-height: 40px; }
+  .semana-barras__coluna { height: 82px; }
+}
+@media (max-width: 390px) {
+  .turmas-hoje__item { grid-template-columns: 54px minmax(0,1fr); grid-template-areas: 'hora texto' 'hora status' 'hora acao'; }
+  .turmas-hoje__item > .chip,
+  .turmas-hoje__item > .botao { justify-self: start; }
+}
+
+/* Chamada e detalhe de sessão */
+.placar { gap: clamp(18px, 3vw, 36px); }
+.placar > div { min-width: 68px; }
+.placar dd { font-size: 2rem; }
+.grade-aulas { gap: 16px; }
+.aula { border-radius: 12px; overflow: hidden; }
+.aula__corpo { padding: 14px 16px 16px; }
+.aula__hora { font-size: 2.15rem; }
+.aula__listas { gap: 14px; }
+.lista-sessao { border-radius: 12px; padding: 18px; }
+.lista-sessao__item { min-height: 58px; gap: 12px; }
+.presenca__opcao { min-height: 40px; border-radius: 7px; }
+@media (max-width: 599px) {
+  .controle { gap: 12px; }
+  .controle__lado { justify-content: flex-start; }
+  .navegar-dia { max-width: 100%; }
+  .navegar-dia__atalhos { flex: 1; justify-content: center; }
+  .navegar-dia__atalho { padding-inline: 10px; }
+  .placar { justify-content: space-between; gap: 10px; }
+  .placar dd { font-size: 1.8rem; }
+  .grade-aulas { grid-template-columns: minmax(0,1fr); }
+  .aula__hora { font-size: 2rem; }
+  .lista-sessao__item { flex-wrap: wrap; }
+  .presenca { flex: 1 0 100%; margin-left: 42px; }
+}
+
+/* Turmas e treinos */
+.grade-dias { gap: 14px; }
+.dia-turmas { border-radius: 12px; overflow: hidden; }
+.dia-turmas__cabecalho { min-height: 58px; padding: 0 16px; }
+.turmas { border-radius: 0; box-shadow: none; }
+.turma { padding: 14px 16px; }
+.turma__hora { font-size: 1.85rem; }
+.semana-treinos { gap: 12px; }
+.dia-treino {
+  min-height: 142px;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--cor-linha);
+}
+.dia-treino[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--cor-acento), 0 0 0 1px var(--cor-linha); }
+.dia-treino__dia strong { font-size: 1.85rem; }
+@media (max-width: 599px) {
+  .dia-treino { min-height: 92px; grid-template-columns: 58px minmax(0,1fr); }
+  .dia-treino__cadastrar, .dia-treino > .chip { grid-column: 2; justify-self: start; }
+}
+
+/* Gestão de alunos */
+.alunos-grade { gap: 16px; }
+.alunos-grade > .cartao { border-radius: 12px; padding: 18px; }
+.alunos-cards { gap: 12px; }
+.aluno-card { border: 1px solid var(--cor-linha); border-radius: 12px; padding: 14px; background: var(--cor-superficie); }
+.aluno-card__cabecalho { gap: 12px; }
+.aluno-card__nome { font-size: 1rem; }
+.aluno-card__dados { padding-top: 12px; }
+.aluno-card__acoes { padding-top: 8px; }
+.filtro-alunos { gap: 12px; }
+.abas-alunos { border-radius: 10px; }
+@media (min-width: 900px) {
+  .alunos-grade { grid-template-columns: minmax(0, 1fr); }
+  .alunos-cards { display: none; }
+}
+
+/* Perfil compartilhado dos dois papéis */
+.perfil-cartao { border-radius: 12px; padding: 20px; }
+.perfil-cartao__topo { gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--cor-linha); }
+.perfil-cartao__nome { font-size: 1.1rem; }
+.grupo-cartoes { border-radius: 12px; overflow: hidden; }
+.grupo-cartoes > .cartao { padding: 18px; }
+.grupo-cartoes > .cartao + .cartao { border-top: 1px solid var(--cor-linha); }
+.instalar { gap: 10px; }
+.seguranca > summary { border-radius: 12px; }
+
+/* Aluno — navegação inferior, agenda e cartões de reserva. */
+@media (max-width: 899px) {
+  .app-aluno__topo {
+    position: relative;
+    z-index: 5;
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: 12px;
+  }
+  .nav-inferior {
+    z-index: 1100;
+    padding: 5px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -10px 26px rgba(0,0,0,.18);
+    backdrop-filter: blur(14px);
+  }
+  .nav-inferior__item { min-height: 58px; padding-top: 8px; font-size: .73rem; }
+  .nav-inferior__item svg { width: 21px; height: 21px; }
+  .nav-inferior__espaco { height: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .app-aluno__conteudo { padding-bottom: 8px; }
+}
+@media (min-width: 900px) {
+  .app-aluno { grid-template-columns: 224px minmax(0,1fr); }
+  .app-aluno > .nav-inferior { padding: 28px 16px; border-right: 1px solid var(--cor-linha); }
+  .app-aluno__conteudo { padding: 38px clamp(28px,4vw,64px) 56px; }
+  .nav-inferior__item { min-height: 48px; }
+}
+.tela--inicio { gap: 20px; }
+.tela--inicio > .seu-mes { border-radius: 12px; padding: 18px; }
+.seu-mes__grade { margin-top: 12px; }
+.seu-mes__grade > div { gap: 4px; }
+.seu-mes .metrica__numero { font-size: clamp(1.9rem, 4vw, 2.4rem); }
+.hero-aula { border-radius: 12px; padding: 18px; }
+.hero-aula__quando { font-size: clamp(2.25rem, 8vw, 2.8rem); }
+.dia-agenda { gap: 12px; }
+.cartao-sessao { border-radius: 12px; padding: 14px 15px; }
+.cartao-sessao__link { column-gap: 12px; }
+.cartao-sessao__hora { font-size: 1.8rem; }
+.cartao-sessao__nome { font-size: 1rem; }
+.cartao-sessao .barra-vagas { border-radius: 999px; }
+.seletor-dias__lista { gap: 6px; }
+.dia { border-radius: 10px; }
+.tela--agenda .agenda__lista { gap: 16px; }
+.tela--minhas-aulas { gap: 18px; }
+.tela--minhas-aulas .segmentado { border-radius: 10px; }
+.frequencia, .desempenho { border-radius: 12px; padding: 18px; }
+.notificacoes { border-radius: 12px; overflow: hidden; }
+.notificacao { min-height: 88px; padding: 15px 16px; }
+.notificacao__titulo { font-size: 1rem; }
+.notificacao__texto { line-height: 1.45; }
+.sino { width: 44px; height: 44px; border-radius: 50%; }
+
+/* Acesso: marca e formulário com largura controlada e foco no primeiro passo. */
+.acesso__corpo { padding: clamp(24px, 5vw, 56px); }
+.acesso__conteudo { width: min(100%, 440px); }
+.acesso__cabeca { margin-bottom: 24px; }
+.acesso__titulo { letter-spacing: -0.01em; }
+.acesso .formulario { gap: 16px; }
+.acesso .botao--largo { min-height: 52px; }
+
+/* Tablet e desktop: densidade equilibrada e cartões em colunas quando há espaço. */
+@media (min-width: 900px) {
+  .tela-inicio-treinador .metricas--quatro { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .tela-inicio-treinador .inicio-treinador__grade { grid-template-columns: minmax(0,1.35fr) minmax(320px,.85fr); }
+  .tela--inicio { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; }
+  .tela--inicio > .inicio__capa,
+  .tela--inicio > .seu-mes,
+  .tela--inicio > .dia-agenda,
+  .tela--inicio > .nota-coach { grid-column: 1 / -1; }
+  .tela--inicio > .dia-agenda { display: grid; grid-template-columns: minmax(0,1fr); }
+  .tela--minhas-aulas { max-width: 980px; }
+  .tela--minhas-aulas .desempenho { margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.cartao, .metrica, .aula, .dia-treino, .aluno-card, .cartao-sessao, .notificacao) { transition: none; }
+}
+
+/* ---- Complementos da implementação (27/11/2026) ---- */
+/* Treinador, celular: a navegação de seis destinos fica de fato fixa no rodapé. */
+@media (max-width: 899px) {
+  .lateral__nav {
+    position: fixed;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
+  .lateral { border-bottom: 0; }
+}
+
+/* Turmas: faixa do dia (botão que recolhe/expande) no padrão dos cartões. */
+.dia-turmas { background: var(--cor-superficie); box-shadow: var(--sombra-cartao); gap: 0; }
+.dia-turmas__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--cor-tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dia-turmas__cabecalho .dia-turmas__titulo { font-family: var(--fonte-texto); font-weight: 700; font-size: var(--t-texto); }
+.dia-turmas__contagem {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-papel-escuro);
+  color: var(--cor-texto-suave);
+  font-size: var(--t-legenda);
+  font-weight: 600;
+}
+.dia-turmas__cabecalho::after { content: '+'; font-size: var(--t-destaque); font-weight: 400; line-height: 1; color: var(--cor-texto-suave); }
+.dia-turmas__cabecalho[aria-expanded='true']::after { content: '\2212'; }
+.dia-turmas__cabecalho[aria-expanded='true'] { border-bottom: 1px solid var(--cor-linha); }
+.dia-turmas__cabecalho:hover { background: var(--cor-superficie-2); }
+
+/* Alunos: fichas no celular, tabela no computador (as duas têm as mesmas ações). */
+.alunos-cards { display: grid; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 899px) {
+  .alunos-tabela { display: none; }
+}
+@media (min-width: 900px) {
+  .alunos-cards { display: none; }
+}
+.aluno-card__cabecalho { display: flex; align-items: center; }
+.aluno-card__identidade { display: grid; min-width: 0; flex: 1; }
+.aluno-card__nome { overflow-wrap: anywhere; }
+.aluno-card__telefone { font-size: var(--t-pequeno); color: var(--cor-acento-texto); }
+.aluno-card__telefone--vazio { color: var(--cor-texto-suave); }
+.aluno-card__dados { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--espaco-3); align-items: end; }
+.aluno-card__aulas, .aluno-card__plano { display: grid; gap: 4px; }
+.aluno-card__rotulo { font-size: var(--t-legenda); color: var(--cor-texto-suave); font-weight: 600; }
+.aluno-card__aulas strong { font-family: var(--fonte-numeros); font-size: var(--t-numero); line-height: 1; }
+.aluno-card__acoes { display: flex; justify-content: space-between; margin-top: var(--espaco-3); border-top: 1px solid var(--cor-linha); }
+.alunos-cards__vazio { padding: var(--espaco-4); color: var(--cor-texto-suave); }
+.tabela a.tabela__tel-movel { margin-left: 10px; }
