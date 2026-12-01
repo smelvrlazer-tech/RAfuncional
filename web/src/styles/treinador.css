@@ -852,6 +852,7 @@
   transition: box-shadow var(--rapido) var(--curva-saida), transform var(--rapido) var(--curva-saida);
 }
 .resumo-semana__topo { display: flex; align-items: center; gap: var(--espaco-4); margin-bottom: var(--espaco-3); }
+.resumo-semana__topo > div { min-width: 0; }
 .resumo-semana__numero { font-family: var(--fonte-numeros); font-size: var(--t-numero); line-height: 1; }
 .resumo-semana__numero span { font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--cor-texto-suave); font-weight: 400; }
 .metricas--cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
