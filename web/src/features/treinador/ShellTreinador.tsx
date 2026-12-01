@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { precarregarCapas } from '../../lib/precarga'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthContext'
-import { Botao } from '../../components/Basicos'
+import { Avatar, Botao } from '../../components/Basicos'
 import { Icone, type NomeIcone } from '../../components/Icone'
 import { Logo } from '../../components/Logo'
 
@@ -56,14 +56,24 @@ export function ShellTreinador() {
             })}
           </ul>
         </nav>
-        <Botao
-          variante="texto"
-          className="lateral__sair"
-          carregando={saindo}
-          onClick={() => { setSaindo(true); void sair() }}
-        >
-          <Icone nome="sair" /> Sair
-        </Botao>
+        <div className="lateral__rodape">
+          <p className="lateral__motivacao"><Icone nome="relogio" tamanho={16} /> Disciplina gera resultados!</p>
+          <Link to="/treinador/perfil" className="lateral__treinador">
+            <Avatar nome={perfil?.nome ?? ''} foto={perfil?.foto_url} />
+            <span>
+              <strong>{perfil?.nome ?? ''}</strong>
+              <small>Personal Trainer</small>
+            </span>
+          </Link>
+          <Botao
+            variante="texto"
+            className="lateral__sair"
+            carregando={saindo}
+            onClick={() => { setSaindo(true); void sair() }}
+          >
+            <Icone nome="sair" /> Sair
+          </Botao>
+        </div>
       </header>
       <main className="painel__conteudo">
         <Outlet />

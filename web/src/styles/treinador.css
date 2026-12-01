@@ -194,6 +194,9 @@
   color: var(--cor-texto-suave);
   font-size: var(--t-pequeno);
 }
+/* O rodapé (foto do treinador + frase) só existe no computador — no celular, só o Sair importa. */
+.lateral__rodape { display: contents; }
+.lateral__motivacao, .lateral__treinador { display: none; }
 
 /* ------------------------------------------------------------ cabeçalho das telas */
 .controle {
@@ -747,9 +750,40 @@
     font-size: var(--t-texto);
   }
   .lateral__item:hover { background: var(--cor-papel-escuro); }
-  .lateral__item.active { background: var(--cor-superficie-2); color: var(--cor-acento); box-shadow: inset 3px 0 0 var(--cor-acento); }
+  .lateral__item.active {
+    background: var(--cor-acento);
+    color: var(--cor-sobre-acento);
+    font-weight: 700;
+    box-shadow: none;
+  }
+  .lateral__item.active svg { color: var(--cor-sobre-acento); }
   .lateral__item.active::after { display: none; }
-  .lateral__sair.botao--texto { margin-top: auto; align-self: flex-start; }
+  .lateral__motivacao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 10px 12px;
+    border-radius: var(--raio-m);
+    background: var(--cor-superficie-2);
+    color: var(--cor-texto-suave);
+    font-size: var(--t-legenda);
+    font-weight: 600;
+  }
+  .lateral__motivacao svg { color: var(--cor-acento-texto); flex: none; }
+  .lateral__treinador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--raio-m);
+    color: inherit;
+    text-decoration: none;
+  }
+  .lateral__treinador:hover { background: var(--cor-papel-escuro); }
+  .lateral__treinador strong { display: block; font-size: var(--t-pequeno); font-weight: 650; }
+  .lateral__treinador small { color: var(--cor-texto-suave); font-size: var(--t-legenda); }
+  .lateral__sair.botao--texto { align-self: flex-start; }
 
   .controle { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--espaco-6); }
   .controle__lado { justify-content: flex-end; }
