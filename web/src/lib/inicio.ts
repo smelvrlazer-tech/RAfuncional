@@ -1,8 +1,10 @@
 import { supabase } from './supabase'
+import { ehTemaValido, type Tema } from './tema'
 
 export interface InfoEstudio {
   treinador_nome: string | null
   treinador_foto_url: string | null
+  tema: Tema
 }
 
 export interface MeuPainel {
@@ -29,7 +31,17 @@ export async function buscarEstudio(): Promise<InfoEstudio> {
   const { data, error } = await supabase.rpc('info_estudio')
   if (error) throw error
   const d = (data ?? {}) as Partial<InfoEstudio>
-  return { treinador_nome: d.treinador_nome ?? null, treinador_foto_url: d.treinador_foto_url ?? null }
+  return {
+    treinador_nome: d.treinador_nome ?? null,
+    treinador_foto_url: d.treinador_foto_url ?? null,
+    tema: ehTemaValido(d.tema) ? d.tema : 'ciano',
+  }
+}
+
+/** Só o treinador pode chamar (a RPC valida de novo no banco). Vale para todos os aparelhos. */
+export async function definirTemaEstudio(tema: Tema): Promise<void> {
+  const { error } = await supabase.rpc('treinador_definir_tema', { p_tema: tema })
+  if (error) throw error
 }
 
 export async function buscarMeuPainel(): Promise<MeuPainel> {

@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
+import { buscarEstudio } from '../lib/inicio'
 import { supabase } from '../lib/supabase'
+import { sincronizarTemaDoEstudio } from '../lib/tema'
 import type { Perfil } from '../lib/tipos'
 
 export interface EstadoAuth {
@@ -73,6 +75,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     void carregarPerfil(usuarioId)
   }, [usuarioId, carregarPerfil])
+
+  // Tema é do estúdio (quem troca é o treinador, no Perfil) — sincroniza ao entrar.
+  // Sem isso o cache local (de uma visita anterior) poderia ficar desatualizado.
+  useEffect(() => {
+    if (!usuarioId) return
+    let vivo = true
+    buscarEstudio().then((info) => { if (vivo) sincronizarTemaDoEstudio(info.tema) }).catch(() => { /* mantém o cache local */ })
+    return () => { vivo = false }
+  }, [usuarioId])
 
   const recarregarPerfil = useCallback(async () => {
     if (usuarioId) await carregarPerfil(usuarioId)
