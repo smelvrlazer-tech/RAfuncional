@@ -5,7 +5,7 @@ import { useSyncExternalStore } from 'react'
  * para todo mundo (ver `treinador_definir_tema` e `info_estudio` em supabase/migrations/0021_tema_estudio.sql).
  * Guardamos uma cópia em localStorage só como cache para a primeira pintura (evita flash de cor
  * errada antes do app confirmar com o servidor em `sincronizarTemaDoEstudio`).
- * Em desenvolvimento, `?tema=` e o botão "Identidade" ainda deixam comparar lado a lado sem mexer no servidor.
+ * Em desenvolvimento, `?tema=lima`/`?tema=ciano` na URL ainda deixam comparar sem mexer no servidor.
  */
 export type Tema = 'lima' | 'ciano'
 
