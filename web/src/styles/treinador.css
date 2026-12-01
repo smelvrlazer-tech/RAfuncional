@@ -834,6 +834,7 @@
   position: relative;
   display: grid;
   gap: 2px;
+  min-width: 0;
   padding: 14px;
   border-radius: var(--raio-g);
   background: var(--cor-superficie);
@@ -858,6 +859,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   min-height: var(--alvo-toque);
   padding: 12px 14px;
   border-radius: var(--raio-g);
@@ -869,6 +871,7 @@
 }
 .acoes-rapidas__item:hover { background: var(--cor-superficie-2); }
 .acoes-rapidas__item svg { color: var(--cor-acento-texto); flex: none; }
+.acoes-rapidas__item span { min-width: 0; }
 @media (min-width: 900px) {
   .acoes-rapidas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
