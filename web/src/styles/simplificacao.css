@@ -129,10 +129,14 @@
 .barras-sem__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; align-items: end; }
 .barras-sem__item { display: grid; justify-items: center; gap: 4px; min-width: 0; }
 .barras-sem__valor { font-family: var(--fonte-numeros); font-size: var(--t-destaque); line-height: 1; font-variant-numeric: tabular-nums; }
-.barras-sem__coluna { position: relative; width: 100%; max-width: 40px; height: 96px; border-radius: var(--raio-p); background: var(--cor-superficie-2); box-shadow: inset 0 0 0 1px var(--cor-linha); display: flex; align-items: flex-end; }
-.barras-sem__preenchido { display: block; width: 100%; background: var(--cor-acento-texto); border-radius: var(--raio-p) var(--raio-p) 0 0; min-height: 0; }
+/* padding-top reserva respiro: a barra e a linha de meta nunca colam no número acima, mesmo quando o valor bate no topo da escala. */
+.barras-sem__coluna { position: relative; width: 100%; max-width: 40px; height: 96px; padding-top: 14px; border-radius: var(--raio-p); background: var(--cor-superficie-2); box-shadow: inset 0 0 0 1px var(--cor-linha); display: flex; align-items: flex-end; }
+.barras-sem__preenchido { display: block; width: 100%; background: var(--cor-acento-texto); border-radius: var(--raio-p) var(--raio-p) 0 0; min-height: 0; transition: height var(--medio) var(--curva-saida); }
 .barras-sem__item--atual .barras-sem__preenchido { background: var(--cor-acento); box-shadow: inset 0 0 0 1px var(--cor-acento-texto); }
-.barras-sem__marco { position: absolute; left: -3px; right: -3px; height: 0; border-top: 2px dashed var(--cor-tinta); }
+.barras-sem__marco { position: absolute; left: -3px; right: -3px; height: 0; border-top: 2px dashed var(--cor-tinta); transition: bottom var(--medio) var(--curva-saida); }
+@media (prefers-reduced-motion: reduce) {
+  .barras-sem__preenchido, .barras-sem__marco { transition: none; }
+}
 .barras-sem__rotulo { font-size: var(--t-legenda); color: var(--cor-texto-suave); white-space: nowrap; }
 .barras-sem__item--atual .barras-sem__rotulo { color: var(--cor-tinta); font-weight: 650; }
 .barras-sem__legenda { display: flex; align-items: center; gap: 8px; font-size: var(--t-legenda); color: var(--cor-texto-suave); }

@@ -1066,13 +1066,16 @@
     border-top: 1px solid var(--cor-linha);
   }
 
-  /* Minhas aulas: lista e frequência lado a lado. */
+  /* Minhas aulas: lista principal e cartões de desempenho lado a lado (cada lado é seu próprio
+     bloco, não dois-em-dois por ordem do DOM — senão a lista acaba caindo na coluna estreita). */
   .tela--minhas-aulas {
     grid-template-columns: minmax(0, 1fr) 340px;
     column-gap: 32px;
     align-items: start;
   }
   .tela--minhas-aulas > .titulo-aba { grid-column: 1 / -1; }
+  .tela--minhas-aulas > .minhas-aulas__principal { grid-column: 1; }
+  .tela--minhas-aulas > .minhas-aulas__lateral { grid-column: 2; }
 
   /* Telas de leitura (perfil, notificações) e a página avulsa da aula: largura confortável. */
   .app-aluno__conteudo > .tela:not(.tela--agenda):not(.tela--minhas-aulas),
@@ -1198,7 +1201,8 @@
 .desempenho__meta-linha { display: flex; justify-content: space-between; gap: 12px; font-size: var(--t-pequeno); }
 .anel { width: 84px; height: 84px; flex: none; }
 .anel__fundo { fill: none; stroke: var(--cor-marca); stroke-width: 8; }
-.anel__valor { fill: none; stroke: var(--cor-acento); stroke-width: 8; stroke-linecap: round; }
+.anel__valor { fill: none; stroke: var(--cor-acento); stroke-width: 8; stroke-linecap: round; transition: stroke-dasharray var(--medio) var(--curva-saida); }
+@media (prefers-reduced-motion: reduce) { .anel__valor { transition: none; } }
 .anel__texto { fill: var(--cor-tinta); font-family: var(--fonte-numeros); font-size: 22px; }
 @media (min-width: 900px) {
   .tela--inicio { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }

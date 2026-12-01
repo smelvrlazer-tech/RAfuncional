@@ -257,6 +257,9 @@
 .tela--agenda .agenda__lista { gap: 16px; }
 .tela--minhas-aulas { gap: 18px; }
 .tela--minhas-aulas .segmentado { border-radius: 10px; }
+/* No celular estes blocos só agrupam (a pilha continua igual); no computador viram as duas
+   colunas (ver telas.css, >=900px). */
+.minhas-aulas__principal, .minhas-aulas__lateral { display: grid; gap: inherit; }
 .frequencia, .desempenho { border-radius: 12px; padding: 18px; }
 .notificacoes { border-radius: 12px; overflow: hidden; }
 .notificacao { min-height: 88px; padding: 15px 16px; }
