@@ -16,12 +16,14 @@ const TOPO = 10
 const BASE = 96
 
 /** Gráfico de linha/área em SVG (sem dependência). Cada ponto tem seu valor lido por texto, não só pelo desenho. */
-export function GraficoLinha({ pontos, maximo, legenda, sufixo = '' }: {
+export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie }: {
   pontos: PontoLinha[]
   maximo: number
   legenda: string
   /** Texto após o número (ex.: "%"). */
   sufixo?: string
+  /** Quando dado, mostra uma legenda (bolinha + nome) acima do gráfico. */
+  nomeSerie?: string
 }) {
   if (pontos.length === 0) {
     return <p className="grafico-linha__vazio">Ainda não há dados nesse período.</p>
@@ -41,6 +43,9 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '' }: {
 
   return (
     <figure className="grafico-linha">
+      {nomeSerie && (
+        <p className="grafico-linha__legenda"><span className="grafico-linha__amostra" aria-hidden="true" /> {nomeSerie}</p>
+      )}
       <svg className="grafico-linha__svg" role="img" aria-label={legenda} viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="none">
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
           <line key={f} className="grafico-linha__grade" x1={0} x2={LARGURA} y1={BASE - f * (BASE - TOPO)} y2={BASE - f * (BASE - TOPO)} />
@@ -49,7 +54,9 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '' }: {
         <path className="grafico-linha__traco" d={linha} />
         {coords.map((c) => (
           <circle key={c.ponto.rotulo} className={`grafico-linha__ponto ${c.ponto.atual ? 'grafico-linha__ponto--atual' : ''}`}
-            cx={c.x} cy={c.y} r={c.ponto.atual ? 4.5 : 3} />
+            cx={c.x} cy={c.y} r={c.ponto.atual ? 4.5 : 3}>
+            <title>{c.ponto.texto}</title>
+          </circle>
         ))}
       </svg>
       <ul className="grafico-linha__rotulos" aria-hidden="true">

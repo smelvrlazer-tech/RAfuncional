@@ -16,11 +16,25 @@ describe('GraficoLinha', () => {
       />,
     )
     expect(screen.getByRole('img', { name: 'Ocupação por semana' })).toBeInTheDocument()
-    expect(screen.getByText('Semana de 09/11: 75% (semana atual)')).toBeInTheDocument()
+    expect(screen.getAllByText('Semana de 09/11: 75% (semana atual)').length).toBeGreaterThan(0)
   })
 
   it('sem pontos, mostra um estado vazio em vez de um SVG vazio', () => {
     render(<GraficoLinha legenda="Ocupação por semana" maximo={100} pontos={[]} />)
     expect(screen.getByText(/ainda não há dados/i)).toBeInTheDocument()
+  })
+
+  it('com nomeSerie, mostra uma legenda; cada ponto tem um tooltip nativo com o texto completo', () => {
+    const { container } = render(
+      <GraficoLinha
+        legenda="Ocupação por semana"
+        nomeSerie="Ocupação"
+        maximo={100}
+        sufixo="%"
+        pontos={[{ rotulo: '02/11', valor: 50, texto: 'Semana de 02/11: 50%' }]}
+      />,
+    )
+    expect(screen.getByText('Ocupação')).toBeInTheDocument()
+    expect(container.querySelector('circle title')?.textContent).toBe('Semana de 02/11: 50%')
   })
 })

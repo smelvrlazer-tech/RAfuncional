@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import type { EstadoMock } from '../../../test/supabaseMock'
 import { FrequenciaEstudio } from './FrequenciaEstudio'
@@ -26,9 +27,22 @@ describe('FrequenciaEstudio', () => {
     render(<MemoryRouter><FrequenciaEstudio /></MemoryRouter>)
     expect(await screen.findByRole('heading', { name: 'Frequência do estúdio' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Ocupação por semana, em porcentagem' })).toBeInTheDocument()
-    expect(screen.getByText('Semana de 09/11: 75% de ocupação, 45 de 60 vagas em 6 aulas (semana atual)')).toBeInTheDocument()
+    expect(screen.getAllByText('Semana de 09/11: 75% de ocupação, 45 de 60 vagas em 6 aulas (semana atual)').length).toBeGreaterThan(0)
     expect(screen.getByText('Bruno Lima')).toBeInTheDocument()
     expect(screen.getByText(/3 faltas em 30 dias · sem aula há 20 dias/)).toBeInTheDocument()
+  })
+
+  it('troca o período e busca de novo com o número de semanas escolhido', async () => {
+    h.estado.rpc.mockImplementation(async (nome) => nome === 'treinador_estudio_semanal'
+      ? { data: SEMANAS, error: null }
+      : { data: [], error: null })
+    render(<MemoryRouter><FrequenciaEstudio /></MemoryRouter>)
+    await screen.findByRole('heading', { name: 'Frequência do estúdio' })
+
+    await userEvent.selectOptions(screen.getByLabelText('Período'), '12')
+
+    const chamadas = h.estado.rpc.mock.calls.filter((c) => c[0] === 'treinador_estudio_semanal')
+    expect(chamadas.at(-1)?.[1]).toEqual({ p_semanas: 12 })
   })
 
   it('some em silêncio se a consulta ainda não existe no banco', async () => {

@@ -12,14 +12,22 @@ const MOTIVO: Record<AlunoEmAtencao['motivo'], (a: AlunoEmAtencao) => string> = 
   faltas_e_afastado: (a) => `${a.faltas_30d} faltas em 30 dias · sem aula há ${a.dias_sem_aula} dias`,
 }
 
-/** "Frequência do estúdio" (ocupação das últimas 8 semanas) e "Precisa de atenção". Cada bloco some se a consulta falhar ou vier vazia. */
+const PERIODOS = [4, 8, 12] as const
+
+/** "Frequência do estúdio" (ocupação das últimas semanas, período ajustável) e "Precisa de atenção". Cada bloco some se a consulta falhar ou vier vazia. */
 export function FrequenciaEstudio() {
+  const [periodo, setPeriodo] = useState<typeof PERIODOS[number]>(8)
   const [semanas, setSemanas] = useState<SemanaEstudio[] | null>(null)
   const [atencao, setAtencao] = useState<AlunoEmAtencao[] | null>(null)
 
   useEffect(() => {
     let vivo = true
-    buscarEstudioSemanal(8).then((s) => { if (vivo) setSemanas(s) }).catch(() => { if (vivo) setSemanas([]) })
+    buscarEstudioSemanal(periodo).then((s) => { if (vivo) setSemanas(s) }).catch(() => { if (vivo) setSemanas([]) })
+    return () => { vivo = false }
+  }, [periodo])
+
+  useEffect(() => {
+    let vivo = true
     buscarAlunosAtencao().then((a) => { if (vivo) setAtencao(a) }).catch(() => { if (vivo) setAtencao([]) })
     return () => { vivo = false }
   }, [])
@@ -32,10 +40,19 @@ export function FrequenciaEstudio() {
     <div className="frequencia-estudio">
       {serie && (
         <section className="cartao" aria-labelledby="titulo-freq-estudio">
-          <h2 className="cartao__titulo" id="titulo-freq-estudio">Frequência do estúdio</h2>
+          <div className="frequencia-estudio__cabeca">
+            <h2 className="cartao__titulo" id="titulo-freq-estudio">Frequência do estúdio</h2>
+            <label className="frequencia-estudio__periodo">
+              <span className="sr-only">Período</span>
+              <select value={periodo} onChange={(e) => setPeriodo(Number(e.target.value) as typeof PERIODOS[number])}>
+                {PERIODOS.map((p) => <option key={p} value={p}>{p} semanas</option>)}
+              </select>
+            </label>
+          </div>
           <p className="desempenho__apoio">Ocupação das aulas encerradas, por semana (confirmados sobre vagas, em %).</p>
           <GraficoLinha
             legenda="Ocupação por semana, em porcentagem"
+            nomeSerie="Ocupação"
             maximo={100}
             sufixo="%"
             pontos={serie.map((s, i) => ({
