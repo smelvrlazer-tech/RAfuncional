@@ -821,9 +821,30 @@
 .cartao-metrica__apoio { font-size: var(--t-legenda); color: var(--cor-texto-suave); line-height: 1.4; }
 .inicio-treinador__grade { display: grid; gap: var(--espaco-4); }
 .inicio-treinador__lado { display: grid; gap: var(--espaco-4); align-content: start; }
-.turmas-hoje { display: grid; }
-.turmas-hoje__item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--cor-linha); }
-.turmas-hoje__item:last-child { border-bottom: 0; }
+/* Linha do tempo: um traço vertical ligando os pontos, alinhado com o fim da coluna da hora. */
+.turmas-hoje { display: grid; position: relative; }
+.turmas-hoje::before {
+  content: '';
+  position: absolute;
+  left: calc(4.25rem - 1px);
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: var(--cor-linha);
+}
+.turmas-hoje__item { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; }
+.turmas-hoje__item::before {
+  content: '';
+  position: absolute;
+  left: calc(4.25rem - 5px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  border: 2px solid var(--cor-acento-texto);
+}
 .turmas-hoje__hora { width: 4.25rem; font-family: var(--fonte-numeros); font-size: var(--t-numero); line-height: 1; font-variant-numeric: tabular-nums; }
 .turmas-hoje__texto { flex: 1 1 140px; min-width: 0; display: grid; }
 .turmas-hoje__nome { font-weight: 600; }
