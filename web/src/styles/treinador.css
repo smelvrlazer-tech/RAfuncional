@@ -795,8 +795,30 @@
 
 /* ------------------------------------------------------------ início do treinador */
 .inicio-treinador__ola { display: flex; align-items: center; gap: 14px; }
-.metricas--quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.metricas--quatro .metrica__numero span { font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--cor-texto-suave); }
+.metricas--cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cartao-metrica {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 14px;
+  border-radius: var(--raio-g);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-cartao);
+}
+.cartao-metrica__icone {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 6px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-info-fundo);
+  color: var(--cor-acento-texto);
+}
+.cartao-metrica__rotulo { font-size: var(--t-pequeno); color: var(--cor-texto-suave); }
+.cartao-metrica__numero { font-family: var(--fonte-numeros); font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; }
+.cartao-metrica__numero span { font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--cor-texto-suave); }
+.cartao-metrica__apoio { font-size: var(--t-legenda); color: var(--cor-texto-suave); line-height: 1.4; }
 .inicio-treinador__grade { display: grid; gap: var(--espaco-4); }
 .inicio-treinador__lado { display: grid; gap: var(--espaco-4); align-content: start; }
 .turmas-hoje { display: grid; }
@@ -814,7 +836,7 @@
 .semana-barras__rotulo { font-size: var(--t-legenda); font-weight: 600; color: var(--cor-texto-suave); }
 .semana-barras__dia--hoje .semana-barras__rotulo { color: var(--cor-acento-texto); }
 @media (min-width: 900px) {
-  .metricas--quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .metricas--cinco { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .inicio-treinador__grade { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
 }
 .inicio-treinador__grade .cartao { display: grid; gap: 12px; align-content: start; }

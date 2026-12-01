@@ -75,3 +75,14 @@ export async function buscarAlunosAtencao(): Promise<AlunoEmAtencao[]> {
   if (error) throw error
   return (data ?? []) as AlunoEmAtencao[]
 }
+
+/** Quantos alunos ativos existem hoje (mesma consulta que a tela Alunos já faz). */
+export async function contarAlunosAtivos(): Promise<number> {
+  const { count, error } = await supabase
+    .from('perfis')
+    .select('id', { count: 'exact', head: true })
+    .eq('papel', 'aluno')
+    .eq('ativo', true)
+  if (error) throw error
+  return count ?? 0
+}

@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../../auth/AuthContext'
 import { Aviso, Avatar, Botao } from '../../../components/Basicos'
+import { CartaoMetrica } from '../../../components/CartaoMetrica'
 import { FrequenciaEstudio } from './FrequenciaEstudio'
 import { Capa } from '../../../components/Capa'
 import { Chip } from '../../../components/Chip'
@@ -15,18 +16,19 @@ import { relatorioMensal } from '../alunos/api'
 import { Anuncio, EstadoLista, type Retorno } from '../comum'
 import { buscarAulasDoDia } from '../painel/api'
 import { useCarga } from '../useCarga'
-import { buscarSemana, buscarTreinoDoDia, contarPresencas } from './api'
+import { buscarSemana, buscarTreinoDoDia, contarAlunosAtivos, contarPresencas } from './api'
 
 async function carregar(hoje: string) {
   const aulas = await buscarAulasDoDia(hoje)
   const ativas = aulas.filter((a) => !a.cancelada)
-  const [semana, presencas, treino, relatorio] = await Promise.all([
+  const [semana, presencas, treino, relatorio, alunosAtivos] = await Promise.all([
     buscarSemana(hoje),
     contarPresencas(ativas.map((a) => a.id)),
     buscarTreinoDoDia(hoje).catch(() => null),
     relatorioMensal(Number(hoje.slice(0, 4)), Number(hoje.slice(5, 7))).catch(() => []),
+    contarAlunosAtivos().catch(() => null),
   ])
-  return { aulas, semana, presencas, treino, relatorio }
+  return { aulas, semana, presencas, treino, relatorio, alunosAtivos }
 }
 
 const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0)
@@ -108,27 +110,22 @@ export function InicioTreinador() {
 
       <EstadoLista carregando={carregando} erro={erro} vazio={false} textoCarregando="Carregando o estúdio…"
         tituloErro="Não foi possível carregar a visão geral" tituloVazio="" onTentar={() => void recarregar()}>
-        <section className="metricas metricas--quatro" aria-label="Números de hoje">
-          <div className="metrica">
-            <p className="metrica__rotulo">Alunos esperados hoje</p>
-            <p className="metrica__numero">{confirmados}<span> / {vagas} vagas</span></p>
-            <p className="metrica__apoio">{pct(confirmados, vagas)}% de ocupação · {ativas.length} {ativas.length === 1 ? 'aula' : 'aulas'}</p>
-          </div>
-          <div className="metrica">
-            <p className="metrica__rotulo">Presenças marcadas</p>
-            <p className="metrica__numero">{dados?.presencas ?? 0}<span> / {confirmados} confirmados</span></p>
-            <p className="metrica__apoio">{pct(dados?.presencas ?? 0, confirmados)}% validados</p>
-          </div>
-          <div className="metrica">
-            <p className="metrica__rotulo">Fila de espera</p>
-            <p className="metrica__numero">{fila}<span> {fila === 1 ? 'aluno aguardando' : 'alunos aguardando'}</span></p>
-            <p className="metrica__apoio">{fila > 0 && maiorFila ? `${maiorFila.turma_nome} ${formatarHora(maiorFila.inicia_em)} tem a maior fila` : 'Nenhuma fila hoje'}</p>
-          </div>
-          <div className="metrica">
-            <p className="metrica__rotulo">Frequência do mês</p>
-            <p className="metrica__numero">{pct(compareceuMes, reservasMes)}<span>%</span></p>
-            <p className="metrica__apoio">{semMarcacao > 0 ? `${semMarcacao} aulas sem presença marcada` : `${compareceuMes} de ${reservasMes} aulas`}</p>
-          </div>
+        <section className="metricas metricas--cinco" aria-label="Números de hoje">
+          <CartaoMetrica icone="pessoas" rotulo="Alunos ativos"
+            numero={dados?.alunosAtivos ?? '–'}
+            apoio="cadastrados e ativos hoje" />
+          <CartaoMetrica icone="calendario" rotulo="Alunos esperados hoje"
+            numero={<>{confirmados}<span> / {vagas} vagas</span></>}
+            apoio={`${pct(confirmados, vagas)}% de ocupação · ${ativas.length} ${ativas.length === 1 ? 'aula' : 'aulas'}`} />
+          <CartaoMetrica icone="check" rotulo="Presenças marcadas"
+            numero={<>{dados?.presencas ?? 0}<span> / {confirmados} confirmados</span></>}
+            apoio={`${pct(dados?.presencas ?? 0, confirmados)}% validados`} />
+          <CartaoMetrica icone="fila" rotulo="Fila de espera"
+            numero={<>{fila}<span> {fila === 1 ? 'aluno aguardando' : 'alunos aguardando'}</span></>}
+            apoio={fila > 0 && maiorFila ? `${maiorFila.turma_nome} ${formatarHora(maiorFila.inicia_em)} tem a maior fila` : 'Nenhuma fila hoje'} />
+          <CartaoMetrica icone="relogio" rotulo="Frequência do mês"
+            numero={<>{pct(compareceuMes, reservasMes)}<span>%</span></>}
+            apoio={semMarcacao > 0 ? `${semMarcacao} aulas sem presença marcada` : `${compareceuMes} de ${reservasMes} aulas`} />
         </section>
 
         <div className="inicio-treinador__grade">
