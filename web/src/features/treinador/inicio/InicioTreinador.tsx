@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../../auth/AuthContext'
 import { Aviso, Avatar, Botao } from '../../../components/Basicos'
 import { CartaoMetrica } from '../../../components/CartaoMetrica'
+import { AcoesRapidas } from './AcoesRapidas'
 import { FrequenciaEstudio } from './FrequenciaEstudio'
 import { Capa } from '../../../components/Capa'
 import { Chip } from '../../../components/Chip'
@@ -102,10 +103,6 @@ export function InicioTreinador() {
             <p className="controle__subtitulo">{rotuloDiaLongo(hoje)}</p>
           </div>
         </div>
-        <div className="controle__lado">
-          <Link to="/treinador/chamada" className="botao botao--contorno">Outros dias</Link>
-          <Link to="/treinador/turmas" className="botao botao--primario">Nova turma</Link>
-        </div>
       </Capa>
 
       <EstadoLista carregando={carregando} erro={erro} vazio={false} textoCarregando="Carregando o estúdio…"
@@ -166,7 +163,6 @@ export function InicioTreinador() {
               ) : (
                 <p className="aula__nada">Nenhum treino cadastrado para hoje.</p>
               )}
-              <Link to="/treinador/treinos" className="botao botao--contorno">{dados?.treino ? 'Editar treino' : 'Cadastrar treino'}</Link>
             </section>
 
             <section className="cartao" aria-labelledby="titulo-aviso">
@@ -182,6 +178,8 @@ export function InicioTreinador() {
             </section>
           </div>
         </div>
+
+        <AcoesRapidas temTreinoHoje={!!dados?.treino} />
 
         <FrequenciaEstudio />
 

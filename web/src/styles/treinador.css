@@ -819,6 +819,25 @@
 .cartao-metrica__numero { font-family: var(--fonte-numeros); font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; }
 .cartao-metrica__numero span { font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--cor-texto-suave); }
 .cartao-metrica__apoio { font-size: var(--t-legenda); color: var(--cor-texto-suave); line-height: 1.4; }
+.acoes-rapidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-3); }
+.acoes-rapidas__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--alvo-toque);
+  padding: 12px 14px;
+  border-radius: var(--raio-g);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-cartao);
+  color: var(--cor-tinta);
+  font-weight: 600;
+  text-decoration: none;
+}
+.acoes-rapidas__item:hover { background: var(--cor-superficie-2); }
+.acoes-rapidas__item svg { color: var(--cor-acento-texto); flex: none; }
+@media (min-width: 900px) {
+  .acoes-rapidas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .inicio-treinador__grade { display: grid; gap: var(--espaco-4); }
 .inicio-treinador__lado { display: grid; gap: var(--espaco-4); align-content: start; }
 /* Linha do tempo: um traço vertical ligando os pontos, alinhado com o fim da coluna da hora. */
