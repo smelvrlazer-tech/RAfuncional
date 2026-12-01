@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BarrasSemanais } from '../../../components/BarrasSemanais'
+import { GraficoLinha } from '../../../components/GraficoLinha'
 import { buscarAlunosAtencao, buscarEstudioSemanal, type AlunoEmAtencao, type SemanaEstudio } from './api'
 
 const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`
@@ -34,11 +34,11 @@ export function FrequenciaEstudio() {
         <section className="cartao" aria-labelledby="titulo-freq-estudio">
           <h2 className="cartao__titulo" id="titulo-freq-estudio">Frequência do estúdio</h2>
           <p className="desempenho__apoio">Ocupação das aulas encerradas, por semana (confirmados sobre vagas, em %).</p>
-          <BarrasSemanais
+          <GraficoLinha
             legenda="Ocupação por semana, em porcentagem"
             maximo={100}
             sufixo="%"
-            barras={serie.map((s, i) => ({
+            pontos={serie.map((s, i) => ({
               rotulo: dm(s.semana_inicio),
               valor: pct(s.confirmados, s.vagas),
               atual: i === serie.length - 1,
