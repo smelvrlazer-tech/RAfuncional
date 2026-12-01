@@ -130,9 +130,10 @@
 .grafico-linha__amostra { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--cor-acento-texto); }
 .grafico-linha__vazio { color: var(--cor-texto-suave); font-size: var(--t-pequeno); }
 .grafico-linha__svg { width: 100%; height: 120px; overflow: visible; }
-.grafico-linha__grade { stroke: var(--cor-linha); stroke-width: 1; }
+.grafico-linha__grade { stroke: var(--cor-linha-forte); stroke-width: 1; opacity: 0.6; }
+.grafico-linha__eixo { fill: var(--cor-texto-suave); font-size: 9px; font-family: var(--fonte-texto); }
 .grafico-linha__area { fill: var(--cor-info-fundo); stroke: none; }
-.grafico-linha__traco { fill: none; stroke: var(--cor-acento-texto); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafico-linha__traco { fill: none; stroke: var(--cor-acento-texto); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .grafico-linha__ponto { fill: var(--cor-superficie); stroke: var(--cor-acento-texto); stroke-width: 2; }
 .grafico-linha__ponto--atual { fill: var(--cor-acento); stroke: var(--cor-acento-texto); }
 .grafico-linha__rotulos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; text-align: center; }
@@ -158,7 +159,7 @@
 .barras-sem__traco { display: inline-block; width: 18px; border-top: 2px dashed var(--cor-tinta); }
 .evolucao { display: grid; gap: var(--espaco-2); margin-top: var(--espaco-4); padding-top: var(--espaco-3); border-top: 1px solid var(--cor-linha); }
 .evolucao__titulo { font-family: var(--fonte-texto); font-size: var(--t-pequeno); font-weight: 650; letter-spacing: 0; }
-.frequencia-estudio { display: grid; gap: var(--espaco-4); grid-template-columns: minmax(0, 1fr); }
+.frequencia-estudio { display: grid; gap: var(--espaco-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
 .frequencia-estudio__cabeca { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); flex-wrap: wrap; }
 .frequencia-estudio__periodo select {
   min-height: var(--alvo-toque);

@@ -848,6 +848,8 @@
    não um painel arredondado boiando dentro de uma página clara — por isso não há padding/raio/
    fundo no wrapper interno, só nas superfícies (cartões) dentro dele. */
 .painel__conteudo:has(.tela-inicio-treinador) {
+  --cor-marca: #171a18;
+  --cor-marca-2: #202421;
   --cor-papel: #080a09;
   --cor-papel-escuro: #0d0f0e;
   --cor-superficie: #171a18;
@@ -857,35 +859,59 @@
   --cor-tinta: #f5f7f5;
   --cor-texto-suave: #a5ada7;
   --cor-texto-invertido: #0f1414;
+  --cor-texto-invertido-suave: #a5ada7;
+  /* Texto/ícone na cor de ação precisa ser o próprio ciano aqui (no claro é uma versão escurecida
+     pra contrastar com fundo branco; sobre fundo escuro isso ficaria quase invisível). */
+  --cor-acento-texto: var(--cor-acento);
+  --cor-foco: var(--cor-acento);
+  --brilho-foco: 0 0 0 3px rgba(88, 224, 232, 0.25), 0 0 0 1.5px var(--cor-acento);
+  --cor-info-fundo: #0b2a2e;
   --cor-sucesso: #77c92f;
   --cor-sucesso-texto: #8fe03a;
   --cor-sucesso-fundo: #1a2a0f;
   --cor-aviso: #f5b82e;
   --cor-aviso-texto: #f5b82e;
   --cor-aviso-fundo: #2c2208;
+  --cor-bloqueio: #4b5563;
+  --cor-bloqueio-texto: #9aa0a6;
+  --cor-bloqueio-fundo: #1f2327;
   --cor-perigo: #ef5350;
   --cor-perigo-texto: #ff7976;
   --cor-perigo-fundo: #2c1413;
   --cor-esqueleto: #202421;
   --cor-esqueleto-brilho: #2a2f2b;
+  --cor-barra: rgba(245, 247, 245, 0.32);
+  --sombra-elevada: 0 16px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--cor-linha);
   --raio-g: 14px;
   --raio-p: 10px;
   background: var(--cor-papel);
   color: var(--cor-tinta);
   color-scheme: dark;
 }
+/* Rede de segurança: o grid pai (sidebar + conteúdo) também escuro, pra não sobrar
+   nenhuma tira clara em volta (ex.: abaixo da sidebar, se ela for mais curta que a página). */
+.painel:has(.tela-inicio-treinador) { background: #080a09; }
 .tela-inicio-treinador__fundo {
   display: grid;
   gap: inherit;
   min-width: 0;
 }
 .tela-inicio-treinador__fundo > * { min-width: 0; }
+/* Borda padrão explícita (#303632) e leve elevação no hover — acabamento pedido pelo Pedro
+   depois de ver a captura: bordas pareciam claras demais, tipo wireframe. */
 .tela-inicio-treinador__fundo .cartao,
 .tela-inicio-treinador__fundo .cartao-metrica,
 .tela-inicio-treinador__fundo .acoes-rapidas__item {
+  box-shadow: 0 0 0 1px #303632;
   transition: box-shadow var(--rapido) var(--curva-saida), transform var(--rapido) var(--curva-saida);
 }
-.resumo-semana__topo { display: flex; align-items: center; gap: var(--espaco-4); margin-bottom: var(--espaco-3); }
+.tela-inicio-treinador__fundo .cartao:hover,
+.tela-inicio-treinador__fundo .cartao-metrica:hover,
+.tela-inicio-treinador__fundo .acoes-rapidas__item:hover {
+  box-shadow: 0 0 0 1px var(--cor-linha-forte), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  transform: translateY(-1px);
+}
+.resumo-semana__topo { display: flex; align-items: center; gap: var(--espaco-4); margin-bottom: var(--espaco-4); }
 .resumo-semana__topo > div { min-width: 0; }
 .resumo-semana__numero { font-family: var(--fonte-numeros); font-size: var(--t-numero); line-height: 1; }
 .resumo-semana__numero span { font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--cor-texto-suave); font-weight: 400; }
@@ -903,17 +929,17 @@
 .cartao-metrica__icone {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-bottom: 6px;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 10px;
   border-radius: var(--raio-pilula);
   background: var(--cor-info-fundo);
   color: var(--cor-acento-texto);
 }
-.cartao-metrica__rotulo { font-size: var(--t-pequeno); color: var(--cor-texto-suave); }
-.cartao-metrica__numero { font-family: var(--fonte-numeros); font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; }
-.cartao-metrica__numero span { font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--cor-texto-suave); }
-.cartao-metrica__apoio { font-size: var(--t-legenda); color: var(--cor-texto-suave); line-height: 1.4; }
+.cartao-metrica__rotulo { font-size: var(--t-pequeno); color: var(--cor-texto-suave); font-weight: 500; }
+.cartao-metrica__numero { font-family: var(--fonte-numeros); font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.05; margin-top: 2px; }
+.cartao-metrica__numero span { font-family: var(--fonte-texto); font-size: var(--t-legenda); color: var(--cor-texto-suave); }
+.cartao-metrica__apoio { margin-top: 4px; font-size: var(--t-legenda); color: var(--cor-texto-suave); line-height: 1.4; }
 .cartao__cabeca { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); flex-wrap: wrap; margin-bottom: var(--espaco-2); }
 .cartao__cabeca .cartao__titulo { margin: 0; }
 .acoes-rapidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-3); }
@@ -970,7 +996,7 @@
 .semana-barras { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-items: end; }
 .semana-barras__dia { display: grid; justify-items: center; gap: 6px; }
 .semana-barras__valor { font-size: var(--t-legenda); color: var(--cor-texto-suave); }
-.semana-barras__coluna { display: flex; align-items: flex-end; width: 100%; max-width: 56px; height: 120px; border-radius: var(--raio-p); background: var(--cor-marca); overflow: hidden; }
+.semana-barras__coluna { display: flex; align-items: flex-end; width: 100%; max-width: 56px; height: 64px; border-radius: var(--raio-p); background: var(--cor-marca); overflow: hidden; }
 .semana-barras__preenchido { display: block; width: 100%; background: var(--cor-acento); }
 .semana-barras__rotulo { font-size: var(--t-legenda); font-weight: 600; color: var(--cor-texto-suave); }
 .semana-barras__dia--hoje .semana-barras__rotulo { color: var(--cor-acento-texto); }

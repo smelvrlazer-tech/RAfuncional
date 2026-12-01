@@ -11,7 +11,8 @@ export interface PontoLinha {
 
 const LARGURA = 320
 const ALTURA = 120
-const MARGEM_X = 12
+const MARGEM_ESQUERDA = 24
+const MARGEM_DIREITA = 10
 const TOPO = 10
 const BASE = 96
 
@@ -30,9 +31,9 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie }
   }
 
   const topo = Math.max(maximo, 1)
-  const passo = pontos.length > 1 ? (LARGURA - MARGEM_X * 2) / (pontos.length - 1) : 0
+  const passo = pontos.length > 1 ? (LARGURA - MARGEM_ESQUERDA - MARGEM_DIREITA) / (pontos.length - 1) : 0
   const coords = pontos.map((p, i) => ({
-    x: MARGEM_X + passo * i,
+    x: MARGEM_ESQUERDA + passo * i,
     y: BASE - Math.min(1, p.valor / topo) * (BASE - TOPO),
     ponto: p,
   }))
@@ -47,8 +48,11 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie }
         <p className="grafico-linha__legenda"><span className="grafico-linha__amostra" aria-hidden="true" /> {nomeSerie}</p>
       )}
       <svg className="grafico-linha__svg" role="img" aria-label={legenda} viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="none">
+        {[0, 0.5, 1].map((f) => (
+          <text key={f} className="grafico-linha__eixo" x={0} y={BASE - f * (BASE - TOPO) - 2}>{Math.round(topo * f)}{sufixo}</text>
+        ))}
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
-          <line key={f} className="grafico-linha__grade" x1={0} x2={LARGURA} y1={BASE - f * (BASE - TOPO)} y2={BASE - f * (BASE - TOPO)} />
+          <line key={f} className="grafico-linha__grade" x1={MARGEM_ESQUERDA} x2={LARGURA} y1={BASE - f * (BASE - TOPO)} y2={BASE - f * (BASE - TOPO)} />
         ))}
         <path className="grafico-linha__area" d={area} />
         <path className="grafico-linha__traco" d={linha} />
