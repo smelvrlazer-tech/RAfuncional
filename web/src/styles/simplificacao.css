@@ -124,6 +124,19 @@
 .aula__link { display: inline-flex; align-items: center; min-height: 44px; }
 .tabela a[href^='tel:'] { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* ---- Gráfico de linha (substitui as barras em FrequenciaEstudio) ---- */
+.grafico-linha { margin: 0; animation: subir var(--medio) var(--curva-saida); }
+.grafico-linha__vazio { color: var(--cor-texto-suave); font-size: var(--t-pequeno); }
+.grafico-linha__svg { width: 100%; height: 120px; overflow: visible; }
+.grafico-linha__grade { stroke: var(--cor-linha); stroke-width: 1; }
+.grafico-linha__area { fill: var(--cor-info-fundo); stroke: none; }
+.grafico-linha__traco { fill: none; stroke: var(--cor-acento-texto); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafico-linha__ponto { fill: var(--cor-superficie); stroke: var(--cor-acento-texto); stroke-width: 2; }
+.grafico-linha__ponto--atual { fill: var(--cor-acento); stroke: var(--cor-acento-texto); }
+.grafico-linha__rotulos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; text-align: center; }
+.grafico-linha__rotulos li { font-size: var(--t-legenda); color: var(--cor-texto-suave); line-height: 1.5; }
+.grafico-linha__rotulos li.grafico-linha__rotulo--atual { font-weight: 650; color: var(--cor-tinta); }
+
 /* ---- Fase B: barras semanais e lista de atenção ---- */
 .barras-sem { margin: 0; display: grid; gap: var(--espaco-2); }
 .barras-sem__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; align-items: end; }

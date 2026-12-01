@@ -1,0 +1,67 @@
+export interface PontoLinha {
+  /** Rótulo curto embaixo do ponto (ex.: "10/11"). */
+  rotulo: string
+  /** Valor do ponto (altura na escala 0–maximo). */
+  valor: number
+  /** Texto lido por leitor de tela. */
+  texto: string
+  /** Ponto mais recente (destaque). */
+  atual?: boolean
+}
+
+const LARGURA = 320
+const ALTURA = 120
+const MARGEM_X = 12
+const TOPO = 10
+const BASE = 96
+
+/** Gráfico de linha/área em SVG (sem dependência). Cada ponto tem seu valor lido por texto, não só pelo desenho. */
+export function GraficoLinha({ pontos, maximo, legenda, sufixo = '' }: {
+  pontos: PontoLinha[]
+  maximo: number
+  legenda: string
+  /** Texto após o número (ex.: "%"). */
+  sufixo?: string
+}) {
+  if (pontos.length === 0) {
+    return <p className="grafico-linha__vazio">Ainda não há dados nesse período.</p>
+  }
+
+  const topo = Math.max(maximo, 1)
+  const passo = pontos.length > 1 ? (LARGURA - MARGEM_X * 2) / (pontos.length - 1) : 0
+  const coords = pontos.map((p, i) => ({
+    x: MARGEM_X + passo * i,
+    y: BASE - Math.min(1, p.valor / topo) * (BASE - TOPO),
+    ponto: p,
+  }))
+  const linha = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x},${c.y}`).join(' ')
+  const primeiro = coords[0]
+  const ultimo = coords[coords.length - 1]
+  const area = primeiro && ultimo ? `${linha} L${ultimo.x},${BASE} L${primeiro.x},${BASE} Z` : linha
+
+  return (
+    <figure className="grafico-linha">
+      <svg className="grafico-linha__svg" role="img" aria-label={legenda} viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="none">
+        {[0, 0.25, 0.5, 0.75, 1].map((f) => (
+          <line key={f} className="grafico-linha__grade" x1={0} x2={LARGURA} y1={BASE - f * (BASE - TOPO)} y2={BASE - f * (BASE - TOPO)} />
+        ))}
+        <path className="grafico-linha__area" d={area} />
+        <path className="grafico-linha__traco" d={linha} />
+        {coords.map((c) => (
+          <circle key={c.ponto.rotulo} className={`grafico-linha__ponto ${c.ponto.atual ? 'grafico-linha__ponto--atual' : ''}`}
+            cx={c.x} cy={c.y} r={c.ponto.atual ? 4.5 : 3} />
+        ))}
+      </svg>
+      <ul className="grafico-linha__rotulos" aria-hidden="true">
+        {pontos.map((p) => (
+          <li key={p.rotulo} className={p.atual ? 'grafico-linha__rotulo--atual' : ''}>
+            {p.valor}{sufixo}<br />{p.rotulo}
+          </li>
+        ))}
+      </ul>
+      <ul className="sr-only">
+        {pontos.map((p) => <li key={p.rotulo}>{p.texto}</li>)}
+      </ul>
+    </figure>
+  )
+}
