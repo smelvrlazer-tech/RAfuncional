@@ -109,7 +109,7 @@ export function InicioTreinador() {
         </div>
       </Capa>
 
-      <div className="tela-inicio-treinador__fundo sup-escura">
+      <div className="tela-inicio-treinador__fundo">
       <EstadoLista carregando={carregando} erro={erro} vazio={false} textoCarregando="Carregando o estúdio…"
         tituloErro="Não foi possível carregar a visão geral" tituloVazio="" onTentar={() => void recarregar()}>
         <section className="metricas metricas--cinco" aria-label="Números de hoje">

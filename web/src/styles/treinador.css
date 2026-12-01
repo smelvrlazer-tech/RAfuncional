@@ -165,6 +165,9 @@
 .lateral__papel { font-size: var(--t-legenda); color: var(--cor-texto-suave); }
 .lateral__nav { grid-column: 1 / -1; }
 .lateral__nav ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* Sidebar na paleta grafite exata pedida pelo Pedro (cor própria, não o --cor-papel genérico
+   da camada escura — assim fica igual em todas as telas do treinador, sem mexer no tokens.css). */
+.lateral.sup-escura { --cor-papel: #111412; --cor-linha: #303632; }
 .lateral__item {
   position: relative;
   display: grid;
@@ -172,6 +175,7 @@
   gap: 2px;
   min-height: 56px;
   padding: 8px 4px;
+  border-radius: 14px;
   color: var(--cor-texto-suave);
   font-weight: 600;
   font-size: var(--t-legenda);
@@ -830,20 +834,50 @@
 /* ------------------------------------------------------------ início do treinador */
 .inicio-treinador__ola { display: flex; align-items: center; gap: 14px; }
 .controle__destaque { color: var(--cor-acento); }
+/* Inter nos títulos desta tela (Bebas Neue fica só nos números grandes, que são a identidade
+   visual de verdade); mesmo padrão já usado em .zona-perigo .cartao__titulo. */
+.tela-inicio-treinador .controle__titulo,
+.tela-inicio-treinador__fundo .cartao__titulo {
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+}
+.tela-inicio-treinador__fundo .cartao__titulo { font-weight: 650; }
 
-/* Conteúdo da tela Hoje na camada escura (só aqui — as outras telas do treinador não mudam);
-   raio um pouco maior nos cartões, pedido na referência, só nesta tela (tokens globais intactos).
-   É um painel com cantos arredondados dentro do espaço de sempre, não uma mudança de fundo da
-   página inteira — mais simples e sem risco de desalinhar com o resto do layout. */
-.tela-inicio-treinador__fundo {
+/* Conteúdo da tela Hoje na paleta escura pedida pelo Pedro (só aqui — as outras telas do
+   treinador não mudam). O fundo escuro é da ÁREA DE CONTEÚDO inteira (:has no .painel__conteudo),
+   não um painel arredondado boiando dentro de uma página clara — por isso não há padding/raio/
+   fundo no wrapper interno, só nas superfícies (cartões) dentro dele. */
+.painel__conteudo:has(.tela-inicio-treinador) {
+  --cor-papel: #080a09;
+  --cor-papel-escuro: #0d0f0e;
+  --cor-superficie: #171a18;
+  --cor-superficie-2: #202421;
+  --cor-linha: #303632;
+  --cor-linha-forte: #4a504c;
+  --cor-tinta: #f5f7f5;
+  --cor-texto-suave: #a5ada7;
+  --cor-texto-invertido: #0f1414;
+  --cor-sucesso: #77c92f;
+  --cor-sucesso-texto: #8fe03a;
+  --cor-sucesso-fundo: #1a2a0f;
+  --cor-aviso: #f5b82e;
+  --cor-aviso-texto: #f5b82e;
+  --cor-aviso-fundo: #2c2208;
+  --cor-perigo: #ef5350;
+  --cor-perigo-texto: #ff7976;
+  --cor-perigo-fundo: #2c1413;
+  --cor-esqueleto: #202421;
+  --cor-esqueleto-brilho: #2a2f2b;
   --raio-g: 14px;
   --raio-p: 10px;
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  color-scheme: dark;
+}
+.tela-inicio-treinador__fundo {
   display: grid;
   gap: inherit;
   min-width: 0;
-  background: var(--cor-papel);
-  border-radius: var(--raio-g);
-  padding: var(--espaco-4);
 }
 .tela-inicio-treinador__fundo > * { min-width: 0; }
 .tela-inicio-treinador__fundo .cartao,
