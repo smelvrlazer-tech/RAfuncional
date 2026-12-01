@@ -829,6 +829,31 @@
 
 /* ------------------------------------------------------------ início do treinador */
 .inicio-treinador__ola { display: flex; align-items: center; gap: 14px; }
+.controle__destaque { color: var(--cor-acento); }
+
+/* Conteúdo da tela Hoje na camada escura (só aqui — as outras telas do treinador não mudam);
+   raio um pouco maior nos cartões, pedido na referência, só nesta tela (tokens globais intactos).
+   É um painel com cantos arredondados dentro do espaço de sempre, não uma mudança de fundo da
+   página inteira — mais simples e sem risco de desalinhar com o resto do layout. */
+.tela-inicio-treinador__fundo {
+  --raio-g: 14px;
+  --raio-p: 10px;
+  display: grid;
+  gap: inherit;
+  min-width: 0;
+  background: var(--cor-papel);
+  border-radius: var(--raio-g);
+  padding: var(--espaco-4);
+}
+.tela-inicio-treinador__fundo > * { min-width: 0; }
+.tela-inicio-treinador__fundo .cartao,
+.tela-inicio-treinador__fundo .cartao-metrica,
+.tela-inicio-treinador__fundo .acoes-rapidas__item {
+  transition: box-shadow var(--rapido) var(--curva-saida), transform var(--rapido) var(--curva-saida);
+}
+.resumo-semana__topo { display: flex; align-items: center; gap: var(--espaco-4); margin-bottom: var(--espaco-3); }
+.resumo-semana__numero { font-family: var(--fonte-numeros); font-size: var(--t-numero); line-height: 1; }
+.resumo-semana__numero span { font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--cor-texto-suave); font-weight: 400; }
 .metricas--cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cartao-metrica {
   position: relative;
@@ -854,6 +879,8 @@
 .cartao-metrica__numero { font-family: var(--fonte-numeros); font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; }
 .cartao-metrica__numero span { font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--cor-texto-suave); }
 .cartao-metrica__apoio { font-size: var(--t-legenda); color: var(--cor-texto-suave); line-height: 1.4; }
+.cartao__cabeca { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); flex-wrap: wrap; margin-bottom: var(--espaco-2); }
+.cartao__cabeca .cartao__titulo { margin: 0; }
 .acoes-rapidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-3); }
 .acoes-rapidas__item {
   display: flex;

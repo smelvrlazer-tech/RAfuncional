@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../../auth/AuthContext'
+import { AnelProgresso } from '../../../components/AnelProgresso'
 import { Aviso, Avatar, Botao } from '../../../components/Basicos'
 import { CartaoMetrica } from '../../../components/CartaoMetrica'
 import { AcoesRapidas } from './AcoesRapidas'
@@ -69,6 +70,9 @@ export function InicioTreinador() {
     }
     return mapa
   }, [dados?.semana])
+  const semanaConf = dias.reduce((n, d) => n + (porDia.get(d.chave)?.conf ?? 0), 0)
+  const semanaVagas = dias.reduce((n, d) => n + (porDia.get(d.chave)?.vagas ?? 0), 0)
+  const diasComAula = dias.filter((d) => (porDia.get(d.chave)?.vagas ?? 0) > 0).length
 
   async function enviar(e: FormEvent) {
     e.preventDefault()
@@ -98,13 +102,14 @@ export function InicioTreinador() {
             <span className="sr-only">Meu perfil e foto</span>
           </Link>
           <div>
-            <p className="controle__sobre">Visão geral do estúdio</p>
-            <h1 className="controle__titulo">Olá, {primeiroNome || 'treinador'}</h1>
+            <p className="controle__sobre">Aqui está o resumo da sua operação</p>
+            <h1 className="controle__titulo">Olá, <span className="controle__destaque">{primeiroNome || 'treinador'}</span></h1>
             <p className="controle__subtitulo">{rotuloDiaLongo(hoje)}</p>
           </div>
         </div>
       </Capa>
 
+      <div className="tela-inicio-treinador__fundo sup-escura">
       <EstadoLista carregando={carregando} erro={erro} vazio={false} textoCarregando="Carregando o estúdio…"
         tituloErro="Não foi possível carregar a visão geral" tituloVazio="" onTentar={() => void recarregar()}>
         <section className="metricas metricas--cinco" aria-label="Números de hoje">
@@ -121,13 +126,16 @@ export function InicioTreinador() {
             numero={<>{fila}<span> {fila === 1 ? 'aluno aguardando' : 'alunos aguardando'}</span></>}
             apoio={fila > 0 && maiorFila ? `${maiorFila.turma_nome} ${formatarHora(maiorFila.inicia_em)} tem a maior fila` : 'Nenhuma fila hoje'} />
           <CartaoMetrica icone="relogio" rotulo="Frequência do mês"
-            numero={<>{pct(compareceuMes, reservasMes)}<span>%</span></>}
+            numero={<AnelProgresso percentual={pct(compareceuMes, reservasMes)} rotuloAria={`Frequência de ${pct(compareceuMes, reservasMes)}% no mês`} />}
             apoio={semMarcacao > 0 ? `${semMarcacao} aulas sem presença marcada` : `${compareceuMes} de ${reservasMes} aulas`} />
         </section>
 
         <div className="inicio-treinador__grade">
           <section className="cartao" aria-labelledby="titulo-turmas-hoje">
-            <h2 className="cartao__titulo" id="titulo-turmas-hoje">Turmas de hoje</h2>
+            <div className="cartao__cabeca">
+              <h2 className="cartao__titulo" id="titulo-turmas-hoje">Turmas de hoje</h2>
+              <Link to="/treinador/turmas" className="inicio__link">Ver agenda →</Link>
+            </div>
             {aulas.length === 0 ? (
               <p className="aula__nada">Nenhuma aula hoje.</p>
             ) : (
@@ -183,8 +191,15 @@ export function InicioTreinador() {
 
         <FrequenciaEstudio />
 
-        <section className="cartao" aria-labelledby="titulo-semana">
-          <h2 className="cartao__titulo" id="titulo-semana">Ocupação da semana</h2>
+        <section className="cartao resumo-semana" aria-labelledby="titulo-semana">
+          <h2 className="cartao__titulo" id="titulo-semana">Resumo da semana</h2>
+          <div className="resumo-semana__topo">
+            <AnelProgresso percentual={pct(semanaConf, semanaVagas)} rotuloAria={`Ocupação de ${pct(semanaConf, semanaVagas)}% nesta semana`} />
+            <div>
+              <p className="resumo-semana__numero">{semanaConf}<span> de {semanaVagas} vagas preenchidas</span></p>
+              <p className="desempenho__apoio">{diasComAula} {diasComAula === 1 ? 'dia com aula' : 'dias com aula'} nesta semana (seg. a sáb.)</p>
+            </div>
+          </div>
           <ul className="semana-barras">
             {dias.map((d) => {
               const v = porDia.get(d.chave)
@@ -202,6 +217,7 @@ export function InicioTreinador() {
           </ul>
         </section>
       </EstadoLista>
+      </div>
     </div>
   )
 }
