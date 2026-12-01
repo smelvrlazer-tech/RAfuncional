@@ -84,6 +84,43 @@ Tela: `InicioTreinador.tsx` ("Hoje").
    de linha, linha do tempo, card de número)** — escolhida: mesmo resultado visual, zero
    dependência nova, zero migration nova, risco controlado.
 
+## Adendo (01/12/2026) — Rodada 2, depois do Pedro conferir a rodada 1
+
+O Pedro viu o resultado e achou que ficou pouca coisa diferente: a rodada 1 reorganizou os
+dados mas manteve o **clima visual** claro de sempre, enquanto a referência original é escura
+e mais densa. Fizemos um raio-x item a item do documento original dele contra o que foi feito;
+o Pedro confirmou: fazer tudo que faltou, **exceto** Avaliações e Biblioteca de Exercícios
+(não existem no banco — já combinado) e os itens de menu fictícios (Avaliações/Exercícios/
+Configurações como item próprio — a navegação real continua Hoje/Chamada/Turmas/Treinos/
+Alunos/Perfil).
+
+Itens desta rodada 2 (tudo ainda só na tela Hoje, só com dado real, sem migration nova):
+
+1. **Conteúdo escuro de verdade**, não só a barra lateral — usando a camada `.sup-escura` que
+   já existe em `tokens.css` (cor nova nenhuma; só mais uso do que já existe).
+2. **Cabeçalho reformulado**: saudação maior, uma palavra em destaque na cor de ação.
+3. **Indicador circular** no cartão de Frequência do mês (reaproveita o anel que o app do
+   aluno já usa em `AnelConstancia`, componente compartilhado).
+4. **Mini-gráfico de tendência**: só onde existe dado real de série temporal (a ocupação das
+   8 semanas). Os outros 4 números (alunos ativos, esperados hoje, presenças, fila) não têm
+   histórico guardado — não vou inventar uma tendência falsa para eles.
+5. **Gráfico principal mais completo**: legenda, valor exato ao tocar/passar o mouse (tooltip
+   nativo do SVG, sem biblioteca nova), e um seletor de período. A referência pede "7/30/90
+   dias", mas o dado real que existe é por semana — o seletor vai ser 4/8/12 semanas.
+   Segunda série ("Performance"): continua de fora, sem definição de cálculo.
+6. **"Resumo da Semana" em círculo**, no lugar das barrinhas atuais da "Ocupação da semana"
+   — mesmo dado, apresentação nova.
+7. **Link "Ver agenda"** no cartão Turmas de hoje, apontando para `/treinador/turmas`.
+8. **Acabamento**: cantos mais arredondados e sombra mais discreta nos cartões desta tela
+   (só aqui — os tokens globais `--raio-g`/`--sombra-cartao`, usados em todo o app, não mudam).
+
+Decisões que ficam comigo (consistentes com a regra "só logo e cor do Rafael não mudam"):
+- Tipografia continua Bebas Neue (números/títulos) + Inter (texto) — é identidade do app
+  inteiro (aluno e treinador), não só desta tela; trocar só aqui quebraria a consistência.
+- Ícones continuam os do projeto (sem Lucide); sem Tailwind/Recharts (sem dependência nova).
+- Os 4 breakpoints exatos da referência não entram — a tela usa o sistema de 2 faixas que
+  o projeto já tem (abaixo/acima de 900px), testado nas larguras que importam (375/900/1440).
+
 ## Fora do que decidi sozinho (fica para o Pedro confirmar)
 
 - Concordar em deixar as 5 outras telas do treinador para depois (não nesta rodada).
