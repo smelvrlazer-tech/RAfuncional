@@ -10,11 +10,11 @@ export interface PontoLinha {
 }
 
 const LARGURA = 320
-const ALTURA = 160
-const MARGEM_ESQUERDA = 26
+const ALTURA = 120
+const MARGEM_ESQUERDA = 24
 const MARGEM_DIREITA = 10
-const TOPO = 12
-const BASE = 132
+const TOPO = 10
+const BASE = 96
 
 /** Gráfico de linha/área em SVG (sem dependência). Cada ponto tem seu valor lido por texto, não só pelo desenho. */
 export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie }: {

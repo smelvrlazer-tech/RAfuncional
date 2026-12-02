@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Icone, type NomeIcone } from './Icone'
 
-export type TomMetrica = 'neutro' | 'sucesso' | 'aviso'
+export type TomMetrica = 'neutro' | 'sucesso' | 'aviso' | 'azul' | 'violeta' | 'ambar-discreto'
 
 /** Cartão de número com ícone, para as telas de visão geral (ex.: Hoje do treinador).
  * `tom` dá cor ao ícone com propósito (não decoração): sucesso para o que já foi cumprido,
@@ -29,7 +29,7 @@ export function CartaoMetrica({ icone, rotulo, numero, apoio, tom = 'neutro', pr
       <p className="cartao-metrica__apoio">{apoio}</p>
       {progresso !== undefined && (
         <div className="cartao-metrica__barra" role="img" aria-label={`${progresso}% preenchido`}>
-          <div className="cartao-metrica__barra-preenchida" style={{ width: `${Math.min(100, Math.max(0, progresso))}%` }} />
+          <div className={`cartao-metrica__barra-preenchida cartao-metrica__barra-preenchida--${tom}`} style={{ width: `${Math.min(100, Math.max(0, progresso))}%` }} />
         </div>
       )}
     </div>

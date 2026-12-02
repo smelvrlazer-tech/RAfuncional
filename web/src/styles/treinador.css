@@ -855,16 +855,18 @@
 .painel__conteudo:has(.tela-inicio-treinador) {
   --cor-marca: #171a18;
   --cor-marca-2: #202421;
-  --cor-papel: #080a09;
-  --cor-papel-escuro: #0d0f0e;
-  --cor-superficie: #171a18;
-  --cor-superficie-2: #202421;
-  --cor-linha: #303632;
-  --cor-linha-forte: #4a504c;
-  --cor-tinta: #f5f7f5;
-  --cor-texto-suave: #a5ada7;
+  /* Paleta oficial pedida (variáveis --color-* abaixo), aplicada direto nos tokens --cor-*
+     que os cartões já usam — assim ela é usada de verdade, não só declarada à parte. */
+  --cor-papel: #090d0f;
+  --cor-papel-escuro: #0d1214;
+  --cor-superficie: #151b1d;
+  --cor-superficie-2: #202729;
+  --cor-linha: #2b3639;
+  --cor-linha-forte: #3d484b;
+  --cor-tinta: #f5f7f7;
+  --cor-texto-suave: #a5b0b3;
   --cor-texto-invertido: #0f1414;
-  --cor-texto-invertido-suave: #a5ada7;
+  --cor-texto-invertido-suave: #a5b0b3;
   /* Texto/ícone na cor de ação precisa ser o próprio ciano aqui (no claro é uma versão escurecida
      pra contrastar com fundo branco; sobre fundo escuro isso ficaria quase invisível). */
   --cor-acento-texto: var(--cor-acento);
@@ -889,7 +891,23 @@
   --cor-esqueleto-brilho: #2a2f2b;
   --cor-barra: rgba(245, 247, 245, 0.32);
   --sombra-elevada: 0 16px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--cor-linha);
-  --raio-g: 14px;
+  /* Aliases pro nome exato pedido — mesmas variáveis acima, só com o nome da paleta
+     oficial. --color-cyan aponta pro ciano real da marca (--cor-acento, #58E0E8): a
+     referência pedia #35D6E5, mas o ciano do Rafael é o que já está em uso em todo o app
+     e continua sendo o único "ciano de identidade". */
+  --color-bg: var(--cor-papel);
+  --color-surface: var(--cor-superficie);
+  --color-surface-elevated: var(--cor-superficie-2);
+  --color-border: var(--cor-linha);
+  --color-text: var(--cor-tinta);
+  --color-muted: var(--cor-texto-suave);
+  --color-cyan: var(--cor-acento);
+  --color-lime: #b5ec36;
+  --color-blue: #579bff;
+  --color-violet: #a78bfa;
+  --color-amber: #f4b740;
+  --color-coral: #ff6b78;
+  --raio-g: 12px;
   --raio-p: 10px;
   background: var(--cor-papel);
   color: var(--cor-tinta);
@@ -907,18 +925,21 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
   min-width: 0;
 }
 .tela-inicio-treinador__fundo > * { min-width: 0; }
-/* Borda padrão explícita (#303632) e leve elevação no hover — acabamento pedido pelo Pedro
-   depois de ver a captura: bordas pareciam claras demais, tipo wireframe. */
+.tela-inicio-treinador__fundo .cartao,
+.tela-inicio-treinador__fundo .cartao-metrica,
+.tela-inicio-treinador__fundo .acoes-rapidas__item { box-sizing: border-box; min-width: 0; }
+/* Borda padrão explícita (var(--color-border)) e leve elevação no hover — acabamento
+   pedido pelo Pedro depois de ver a captura: bordas pareciam claras demais, tipo wireframe. */
 .tela-inicio-treinador__fundo .cartao,
 .tela-inicio-treinador__fundo .cartao-metrica,
 .tela-inicio-treinador__fundo .acoes-rapidas__item {
-  box-shadow: 0 0 0 1px #303632;
+  box-shadow: 0 0 0 1px var(--color-border);
   transition: box-shadow var(--rapido) var(--curva-saida), transform var(--rapido) var(--curva-saida);
 }
 /* Nem todo cartão tem o mesmo peso: "Turmas de hoje" é a informação principal da tela
    (pedido explícito: "a informação mais importante deve chamar atenção primeiro"). */
 .tela-inicio-treinador__fundo .cartao--principal {
-  box-shadow: 0 0 0 1px #303632, inset 0 2px 0 0 var(--cor-acento);
+  box-shadow: 0 0 0 1px var(--color-border), inset 0 2px 0 0 var(--color-cyan);
 }
 .tela-inicio-treinador__fundo .cartao:hover,
 .tela-inicio-treinador__fundo .cartao-metrica:hover,
@@ -948,23 +969,49 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
   font-size: var(--t-pequeno);
 }
 .treino__vazio svg { flex: none; color: var(--cor-texto-suave); }
-.resumo-semana__topo { display: flex; align-items: center; gap: var(--espaco-5); }
-.resumo-semana__lista {
+/* Três colunas de largura igual (anel | vagas preenchidas | dias com aula), centralizadas
+   verticalmente — pedido explícito depois do card antigo usar a largura toda pra pouca
+   informação visual. */
+.resumo-semana__colunas {
   display: grid;
-  gap: 14px;
-  min-width: 0;
-  padding-left: var(--espaco-5);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  min-height: 84px;
+}
+/* Anel um pouco menor nesta seção específica, pra caber no card mais compacto (~150px de
+   altura total) pedido — o "grande" (128px) continua do tamanho normal nas demais telas. */
+.resumo-semana .anel--grande { width: 84px; height: 84px; }
+/* As três colunas de largura igual só cabem a partir do desktop; no celular/tablet
+   (abaixo de 900px) empilha, pra não espremer nem criar rolagem horizontal. */
+@media (max-width: 899px) {
+  .resumo-semana__colunas { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 16px; justify-items: stretch; }
+  .resumo-semana__coluna { grid-template-columns: auto 1fr; justify-items: start; text-align: left; border-left: 0; padding-inline: 0; }
+  .resumo-semana__coluna--anel { justify-items: center; text-align: center; }
+}
+.resumo-semana__coluna {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  padding-inline: 12px;
   border-left: 1px solid var(--cor-linha);
 }
-.resumo-semana__lista li { display: flex; align-items: baseline; gap: 8px; font-size: var(--t-texto); color: var(--cor-texto-suave); }
-.resumo-semana__lista strong {
+.resumo-semana__coluna:first-child { border-left: 0; }
+.resumo-semana__numero {
   color: var(--cor-tinta);
   font-family: var(--fonte-numeros);
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-weight: 400;
   line-height: 1;
 }
+.resumo-semana__texto { font-size: var(--t-pequeno); color: var(--cor-texto-suave); line-height: 1.4; }
+/* Verde-limão no indicador de progresso desta seção — o anel de "Frequência do mês" (card
+   de métrica) continua separado, em violeta. */
+.resumo-semana .anel__valor { stroke: var(--color-lime, var(--cor-sucesso-texto)); }
 .metricas--cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Anel de "Frequência do mês" (sempre o 5º/último cartão) em violeta, combinando com o
+   ícone — os outros anéis do app (constância do aluno etc.) continuam ciano. */
+.metricas--cinco > *:last-child .anel__valor { stroke: var(--color-violet); }
 /* No celular (2 colunas), o 5º cartão (Frequência do mês, com o anel) sobra sozinho na
    linha e deixa a outra coluna vazia do lado — melhor ele ocupar a linha toda e usar
    esse espaço de verdade (ícone+texto ao lado do anel, não embaixo). */
@@ -1006,9 +1053,15 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
   margin-bottom: 10px;
   border-radius: var(--raio-pilula);
 }
-.cartao-metrica__icone--neutro { background: var(--cor-info-fundo); color: var(--cor-acento-texto); }
-.cartao-metrica__icone--sucesso { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso-texto); }
-.cartao-metrica__icone--aviso { background: var(--cor-aviso-fundo); color: var(--cor-aviso-texto); }
+/* Cada cartão com sua cor de detalhe (ícone + barra), pra diferenciar os cinco sem pintar
+   o fundo inteiro — só ícone, barra e indicador mudam de cor. */
+.cartao-metrica__icone--neutro { background: color-mix(in srgb, var(--color-cyan) 16%, transparent); color: var(--color-cyan); }
+.cartao-metrica__icone--sucesso { background: color-mix(in srgb, var(--color-lime) 16%, transparent); color: var(--color-lime); }
+.cartao-metrica__icone--aviso { background: color-mix(in srgb, var(--color-amber) 18%, transparent); color: var(--color-amber); }
+.cartao-metrica__icone--azul { background: color-mix(in srgb, var(--color-blue) 16%, transparent); color: var(--color-blue); }
+.cartao-metrica__icone--violeta { background: color-mix(in srgb, var(--color-violet) 16%, transparent); color: var(--color-violet); }
+/* Fila vazia: mesma família âmbar, só discreta (não some pro neutro/ciano). */
+.cartao-metrica__icone--ambar-discreto { background: var(--cor-papel-escuro); color: color-mix(in srgb, var(--color-amber) 55%, var(--color-muted)); }
 .cartao-metrica__rotulo { font-size: var(--t-pequeno); color: var(--cor-texto-suave); font-weight: 500; }
 .cartao-metrica__numero { font-family: var(--fonte-numeros); font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.05; margin-top: 2px; }
 .cartao-metrica__numero span { font-family: var(--fonte-texto); font-size: var(--t-legenda); color: var(--cor-texto-suave); }
@@ -1026,9 +1079,14 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
   display: block;
   height: 100%;
   border-radius: 4px;
-  background: var(--cor-sucesso-texto);
   transition: width 0.3s ease;
 }
+.cartao-metrica__barra-preenchida--neutro { background: var(--color-cyan); }
+.cartao-metrica__barra-preenchida--sucesso { background: var(--color-lime); }
+.cartao-metrica__barra-preenchida--aviso { background: var(--color-amber); }
+.cartao-metrica__barra-preenchida--azul { background: var(--color-blue); }
+.cartao-metrica__barra-preenchida--violeta { background: var(--color-violet); }
+.cartao-metrica__barra-preenchida--ambar-discreto { background: color-mix(in srgb, var(--color-amber) 55%, var(--color-muted)); }
 .cartao__cabeca { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); flex-wrap: wrap; margin-bottom: var(--espaco-2); }
 .cartao__cabeca .cartao__titulo { margin: 0; }
 .acoes-rapidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-3); }

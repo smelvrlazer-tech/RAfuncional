@@ -89,10 +89,6 @@ export function InicioTreinador() {
   const semanaConf = dias.reduce((n, d) => n + (porDia.get(d.chave)?.conf ?? 0), 0)
   const semanaVagas = dias.reduce((n, d) => n + (porDia.get(d.chave)?.vagas ?? 0), 0)
   const diasComAula = dias.filter((d) => (porDia.get(d.chave)?.vagas ?? 0) > 0).length
-  const melhorDia = dias
-    .map((d) => ({ rotulo: `${d.semanaCurta} ${d.numero}`, pct: pct(porDia.get(d.chave)?.conf ?? 0, porDia.get(d.chave)?.vagas ?? 0) }))
-    .filter((d) => d.pct > 0)
-    .sort((a, b) => b.pct - a.pct)[0]
 
   async function enviar(e: FormEvent) {
     e.preventDefault()
@@ -136,7 +132,7 @@ export function InicioTreinador() {
           <CartaoMetrica icone="pessoas" rotulo="Alunos ativos"
             numero={dados?.alunosAtivos ?? '–'}
             apoio="cadastrados e ativos hoje" />
-          <CartaoMetrica icone="calendario" rotulo="Alunos esperados hoje"
+          <CartaoMetrica icone="calendario" rotulo="Alunos esperados hoje" tom="azul"
             numero={<>{confirmados}<span> / {vagas} vagas</span></>}
             apoio={`${pct(confirmados, vagas)}% de ocupação · ${ativas.length} ${ativas.length === 1 ? 'aula' : 'aulas'}`}
             progresso={pct(confirmados, vagas)} />
@@ -144,10 +140,10 @@ export function InicioTreinador() {
             numero={<>{dados?.presencas ?? 0}<span> / {confirmados} confirmados</span></>}
             apoio={`${pct(dados?.presencas ?? 0, confirmados)}% validados`}
             progresso={pct(dados?.presencas ?? 0, confirmados)} />
-          <CartaoMetrica icone="fila" rotulo="Fila de espera" tom={fila > 0 ? 'aviso' : 'neutro'} destaque={fila > 0}
+          <CartaoMetrica icone="fila" rotulo="Fila de espera" tom={fila > 0 ? 'aviso' : 'ambar-discreto'} destaque={fila > 0}
             numero={<>{fila}<span> {fila === 1 ? 'aluno aguardando' : 'alunos aguardando'}</span></>}
             apoio={fila > 0 && maiorFila ? `${maiorFila.turma_nome} ${formatarHora(maiorFila.inicia_em)} tem a maior fila` : 'Nenhuma fila hoje'} />
-          <CartaoMetrica icone="relogio" rotulo="Frequência do mês"
+          <CartaoMetrica icone="relogio" rotulo="Frequência do mês" tom="violeta"
             numero={<AnelProgresso percentual={pct(compareceuMes, reservasMes)} rotuloAria={`Frequência de ${pct(compareceuMes, reservasMes)}% no mês`} />}
             apoio={semMarcacao > 0 ? `${semMarcacao} aulas sem presença marcada` : `${compareceuMes} de ${reservasMes} aulas`} />
         </section>
@@ -224,13 +220,18 @@ export function InicioTreinador() {
 
         <section className="cartao resumo-semana" aria-labelledby="titulo-semana">
           <h2 className="cartao__titulo" id="titulo-semana">Resumo da semana</h2>
-          <div className="resumo-semana__topo">
-            <AnelProgresso tamanho="grande" percentual={pct(semanaConf, semanaVagas)} rotuloAria={`Ocupação de ${pct(semanaConf, semanaVagas)}% nesta semana`} />
-            <ul className="resumo-semana__lista">
-              <li><strong>{semanaConf}</strong> de {semanaVagas} vagas preenchidas</li>
-              <li><strong>{diasComAula}</strong> {diasComAula === 1 ? 'dia com aula' : 'dias com aula'} nesta semana (seg. a sáb.)</li>
-              {melhorDia && <li>Dia mais cheio: <strong>{melhorDia.rotulo}</strong> ({melhorDia.pct}%)</li>}
-            </ul>
+          <div className="resumo-semana__colunas">
+            <div className="resumo-semana__coluna resumo-semana__coluna--anel">
+              <AnelProgresso tamanho="grande" percentual={pct(semanaConf, semanaVagas)} rotuloAria={`Ocupação de ${pct(semanaConf, semanaVagas)}% nesta semana`} />
+            </div>
+            <div className="resumo-semana__coluna">
+              <strong className="resumo-semana__numero">{semanaConf}</strong>
+              <p className="resumo-semana__texto">vagas preenchidas de {semanaVagas} disponíveis</p>
+            </div>
+            <div className="resumo-semana__coluna">
+              <strong className="resumo-semana__numero">{diasComAula}</strong>
+              <p className="resumo-semana__texto">{diasComAula === 1 ? 'dia com aula' : 'dias com aula'} nesta semana</p>
+            </div>
           </div>
         </section>
       </EstadoLista>

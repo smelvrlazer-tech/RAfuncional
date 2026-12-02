@@ -88,26 +88,31 @@
 /* Cabeçalho mais expressivo (pedido depois de comparar com a referência): mais alto,
    a foto respira mais, a saudação ganha mais presença. */
 .inicio-treinador__capa {
-  min-height: 240px;
-  align-items: end;
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+  min-height: 204px;
+  align-items: center;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+  overflow: hidden;
 }
-/* Véu mais suave que o padrão das outras capas: aqui a foto (pessoas treinando) precisa
-   ficar visível e transmitir energia, não só servir de fundo escuro pro texto — pedido
-   explícito ("não quero uma fotografia escura... a imagem precisa ser visível"). Escurece
-   forte só onde o texto fica (esquerda), quase sem véu embaixo/direita. */
+/* Véu pedido, em degradê — escurece forte onde o texto fica (esquerda) e deixa a foto
+   (atleta treinando) visível na metade direita; segunda camada discreta por baixo, só
+   pra garantir contraste sem apagar a imagem. */
 .inicio-treinador__capa.capa--com-foto::after {
   background:
-    linear-gradient(90deg, rgba(8, 10, 10, 0.9) 0%, rgba(8, 10, 10, 0.58) 38%, rgba(8, 10, 10, 0.1) 68%, rgba(8, 10, 10, 0) 100%),
-    linear-gradient(180deg, rgba(8, 10, 10, 0.1) 0%, rgba(8, 10, 10, 0.5) 100%);
+    linear-gradient(90deg, rgba(5, 9, 10, 0.94) 0%, rgba(5, 9, 10, 0.78) 42%, rgba(5, 9, 10, 0.16) 100%),
+    linear-gradient(180deg, rgba(5, 9, 10, 0.08) 0%, rgba(5, 9, 10, 0.32) 100%);
 }
-.inicio-treinador__capa .controle__texto { display: flex; align-items: center; gap: 18px; }
-/* Saudação entre 38-44px pedida; Bebas Neue é condensada, então o clamp visa a faixa alta. */
-.inicio-treinador__capa .controle__titulo { font-size: clamp(2.5rem, 4vw, 2.75rem); }
-.inicio-treinador__capa .controle__sobre { font-size: var(--t-texto); }
+.inicio-treinador__capa.capa--com-foto::before { background-position: 72% center; }
+.inicio-treinador__capa { padding-left: 20px; }
+.inicio-treinador__capa .controle__texto { display: flex; align-items: center; gap: 14px; }
+.inicio-treinador__capa .controle__sobre { font-size: 13px; color: #d0d5d6; font-weight: 400; }
+/* Saudação de 38px pedida; "Olá," em branco, o nome em ciano (identidade). */
+.inicio-treinador__capa .controle__titulo { font-size: 38px; font-weight: 750; line-height: 1.1; color: #fff; }
+.inicio-treinador__capa .controle__destaque { color: var(--color-cyan, var(--cor-acento)); }
+.inicio-treinador__capa .controle__subtitulo { font-size: 12px; color: #c3c9ca; margin-top: 4px; }
 .inicio-treinador__capa .controle__lado { gap: 10px; }
-.inicio-treinador__capa .avatar--grande { width: 64px; height: 64px; box-shadow: 0 0 0 2px rgba(255,255,255,0.18), 0 0 0 1px var(--cor-acento); }
+.inicio-treinador__capa .avatar--grande { width: 56px; height: 56px; }
 .metricas--quatro {
   border: 1px solid var(--cor-linha);
   border-radius: 12px;
@@ -137,6 +142,14 @@
 .semana-barras__preenchido { border-radius: 6px 6px 0 0; }
 .frequencia-estudio { gap: 16px; }
 .frequencia-estudio > .cartao { border-radius: 12px; padding: 18px; }
+/* Mesma altura pros dois cards da linha (Frequência do estúdio e Precisa de atenção),
+   ~240px, pedido explícito pra não ficarem desproporcionais um com o outro. */
+@media (min-width: 900px) {
+  .frequencia-estudio:has(> :nth-child(2)) > .cartao { min-height: 240px; }
+  .frequencia-estudio > .cartao:first-child { padding: 16px; }
+  .frequencia-estudio > .cartao .cartao__titulo { font-size: 18px; }
+  .frequencia-estudio__cabeca + .desempenho__apoio { font-size: 12px; }
+}
 @media (max-width: 899px) {
   /* Cabeçalho mais baixo no celular: o pedido explícito foi "evitar cabeçalho excessivamente
      alto" — 200px deixava sobra vazia acima do texto (align-items: end). */

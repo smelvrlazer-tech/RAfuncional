@@ -127,15 +127,17 @@
 /* ---- Gráfico de linha (substitui as barras em FrequenciaEstudio) ---- */
 .grafico-linha { margin: 0; animation: subir var(--medio) var(--curva-saida); }
 .grafico-linha__legenda { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: var(--t-legenda); color: var(--cor-texto-suave); }
-.grafico-linha__amostra { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--cor-acento-texto); }
+.grafico-linha__amostra { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--color-violet, var(--cor-acento-texto)); }
 .grafico-linha__vazio { color: var(--cor-texto-suave); font-size: var(--t-pequeno); }
-.grafico-linha__svg { width: 100%; height: 160px; overflow: visible; }
+.grafico-linha__svg { width: 100%; height: 120px; overflow: visible; }
 .grafico-linha__grade { stroke: var(--cor-linha); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.8; }
 .grafico-linha__eixo { fill: var(--cor-texto-suave); font-size: 10px; font-weight: 600; font-family: var(--fonte-texto); }
-.grafico-linha__area { fill: color-mix(in srgb, var(--cor-acento) 22%, transparent); stroke: none; }
-.grafico-linha__traco { fill: none; stroke: var(--cor-acento-texto); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-.grafico-linha__ponto { fill: var(--cor-superficie); stroke: var(--cor-acento-texto); stroke-width: 2.5; }
-.grafico-linha__ponto--atual { fill: var(--cor-acento); stroke: var(--cor-tinta); stroke-width: 3; }
+/* Violeta pedido especificamente pra este gráfico, diferenciando de ciano/verde-lima
+   usados nos cartões — 12% de opacidade na área preenchida. */
+.grafico-linha__area { fill: color-mix(in srgb, var(--color-violet, var(--cor-acento)) 12%, transparent); stroke: none; }
+.grafico-linha__traco { fill: none; stroke: var(--color-violet, var(--cor-acento-texto)); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.grafico-linha__ponto { fill: var(--cor-superficie); stroke: var(--color-violet, var(--cor-acento-texto)); stroke-width: 2; }
+.grafico-linha__ponto--atual { fill: var(--color-violet, var(--cor-acento)); stroke: var(--cor-tinta); stroke-width: 2.5; }
 .grafico-linha__rotulos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; text-align: center; }
 .grafico-linha__rotulos li { font-size: var(--t-legenda); color: var(--cor-texto-suave); line-height: 1.5; }
 .grafico-linha__rotulos li.grafico-linha__rotulo--atual { font-weight: 650; color: var(--cor-tinta); }
@@ -176,7 +178,9 @@
 }
 .frequencia-estudio__periodo select:hover { border-color: var(--cor-linha-forte); }
 .frequencia-estudio__periodo select:focus-visible { outline: none; border-color: var(--cor-foco); box-shadow: var(--brilho-foco); }
-@media (min-width: 900px) { .frequencia-estudio:has(> :nth-child(2)) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+/* Duas colunas de mesma largura (não 60/40) — pedido explícito depois de ver o card
+   "Frequência do estúdio" excessivamente horizontal e o gráfico achatado. */
+@media (min-width: 900px) { .frequencia-estudio:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } }
 .atencao { list-style: none; margin: 0 0 var(--espaco-2); padding: 0; display: grid; }
 .atencao__item { display: flex; align-items: flex-start; gap: 10px; padding: var(--espaco-2) 0; border-bottom: 1px solid var(--cor-linha); }
 .atencao__item:last-child { border-bottom: 0; }
