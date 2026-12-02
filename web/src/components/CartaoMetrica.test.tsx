@@ -9,4 +9,14 @@ describe('CartaoMetrica', () => {
     expect(screen.getByText('24')).toBeInTheDocument()
     expect(screen.getByText('+3 este mês')).toBeInTheDocument()
   })
+
+  it('sem tom, usa a classe neutra (cor de acao)', () => {
+    const { container } = render(<CartaoMetrica icone="pessoas" rotulo="X" numero={1} apoio="y" />)
+    expect(container.querySelector('.cartao-metrica__icone')).toHaveClass('cartao-metrica__icone--neutro')
+  })
+
+  it('com tom, usa a classe de status correspondente (proposito, nao decoracao)', () => {
+    const { container } = render(<CartaoMetrica icone="check" rotulo="X" numero={1} apoio="y" tom="sucesso" />)
+    expect(container.querySelector('.cartao-metrica__icone')).toHaveClass('cartao-metrica__icone--sucesso')
+  })
 })

@@ -32,6 +32,22 @@ describe('FrequenciaEstudio', () => {
     expect(screen.getByText(/3 faltas em 30 dias · sem aula há 20 dias/)).toBeInTheDocument()
   })
 
+  it('marca faltas_e_afastado como mais grave (vermelho) que faltas ou afastado sozinhos (amarelo)', async () => {
+    h.estado.rpc.mockImplementation(async (nome) => nome === 'treinador_estudio_semanal'
+      ? { data: SEMANAS, error: null }
+      : {
+          data: [
+            { aluno_id: 'a1', nome: 'Grave', faltas_30d: 3, dias_sem_aula: 20, motivo: 'faltas_e_afastado' },
+            { aluno_id: 'a2', nome: 'Leve', faltas_30d: 2, dias_sem_aula: null, motivo: 'faltas' },
+          ],
+          error: null,
+        })
+    render(<MemoryRouter><FrequenciaEstudio /></MemoryRouter>)
+    await screen.findByText('Grave')
+    expect(screen.getByText('Grave').closest('li')).toHaveClass('atencao__item--perigo')
+    expect(screen.getByText('Leve').closest('li')).toHaveClass('atencao__item--aviso')
+  })
+
   it('troca o período e busca de novo com o número de semanas escolhido', async () => {
     h.estado.rpc.mockImplementation(async (nome) => nome === 'treinador_estudio_semanal'
       ? { data: SEMANAS, error: null }

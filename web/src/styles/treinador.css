@@ -181,7 +181,9 @@
   font-size: var(--t-legenda);
   text-decoration: none;
 }
-.lateral__item:hover { color: var(--cor-tinta); }
+.lateral__item { transition: background-color var(--rapido) var(--curva-saida), color var(--rapido) var(--curva-saida); }
+.lateral__item:hover { color: var(--cor-tinta); background: var(--cor-superficie-2); }
+.lateral__item:active { background: var(--cor-superficie); }
 .lateral__item.active { color: var(--cor-tinta); font-weight: 700; }
 .lateral__item.active::after {
   content: '';
@@ -911,6 +913,11 @@
   box-shadow: 0 0 0 1px var(--cor-linha-forte), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
   transform: translateY(-1px);
 }
+/* --cor-papel-escuro fica perto demais de --cor-papel no escuro: o hover do botão contorno
+   (Abrir/Chamada, Editar treino...) quase não mudava de tom. Usa a superfície secundária. */
+.tela-inicio-treinador__fundo .botao--contorno:hover:not(:disabled) {
+  background: var(--cor-superficie-2);
+}
 .resumo-semana__topo { display: flex; align-items: center; gap: var(--espaco-4); margin-bottom: var(--espaco-4); }
 .resumo-semana__topo > div { min-width: 0; }
 .resumo-semana__numero { font-family: var(--fonte-numeros); font-size: var(--t-numero); line-height: 1; }
@@ -933,9 +940,10 @@
   height: 30px;
   margin-bottom: 10px;
   border-radius: var(--raio-pilula);
-  background: var(--cor-info-fundo);
-  color: var(--cor-acento-texto);
 }
+.cartao-metrica__icone--neutro { background: var(--cor-info-fundo); color: var(--cor-acento-texto); }
+.cartao-metrica__icone--sucesso { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso-texto); }
+.cartao-metrica__icone--aviso { background: var(--cor-aviso-fundo); color: var(--cor-aviso-texto); }
 .cartao-metrica__rotulo { font-size: var(--t-pequeno); color: var(--cor-texto-suave); font-weight: 500; }
 .cartao-metrica__numero { font-family: var(--fonte-numeros); font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.05; margin-top: 2px; }
 .cartao-metrica__numero span { font-family: var(--fonte-texto); font-size: var(--t-legenda); color: var(--cor-texto-suave); }

@@ -119,10 +119,10 @@ export function InicioTreinador() {
           <CartaoMetrica icone="calendario" rotulo="Alunos esperados hoje"
             numero={<>{confirmados}<span> / {vagas} vagas</span></>}
             apoio={`${pct(confirmados, vagas)}% de ocupação · ${ativas.length} ${ativas.length === 1 ? 'aula' : 'aulas'}`} />
-          <CartaoMetrica icone="check" rotulo="Presenças marcadas"
+          <CartaoMetrica icone="check" rotulo="Presenças marcadas" tom="sucesso"
             numero={<>{dados?.presencas ?? 0}<span> / {confirmados} confirmados</span></>}
             apoio={`${pct(dados?.presencas ?? 0, confirmados)}% validados`} />
-          <CartaoMetrica icone="fila" rotulo="Fila de espera"
+          <CartaoMetrica icone="fila" rotulo="Fila de espera" tom={fila > 0 ? 'aviso' : 'neutro'}
             numero={<>{fila}<span> {fila === 1 ? 'aluno aguardando' : 'alunos aguardando'}</span></>}
             apoio={fila > 0 && maiorFila ? `${maiorFila.turma_nome} ${formatarHora(maiorFila.inicia_em)} tem a maior fila` : 'Nenhuma fila hoje'} />
           <CartaoMetrica icone="relogio" rotulo="Frequência do mês"

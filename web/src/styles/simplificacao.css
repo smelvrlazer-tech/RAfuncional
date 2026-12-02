@@ -173,10 +173,24 @@
 }
 @media (min-width: 900px) { .frequencia-estudio:has(> :nth-child(2)) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .atencao { list-style: none; margin: 0 0 var(--espaco-2); padding: 0; display: grid; }
-.atencao__item { display: grid; gap: 2px; padding: var(--espaco-2) 0; border-bottom: 1px solid var(--cor-linha); }
+.atencao__item { display: flex; align-items: flex-start; gap: 10px; padding: var(--espaco-2) 0; border-bottom: 1px solid var(--cor-linha); }
 .atencao__item:last-child { border-bottom: 0; }
+.atencao__texto { display: grid; gap: 2px; min-width: 0; }
 .atencao__nome { font-weight: 650; }
-.atencao__motivo { font-size: var(--t-pequeno); color: var(--cor-perigo-texto); }
+.atencao__motivo { font-size: var(--t-pequeno); color: var(--cor-texto-suave); }
+/* Selo com propósito: vermelho só no caso mais grave (faltas + afastado); amarelo nos demais. */
+.atencao__selo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: var(--raio-pilula);
+}
+.atencao__selo--perigo { background: var(--cor-perigo-fundo); color: var(--cor-perigo-texto); }
+.atencao__selo--aviso { background: var(--cor-aviso-fundo); color: var(--cor-aviso-texto); }
+.atencao__item--perigo .atencao__motivo { color: var(--cor-perigo-texto); }
 
 /* ---- Fase C (aluno): 4 abas; Avisos vira o sino no topo (celular) e fica no menu lateral (computador) ---- */
 .app-aluno__topo { justify-content: space-between; padding-block: 8px; }

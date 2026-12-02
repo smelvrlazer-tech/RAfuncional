@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { GraficoLinha } from '../../../components/GraficoLinha'
+import { Icone } from '../../../components/Icone'
 import { buscarAlunosAtencao, buscarEstudioSemanal, type AlunoEmAtencao, type SemanaEstudio } from './api'
 
 const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`
@@ -10,6 +11,12 @@ const MOTIVO: Record<AlunoEmAtencao['motivo'], (a: AlunoEmAtencao) => string> = 
   faltas: (a) => `${a.faltas_30d} faltas em 30 dias`,
   afastado: (a) => `Sem aula há ${a.dias_sem_aula} dias`,
   faltas_e_afastado: (a) => `${a.faltas_30d} faltas em 30 dias · sem aula há ${a.dias_sem_aula} dias`,
+}
+/** Vermelho só quando os dois problemas se somam; os outros casos ficam em amarelo (atenção, não alarme). */
+const SEVERIDADE: Record<AlunoEmAtencao['motivo'], 'perigo' | 'aviso'> = {
+  faltas: 'aviso',
+  afastado: 'aviso',
+  faltas_e_afastado: 'perigo',
 }
 
 const PERIODOS = [4, 8, 12] as const
@@ -69,9 +76,14 @@ export function FrequenciaEstudio() {
           <h2 className="cartao__titulo" id="titulo-atencao">Precisa de atenção</h2>
           <ul className="atencao">
             {lista.map((a) => (
-              <li key={a.aluno_id} className="atencao__item">
-                <span className="atencao__nome">{a.nome}</span>
-                <span className="atencao__motivo">{MOTIVO[a.motivo](a)}</span>
+              <li key={a.aluno_id} className={`atencao__item atencao__item--${SEVERIDADE[a.motivo]}`}>
+                <span className={`atencao__selo atencao__selo--${SEVERIDADE[a.motivo]}`} aria-hidden="true">
+                  <Icone nome="info" tamanho={16} />
+                </span>
+                <span className="atencao__texto">
+                  <span className="atencao__nome">{a.nome}</span>
+                  <span className="atencao__motivo">{MOTIVO[a.motivo](a)}</span>
+                </span>
               </li>
             ))}
           </ul>
