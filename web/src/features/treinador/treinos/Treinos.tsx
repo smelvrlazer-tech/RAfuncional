@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { CartaoMetrica } from '../../../components/CartaoMetrica'
 import { Chip } from '../../../components/Chip'
 import { Icone } from '../../../components/Icone'
 import { chaveDiaSP, rotuloDiaLongo, somarDias } from '../../../lib/datetime'
@@ -61,6 +62,17 @@ export function Treinos() {
       </Controle>
 
       <Anuncio retorno={retorno} />
+
+      {dados !== undefined && (
+        <section className="metricas metricas--tres" aria-label="Números dos treinos da semana">
+          <CartaoMetrica icone="check" tom="sucesso" rotulo="Publicados" numero={dias.filter((d) => porData.get(d.chave)?.publicado_em).length}
+            apoio="já visíveis para os alunos" />
+          <CartaoMetrica icone="lapis" tom="aviso" rotulo="Rascunhos" numero={dias.filter((d) => { const tr = porData.get(d.chave); return tr && !tr.publicado_em }).length}
+            apoio="cadastrados, mas não publicados" />
+          <CartaoMetrica icone="calendario" tom="ambar-discreto" rotulo="Sem treino" numero={dias.filter((d) => !porData.get(d.chave)).length}
+            apoio="dias ainda sem nada cadastrado" />
+        </section>
+      )}
 
       <EstadoLista carregando={carregando} erro={erro} vazio={dados === undefined}
         textoCarregando="Carregando os treinos da semana…" tituloErro="Não foi possível carregar os treinos"

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Avatar, Botao } from '../../../components/Basicos'
+import { CartaoMetrica } from '../../../components/CartaoMetrica'
 import { Chip } from '../../../components/Chip'
 import { Dialogo } from '../../../components/Dialogo'
 import { filtrarAlunos, type FiltroAlunos } from '../../../lib/alunos'
@@ -73,6 +74,17 @@ export function Alunos() {
     <div className="tela-treinador">
       <Controle titulo="Alunos"
         subtitulo={alunos.dados ? `${ativos} ${ativos === 1 ? 'ativo' : 'ativos'} de ${lista.length} ${lista.length === 1 ? 'aluno' : 'alunos'}` : 'Carregando…'} />
+
+      {alunos.dados && (
+        <section className="metricas metricas--tres" aria-label="Números dos alunos">
+          <CartaoMetrica icone="pessoas" rotulo="Alunos" numero={lista.length}
+            apoio={lista.length === 1 ? 'cadastrado no total' : 'cadastrados no total'} />
+          <CartaoMetrica icone="check" tom="sucesso" rotulo="Ativos" numero={ativos}
+            apoio="com acesso ao app" />
+          <CartaoMetrica icone="cadeado" tom="ambar-discreto" rotulo="Inativos" numero={lista.length - ativos}
+            apoio="sem acesso ao app" />
+        </section>
+      )}
 
       <div className="segmentado abas-alunos" role="tablist" aria-label="Seções de Alunos"
         onKeyDown={(e) => {

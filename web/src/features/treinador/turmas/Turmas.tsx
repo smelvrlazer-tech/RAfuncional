@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Aviso, Botao } from '../../../components/Basicos'
+import { CartaoMetrica } from '../../../components/CartaoMetrica'
 import { Chip } from '../../../components/Chip'
 import { Dialogo } from '../../../components/Dialogo'
 import { Icone } from '../../../components/Icone'
@@ -182,6 +183,18 @@ export function Turmas() {
           </Botao>
         )}
       </Controle>
+
+      {dados && !form && (
+        <section className="metricas metricas--tres" aria-label="Números das turmas">
+          <CartaoMetrica icone="grade" rotulo="Turmas" numero={turmas.length}
+            apoio={turmas.length === 1 ? 'horário fixo na semana' : 'horários fixos na semana'} />
+          <CartaoMetrica icone="check" tom="sucesso" rotulo="Ativas" numero={turmas.filter((t) => t.ativa).length}
+            apoio="gerando aulas automaticamente" />
+          <CartaoMetrica icone="pessoas" tom="azul" rotulo="Vagas por semana"
+            numero={turmas.filter((t) => t.ativa).reduce((n, t) => n + t.vagas, 0)}
+            apoio="somando as turmas ativas" />
+        </section>
+      )}
 
       {form && <FormTurma key={form.turma?.id ?? 'nova'} turma={form.turma} onSalvo={(m, r) => void salvo(m, r)} onCancelar={() => setForm(null)} />}
       <Anuncio retorno={retorno} />

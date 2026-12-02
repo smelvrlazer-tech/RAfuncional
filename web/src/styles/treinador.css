@@ -963,6 +963,13 @@
    de métrica) continua separado, em violeta. */
 .resumo-semana .anel__valor { stroke: var(--color-lime, var(--cor-sucesso-texto)); }
 .metricas--cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Rodada "hierarquia" (02/12/2026): mesmo cartão de métrica da Hoje, em 3 colunas, pra dar à
+   Alunos (e a outras telas de lista) o mesmo resumo visual no topo — empilhado no celular,
+   em linha a partir de onde cabem três cartões sem apertar. */
+.metricas--tres { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) {
+  .metricas--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 /* Anel de "Frequência do mês": 64px/5px de traço, trilha visível mesmo em 0% (o cinza
    quase preto do tema escuro tornava a trilha invisível sem progresso), progresso em
    violeta — combinando com o ícone. Os outros anéis do app (constância do aluno etc.)
