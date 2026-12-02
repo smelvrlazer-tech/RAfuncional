@@ -131,25 +131,30 @@ export function InicioTreinador() {
         <section className="metricas metricas--cinco" aria-label="Números de hoje">
           <CartaoMetrica icone="pessoas" rotulo="Alunos ativos"
             numero={dados?.alunosAtivos ?? '–'}
-            apoio="cadastrados e ativos hoje" />
+            apoio="cadastrados e ativos hoje"
+            explicacao="Quantos alunos têm conta ativa no estúdio. Alunos desativados não entram nessa conta." />
           <CartaoMetrica icone="calendario" rotulo="Alunos esperados hoje" tom="azul"
             numero={<>{confirmados}<span> / {vagas} vagas</span></>}
             apoio={`${pct(confirmados, vagas)}% de ocupação · ${ativas.length} ${ativas.length === 1 ? 'aula' : 'aulas'}`}
-            progresso={pct(confirmados, vagas)} />
+            progresso={pct(confirmados, vagas)}
+            explicacao="Quantas vagas já estão reservadas nas turmas de hoje, em relação ao total de vagas disponíveis no dia." />
           <CartaoMetrica icone="check" rotulo="Presenças marcadas" tom="sucesso"
             numero={<>{dados?.presencas ?? 0}<span> / {confirmados} confirmados</span></>}
             apoio={`${pct(dados?.presencas ?? 0, confirmados)}% validados`}
-            progresso={pct(dados?.presencas ?? 0, confirmados)} />
+            progresso={pct(dados?.presencas ?? 0, confirmados)}
+            explicacao="Quantas das reservas confirmadas de hoje já tiveram a presença registrada na Chamada." />
           <CartaoMetrica icone="fila" rotulo="Fila de espera" tom={fila > 0 ? 'aviso' : 'ambar-discreto'} destaque={fila > 0}
             numero={<>{fila}<span> {fila === 1 ? 'aluno aguardando' : 'alunos aguardando'}</span></>}
-            apoio={fila > 0 && maiorFila ? `${maiorFila.turma_nome} ${formatarHora(maiorFila.inicia_em)} tem a maior fila` : 'Nenhuma fila hoje'} />
+            apoio={fila > 0 && maiorFila ? `${maiorFila.turma_nome} ${formatarHora(maiorFila.inicia_em)} tem a maior fila` : 'Nenhuma fila hoje'}
+            explicacao="Quantos alunos estão esperando uma vaga abrir numa turma lotada hoje. Se alguém desistir, a vaga é liberada automaticamente para quem está na fila." />
           <CartaoMetrica icone="relogio" rotulo="Frequência do mês" tom="violeta"
             numero={
               <span className={`anel-frequencia-mes ${reservasMes === 0 ? 'anel-frequencia-mes--vazio' : ''}`}>
                 <AnelProgresso percentual={pct(compareceuMes, reservasMes)} rotuloAria={`Frequência de ${pct(compareceuMes, reservasMes)}% no mês`} />
               </span>
             }
-            apoio={semMarcacao > 0 ? `${semMarcacao} aulas sem presença marcada` : `${compareceuMes} de ${reservasMes} aulas`} />
+            apoio={semMarcacao > 0 ? `${semMarcacao} aulas sem presença marcada` : `${compareceuMes} de ${reservasMes} aulas`}
+            explicacao="Quantas aulas os alunos compareceram neste mês, em relação ao total de aulas que eles reservaram." />
         </section>
 
         <div className="inicio-treinador__grade">

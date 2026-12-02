@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { CartaoMetrica } from './CartaoMetrica'
 
 describe('CartaoMetrica', () => {
@@ -38,5 +39,20 @@ describe('CartaoMetrica', () => {
   it('sem destaque, nao marca o cartao', () => {
     const { container } = render(<CartaoMetrica icone="pessoas" rotulo="X" numero={1} apoio="y" />)
     expect(container.querySelector('.cartao-metrica')).not.toHaveClass('cartao-metrica--destaque')
+  })
+
+  it('sem explicacao, nao mostra o botao de ajuda', () => {
+    render(<CartaoMetrica icone="pessoas" rotulo="X" numero={1} apoio="y" />)
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('com explicacao, o clique no botao de ajuda mostra e esconde o texto', async () => {
+    render(<CartaoMetrica icone="pessoas" rotulo="Alunos ativos" numero={1} apoio="y" explicacao="Texto de ajuda." />)
+    expect(screen.queryByText('Texto de ajuda.')).not.toBeInTheDocument()
+    const botao = screen.getByRole('button', { name: 'O que significa "Alunos ativos"' })
+    await userEvent.click(botao)
+    expect(screen.getByText('Texto de ajuda.')).toBeInTheDocument()
+    await userEvent.click(botao)
+    expect(screen.queryByText('Texto de ajuda.')).not.toBeInTheDocument()
   })
 })

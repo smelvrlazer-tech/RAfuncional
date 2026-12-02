@@ -1066,6 +1066,33 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
   margin-bottom: 10px;
   border-radius: var(--raio-pilula);
 }
+/* Botão de ajuda: explica o número em linguagem simples, só quando clicado (não ocupa
+   espaço nem distrai quando fechado). */
+.cartao-metrica__ajuda {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+}
+.cartao-metrica__ajuda:hover { background: var(--cor-papel-escuro); color: var(--cor-tinta); }
+.cartao-metrica__ajuda:focus-visible { outline: none; box-shadow: var(--brilho-foco); }
+.cartao-metrica__explicacao {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--cor-papel-escuro);
+  color: var(--cor-texto-suave);
+  font-size: 12px;
+  line-height: 1.45;
+}
 /* Cada cartão com sua cor de detalhe (ícone + barra), pra diferenciar os cinco sem pintar
    o fundo inteiro — só ícone, barra e indicador mudam de cor. */
 .cartao-metrica__icone--neutro { background: color-mix(in srgb, var(--color-cyan) 16%, transparent); color: var(--color-cyan); }
