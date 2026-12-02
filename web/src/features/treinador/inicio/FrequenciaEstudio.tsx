@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { GraficoLinha } from '../../../components/GraficoLinha'
 import { Icone } from '../../../components/Icone'
 import { buscarAlunosAtencao, buscarEstudioSemanal, type AlunoEmAtencao, type SemanaEstudio } from './api'
+import { alunosAtencaoDemo, estudioSemanalDemo } from './demo'
 
 const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`
 const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0)
@@ -22,22 +23,24 @@ const SEVERIDADE: Record<AlunoEmAtencao['motivo'], 'perigo' | 'aviso'> = {
 const PERIODOS = [4, 8, 12] as const
 
 /** "Frequência do estúdio" (ocupação das últimas semanas, período ajustável) e "Precisa de atenção". Cada bloco some se a consulta falhar ou vier vazia. */
-export function FrequenciaEstudio() {
+export function FrequenciaEstudio({ demo = false }: { demo?: boolean }) {
   const [periodo, setPeriodo] = useState<typeof PERIODOS[number]>(8)
   const [semanas, setSemanas] = useState<SemanaEstudio[] | null>(null)
   const [atencao, setAtencao] = useState<AlunoEmAtencao[] | null>(null)
 
   useEffect(() => {
+    if (demo) { setSemanas(estudioSemanalDemo()); return }
     let vivo = true
     buscarEstudioSemanal(periodo).then((s) => { if (vivo) setSemanas(s) }).catch(() => { if (vivo) setSemanas([]) })
     return () => { vivo = false }
-  }, [periodo])
+  }, [periodo, demo])
 
   useEffect(() => {
+    if (demo) { setAtencao(alunosAtencaoDemo()); return }
     let vivo = true
     buscarAlunosAtencao().then((a) => { if (vivo) setAtencao(a) }).catch(() => { if (vivo) setAtencao([]) })
     return () => { vivo = false }
-  }, [])
+  }, [demo])
 
   const serie = semanas && semanas.some((s) => s.vagas > 0) ? semanas : null
   const lista = atencao && atencao.length > 0 ? atencao : null

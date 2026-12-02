@@ -20,8 +20,21 @@ import { Anuncio, EstadoLista, type Retorno } from '../comum'
 import { buscarAulasDoDia } from '../painel/api'
 import { useCarga } from '../useCarga'
 import { buscarConfirmadosPorAula, buscarSemana, buscarTreinoDoDia, contarAlunosAtivos, contarPresencas } from './api'
+import { DEMO_ATIVO, aulasDoDiaDemo, confirmadosPorAulaDemo, relatorioMensalDemo, semanaDemo } from './demo'
 
 async function carregar(hoje: string) {
+  if (DEMO_ATIVO()) {
+    const aulas = aulasDoDiaDemo(hoje)
+    return {
+      aulas,
+      semana: semanaDemo(hoje),
+      presencas: 18,
+      treino: { titulo: 'Força total', descricao: null, publicado: true },
+      relatorio: relatorioMensalDemo(),
+      alunosAtivos: 32,
+      confirmadosPorAula: confirmadosPorAulaDemo(aulas),
+    }
+  }
   const aulas = await buscarAulasDoDia(hoje)
   const ativas = aulas.filter((a) => !a.cancelada)
   const [semana, presencas, treino, relatorio, alunosAtivos, confirmadosPorAula] = await Promise.all([
@@ -196,7 +209,7 @@ export function InicioTreinador() {
 
         <AcoesRapidas temTreinoHoje={!!dados?.treino} />
 
-        <FrequenciaEstudio />
+        <FrequenciaEstudio demo={DEMO_ATIVO()} />
 
         <section className="cartao resumo-semana" aria-labelledby="titulo-semana">
           <h2 className="cartao__titulo" id="titulo-semana">Resumo da semana</h2>
