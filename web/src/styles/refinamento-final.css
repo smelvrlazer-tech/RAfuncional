@@ -66,7 +66,9 @@
   .lateral__sair.botao--texto { padding-inline: 4px; }
 }
 @media (min-width: 900px) {
-  .painel { grid-template-columns: 224px minmax(0, 1fr); gap: 0; }
+  /* Sidebar global (redesign, etapa 2): ~180px pedido, mantendo o mesmo layout e os mesmos
+     seis itens de navegação — só a largura e a referência de cor mudam. */
+  .painel { grid-template-columns: 188px minmax(0, 1fr); gap: 0; }
   .lateral {
     position: sticky;
     top: 0;
@@ -79,8 +81,12 @@
   .lateral__marca { padding-inline: 8px; }
   .lateral__nav ul { gap: 5px; }
   .lateral__item { min-height: 48px; padding: 10px 12px; font-size: 0.94rem; }
-  .lateral__item.active { background: var(--cor-superficie-2); color: var(--cor-acento); }
-  .painel__conteudo { max-width: 1480px; padding: 36px clamp(28px, 4vw, 64px) 56px; }
+  .lateral__item.active { background: var(--cor-superficie-2); color: var(--color-cyan); }
+  /* Área principal: largura máxima de 1200px e respiro lateral de 32-48px, pedido do
+     redesign global — exceto na tela Hoje, cuja versão (236) o Pedro já aprovou e pediu
+     pra preservar sem reconstruir. */
+  .painel__conteudo:not(:has(.tela-inicio-treinador)) { max-width: 1200px; padding: 28px clamp(32px, 4vw, 48px) 56px; }
+  .painel__conteudo:has(.tela-inicio-treinador) { max-width: 1480px; padding: 36px clamp(28px, 4vw, 64px) 56px; }
 }
 
 /* Início do treinador */
@@ -275,7 +281,11 @@
   .app-aluno__conteudo { padding-bottom: 8px; }
 }
 @media (min-width: 900px) {
-  .app-aluno { grid-template-columns: 224px minmax(0,1fr); }
+  /* Mesma largura de sidebar do redesign global (etapa 2), pro app do aluno e do treinador
+     ficarem consistentes — a largura do conteúdo em si (.app-aluno__conteudo) fica pra
+     quando as telas do aluno entrarem no redesign (etapas 9-12), pra não arriscar o que já
+     foi ajustado nelas sem poder conferir visualmente agora. */
+  .app-aluno { grid-template-columns: 188px minmax(0,1fr); }
   .app-aluno > .nav-inferior { padding: 28px 16px; border-right: 1px solid var(--cor-linha); }
   .app-aluno__conteudo { padding: 38px clamp(28px,4vw,64px) 56px; }
   .nav-inferior__item { min-height: 48px; }
