@@ -871,9 +871,11 @@
   --cor-foco: var(--cor-acento);
   --brilho-foco: 0 0 0 3px rgba(88, 224, 232, 0.25), 0 0 0 1.5px var(--cor-acento);
   --cor-info-fundo: #0b2a2e;
-  --cor-sucesso: #77c92f;
-  --cor-sucesso-texto: #8fe03a;
-  --cor-sucesso-fundo: #1a2a0f;
+  /* Verde-limão como cor FUNCIONAL (progresso/positivo), nunca como identidade — o ciano
+     da marca continua sendo a única cor de ação/navegação. */
+  --cor-sucesso: #b5ec36;
+  --cor-sucesso-texto: #c3f05a;
+  --cor-sucesso-fundo: #1f2a0d;
   --cor-aviso: #f5b82e;
   --cor-aviso-texto: #f5b82e;
   --cor-aviso-fundo: #2c2208;
@@ -974,6 +976,22 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
 .cartao-metrica__numero { font-family: var(--fonte-numeros); font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.05; margin-top: 2px; }
 .cartao-metrica__numero span { font-family: var(--fonte-texto); font-size: var(--t-legenda); color: var(--cor-texto-suave); }
 .cartao-metrica__apoio { margin-top: 4px; font-size: var(--t-legenda); color: var(--cor-texto-suave); line-height: 1.4; }
+.cartao-metrica__barra {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 4px;
+  background: var(--cor-papel-escuro);
+  overflow: hidden;
+}
+.cartao-metrica__barra-preenchida {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--cor-sucesso-texto);
+  transition: width 0.3s ease;
+}
 .cartao__cabeca { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); flex-wrap: wrap; margin-bottom: var(--espaco-2); }
 .cartao__cabeca .cartao__titulo { margin: 0; }
 .acoes-rapidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-3); }

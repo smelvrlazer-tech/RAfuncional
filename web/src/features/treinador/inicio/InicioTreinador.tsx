@@ -114,7 +114,7 @@ export function InicioTreinador() {
 
   return (
     <div className="tela-treinador tela-inicio-treinador">
-      <Capa como="header" foto="agenda" className="controle inicio-treinador__capa">
+      <Capa como="header" foto="equipe" className="controle inicio-treinador__capa">
         <div className="controle__texto inicio-treinador__ola">
           <Link to="/treinador/perfil" className="inicio__avatar">
             <Avatar nome={perfil?.nome ?? ''} foto={perfil?.foto_url} className="avatar--grande" />
@@ -137,10 +137,12 @@ export function InicioTreinador() {
             apoio="cadastrados e ativos hoje" />
           <CartaoMetrica icone="calendario" rotulo="Alunos esperados hoje"
             numero={<>{confirmados}<span> / {vagas} vagas</span></>}
-            apoio={`${pct(confirmados, vagas)}% de ocupação · ${ativas.length} ${ativas.length === 1 ? 'aula' : 'aulas'}`} />
+            apoio={`${pct(confirmados, vagas)}% de ocupação · ${ativas.length} ${ativas.length === 1 ? 'aula' : 'aulas'}`}
+            progresso={pct(confirmados, vagas)} />
           <CartaoMetrica icone="check" rotulo="Presenças marcadas" tom="sucesso"
             numero={<>{dados?.presencas ?? 0}<span> / {confirmados} confirmados</span></>}
-            apoio={`${pct(dados?.presencas ?? 0, confirmados)}% validados`} />
+            apoio={`${pct(dados?.presencas ?? 0, confirmados)}% validados`}
+            progresso={pct(dados?.presencas ?? 0, confirmados)} />
           <CartaoMetrica icone="fila" rotulo="Fila de espera" tom={fila > 0 ? 'aviso' : 'neutro'}
             numero={<>{fila}<span> {fila === 1 ? 'aluno aguardando' : 'alunos aguardando'}</span></>}
             apoio={fila > 0 && maiorFila ? `${maiorFila.turma_nome} ${formatarHora(maiorFila.inicia_em)} tem a maior fila` : 'Nenhuma fila hoje'} />

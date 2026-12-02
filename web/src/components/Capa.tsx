@@ -8,6 +8,9 @@ export const CAPAS = {
   inicio: { arquivo: '/capas/capa-kettlebell.webp', posicao: 'right center' },
   agenda: { arquivo: '/capas/capa-estudio.webp', posicao: 'center 40%' },
   aula: { arquivo: '/capas/capa-treino.webp', posicao: 'center 25%' },
+  /** Cabeçalho do treinador: a mesma foto de "aula" (pessoas treinando, não ambiente vazio),
+   * mas enquadrada para deixar alguém na lateral direita — pedido explícito. */
+  equipe: { arquivo: '/capas/capa-treino.webp', posicao: 'right center' },
 } as const
 
 export type NomeCapa = keyof typeof CAPAS

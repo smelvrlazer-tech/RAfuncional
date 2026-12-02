@@ -19,4 +19,14 @@ describe('CartaoMetrica', () => {
     const { container } = render(<CartaoMetrica icone="check" rotulo="X" numero={1} apoio="y" tom="sucesso" />)
     expect(container.querySelector('.cartao-metrica__icone')).toHaveClass('cartao-metrica__icone--sucesso')
   })
+
+  it('com progresso, mostra uma barra preenchida até o percentual (dado real, nao decorativo)', () => {
+    render(<CartaoMetrica icone="check" rotulo="X" numero={1} apoio="y" progresso={70} />)
+    expect(screen.getByRole('img', { name: '70% preenchido' })).toBeInTheDocument()
+  })
+
+  it('sem progresso, nao mostra a barra', () => {
+    const { container } = render(<CartaoMetrica icone="pessoas" rotulo="X" numero={1} apoio="y" />)
+    expect(container.querySelector('.cartao-metrica__barra')).not.toBeInTheDocument()
+  })
 })
