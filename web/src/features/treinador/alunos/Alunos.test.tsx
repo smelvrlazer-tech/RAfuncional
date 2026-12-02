@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import type { EstadoMock } from '../../../test/supabaseMock'
 import { Alunos } from './Alunos'
 
@@ -10,6 +11,10 @@ vi.mock('../../../lib/supabase', async () => {
   h.estado = m.criarEstado()
   return { supabase: m.criarCliente(h.estado) }
 })
+
+function montar() {
+  return render(<MemoryRouter><Alunos /></MemoryRouter>)
+}
 
 const ALUNOS = [
   { id: 'a', nome: 'Ana Souza', telefone: '(11) 98888-1111', papel: 'aluno', ativo: true, plano_aulas_semana: 5 },
@@ -30,31 +35,30 @@ describe('Alunos', () => {
     })
   })
 
-  it('tabela de alunos com telefone e situação em texto; convites com estado', async () => {
-    render(<Alunos />)
+  it('tabela de alunos com telefone, situação em texto e link pro perfil; convites com estado', async () => {
+    montar()
     const tabela = await screen.findByRole('table')
     const linhas = within(tabela).getAllByRole('row')
     expect(linhas[1]).toHaveTextContent(/Ana Souza.*\(11\) 98888-1111.*Ativo/)
     expect(linhas[2]).toHaveTextContent(/Bruno Lima.*—.*Inativo/)
+    expect(within(tabela).getAllByRole('link', { name: 'Ver perfil' })[0]).toHaveAttribute('href', '/treinador/alunos/a')
     expect(await screen.findByText('Usado por Ana Souza')).toBeInTheDocument()
     expect(screen.getByText('Pendente')).toBeInTheDocument()
     expect(h.estado.chamadas.find((c) => c.tabela === 'perfis')!.args('eq')).toEqual(['papel', 'aluno'])
   })
 
-  it('oferece fichas mobile com telefone, frequência, plano e ações do aluno', async () => {
-    render(<Alunos />)
+  it('oferece fichas mobile com telefone, frequência e link pro perfil do aluno', async () => {
+    montar()
     const cards = await screen.findByRole('list', { name: 'Alunos em cartões' })
     expect(within(cards).getByText('Ana Souza')).toBeInTheDocument()
     expect(within(cards).getByRole('link', { name: '(11) 98888-1111' })).toHaveAttribute('href', 'tel:11988881111')
-    expect(within(cards).getByLabelText('Plano de Ana Souza')).toHaveValue('5')
-    expect(within(cards).getByRole('button', { name: 'Nova senha para Ana Souza' })).toBeInTheDocument()
-    expect(within(cards).getByRole('button', { name: 'Desativar Ana Souza' })).toBeInTheDocument()
+    expect(within(cards).getAllByRole('link', { name: 'Ver perfil' })[0]).toHaveAttribute('href', '/treinador/alunos/a')
     expect(within(cards).getByText('Ativo')).toBeInTheDocument()
   })
 
   it('gera convite: link com a origem do app e WhatsApp com mensagem pronta', async () => {
     h.estado.rpc.mockResolvedValue({ data: { codigo: 'A1B2C3D4E5F6' }, error: null })
-    render(<Alunos />)
+    montar()
     await userEvent.click(await screen.findByRole('tab', { name: 'Convites' }))
     await userEvent.type(screen.getByLabelText('Nome do aluno (opcional)'), 'Maria Silva')
     await userEvent.click(screen.getByRole('button', { name: 'Gerar link de convite' }))
@@ -67,20 +71,8 @@ describe('Alunos', () => {
     expect(whats).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
-  it('desativar aluno: confirma avisando que os check-ins futuros não são cancelados e chama a RPC', async () => {
-    h.estado.rpc.mockResolvedValue({ data: { id: 'a', ativo: false }, error: null })
-    render(<Alunos />)
-    const tabela = await screen.findByRole('table')
-    await userEvent.click(within(tabela).getByRole('button', { name: 'Desativar Ana Souza' }))
-    const dialogo = screen.getByRole('dialog', { name: 'Desativar Ana Souza?' })
-    expect(dialogo).toHaveAccessibleDescription(/não são cancelados automaticamente/)
-    await userEvent.click(within(dialogo).getByRole('button', { name: 'Desativar aluno' }))
-    expect(h.estado.rpc).toHaveBeenCalledWith('treinador_definir_ativo', { p_perfil_id: 'a', p_ativo: false })
-    expect(await screen.findByText('Ana Souza foi desativado(a).')).toBeInTheDocument()
-  })
-
   it('revogar convite: confirma e só atualiza se ainda estiver pendente', async () => {
-    render(<Alunos />)
+    montar()
     await userEvent.click(await screen.findByRole('tab', { name: 'Convites' }))
     await userEvent.click(await screen.findByRole('button', { name: 'Revogar convite ABCDEF123456' }))
     await userEvent.click(screen.getByRole('button', { name: 'Revogar convite' }))
@@ -91,7 +83,7 @@ describe('Alunos', () => {
   })
 
   it('busca por nome filtra a tabela; sem resultado, avisa', async () => {
-    render(<Alunos />)
+    montar()
     const tabela = await screen.findByRole('table')
     await userEvent.type(screen.getByLabelText('Buscar aluno'), 'bru')
     const linhas = within(tabela).getAllByRole('row')
@@ -103,7 +95,7 @@ describe('Alunos', () => {
   })
 
   it('filtro de situação mostra a contagem e só os alunos daquele grupo', async () => {
-    render(<Alunos />)
+    montar()
     const tabela = await screen.findByRole('table')
     const inativos = screen.getByRole('button', { name: /Inativos/ })
     expect(inativos).toHaveTextContent('Inativos 1')

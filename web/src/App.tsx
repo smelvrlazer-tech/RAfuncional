@@ -15,6 +15,7 @@ import { Notificacoes } from './features/notificacoes/Notificacoes'
 import { Perfil } from './features/perfil/Perfil'
 import { DetalheSessao } from './features/sessao/DetalheSessao'
 import { Alunos } from './features/treinador/alunos/Alunos'
+import { PerfilAluno } from './features/treinador/alunos/PerfilAluno'
 import { InicioTreinador } from './features/treinador/inicio/InicioTreinador'
 import { PainelDia } from './features/treinador/painel/PainelDia'
 import { SessaoTreinador } from './features/treinador/sessao/SessaoTreinador'
@@ -47,6 +48,7 @@ export function Rotas() {
         <Route path="turmas" element={<Turmas />} />
         <Route path="treinos" element={<Treinos />} />
         <Route path="alunos" element={<Alunos />} />
+        <Route path="alunos/:id" element={<PerfilAluno />} />
         <Route path="perfil" element={<Perfil />} />
         <Route path="guia" element={<GuiaUso />} />
         <Route path="*" element={<Navigate to="/treinador" replace />} />

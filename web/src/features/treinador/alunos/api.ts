@@ -12,6 +12,42 @@ export async function listarAlunos(): Promise<Perfil[]> {
   return (data ?? []) as Perfil[]
 }
 
+export async function buscarAluno(id: string): Promise<Perfil | null> {
+  const { data, error } = await supabase
+    .from('perfis')
+    .select('id, nome, telefone, papel, ativo, plano_aulas_semana, foto_url')
+    .eq('id', id)
+    .eq('papel', 'aluno')
+    .maybeSingle()
+  if (error) throw error
+  return (data as Perfil | null) ?? null
+}
+
+/** Nome e telefone: editáveis pela API de tabela (grant de coluna + RLS em 0008_rls.sql). */
+export async function editarAluno(id: string, nome: string, telefone: string): Promise<void> {
+  const { error } = await supabase
+    .from('perfis')
+    .update({ nome: nome.trim(), telefone: telefone.trim() || null })
+    .eq('id', id)
+  if (error) throw error
+}
+
+/** Observação interna do treinador sobre o aluno — o aluno não vê (RLS em 0022). */
+export async function buscarNota(alunoId: string): Promise<string> {
+  const { data, error } = await supabase
+    .from('notas_treinador')
+    .select('nota')
+    .eq('aluno_id', alunoId)
+    .maybeSingle()
+  if (error) throw error
+  return (data as { nota: string } | null)?.nota ?? ''
+}
+
+export async function salvarNota(alunoId: string, nota: string): Promise<void> {
+  const { error } = await supabase.rpc('treinador_salvar_nota', { p_aluno_id: alunoId, p_nota: nota })
+  if (error) throw error
+}
+
 /** `ativo` não é editável pela API: só pela RPC, que valida o papel. */
 export async function definirAlunoAtivo(perfilId: string, ativo: boolean): Promise<void> {
   const { error } = await supabase.rpc('treinador_definir_ativo', { p_perfil_id: perfilId, p_ativo: ativo })
