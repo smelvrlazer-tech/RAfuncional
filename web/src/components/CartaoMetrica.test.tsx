@@ -29,4 +29,14 @@ describe('CartaoMetrica', () => {
     const { container } = render(<CartaoMetrica icone="pessoas" rotulo="X" numero={1} apoio="y" />)
     expect(container.querySelector('.cartao-metrica__barra')).not.toBeInTheDocument()
   })
+
+  it('com destaque, marca o cartao pra chamar mais atencao (ex.: fila de espera)', () => {
+    const { container } = render(<CartaoMetrica icone="fila" rotulo="X" numero={1} apoio="y" tom="aviso" destaque />)
+    expect(container.querySelector('.cartao-metrica')).toHaveClass('cartao-metrica--destaque')
+  })
+
+  it('sem destaque, nao marca o cartao', () => {
+    const { container } = render(<CartaoMetrica icone="pessoas" rotulo="X" numero={1} apoio="y" />)
+    expect(container.querySelector('.cartao-metrica')).not.toHaveClass('cartao-metrica--destaque')
+  })
 })

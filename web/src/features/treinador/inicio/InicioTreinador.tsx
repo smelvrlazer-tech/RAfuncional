@@ -9,6 +9,7 @@ import { AcoesRapidas } from './AcoesRapidas'
 import { FrequenciaEstudio } from './FrequenciaEstudio'
 import { Capa } from '../../../components/Capa'
 import { Chip } from '../../../components/Chip'
+import { Icone } from '../../../components/Icone'
 import { chaveDiaSP, formatarHora, rotuloDiaLongo } from '../../../lib/datetime'
 import { mensagemErro } from '../../../lib/erros'
 import { estadoAula } from '../../../lib/estadoAula'
@@ -143,7 +144,7 @@ export function InicioTreinador() {
             numero={<>{dados?.presencas ?? 0}<span> / {confirmados} confirmados</span></>}
             apoio={`${pct(dados?.presencas ?? 0, confirmados)}% validados`}
             progresso={pct(dados?.presencas ?? 0, confirmados)} />
-          <CartaoMetrica icone="fila" rotulo="Fila de espera" tom={fila > 0 ? 'aviso' : 'neutro'}
+          <CartaoMetrica icone="fila" rotulo="Fila de espera" tom={fila > 0 ? 'aviso' : 'neutro'} destaque={fila > 0}
             numero={<>{fila}<span> {fila === 1 ? 'aluno aguardando' : 'alunos aguardando'}</span></>}
             apoio={fila > 0 && maiorFila ? `${maiorFila.turma_nome} ${formatarHora(maiorFila.inicia_em)} tem a maior fila` : 'Nenhuma fila hoje'} />
           <CartaoMetrica icone="relogio" rotulo="Frequência do mês"
@@ -169,6 +170,9 @@ export function InicioTreinador() {
                       <span className="turmas-hoje__texto">
                         <span className="turmas-hoje__nome">{a.turma_nome}</span>
                         <span className="turmas-hoje__meta">{a.confirmados}/{a.vagas} vagas{a.na_espera > 0 ? ` · ${a.na_espera} na fila` : ''}</span>
+                        <span className="turmas-hoje__barra" role="img" aria-label={`${pct(a.confirmados, a.vagas)}% de ocupação`}>
+                          <span className="turmas-hoje__barra-preenchida" style={{ width: `${pct(a.confirmados, a.vagas)}%` }} />
+                        </span>
                         <PilhaAvatares pessoas={dados?.confirmadosPorAula[a.id] ?? []} />
                       </span>
                       <Chip tom={estado.tom}>{estado.rotulo}</Chip>
@@ -191,7 +195,10 @@ export function InicioTreinador() {
                   {!dados.treino.publicado && <Aviso tom="alerta" titulo="Ainda é rascunho">Os alunos não veem este treino até você publicar.</Aviso>}
                 </>
               ) : (
-                <p className="aula__nada">Nenhum treino cadastrado para hoje.</p>
+                <p className="treino__vazio">
+                  <Icone nome="prancheta" tamanho={22} />
+                  Nenhum treino cadastrado para hoje.
+                </p>
               )}
             </section>
 
@@ -199,10 +206,12 @@ export function InicioTreinador() {
               <h2 className="cartao__titulo" id="titulo-aviso">Aviso aos alunos</h2>
               <form className="formulario" onSubmit={enviar}>
                 <label className="sr-only" htmlFor="texto-aviso">Mensagem para os alunos</label>
-                <textarea id="texto-aviso" className="campo__entrada" rows={3} maxLength={300} value={aviso}
+                <textarea id="texto-aviso" className="campo__entrada campo__entrada--aviso" rows={3} maxLength={300} value={aviso}
                   placeholder="Ex.: Amanhã o treino é focado em potência. Cheguem 10 min antes!"
                   onChange={(e) => setAviso(e.target.value)} />
-                <Botao type="submit" variante="primario" carregando={enviando} disabled={!aviso.trim()}>Enviar a todos os alunos</Botao>
+                <Botao type="submit" variante="primario" className="aviso__botao" carregando={enviando} disabled={!aviso.trim()}>
+                  <Icone nome="mensagem" tamanho={18} /> Enviar a todos os alunos
+                </Botao>
               </form>
               <Anuncio retorno={retorno} />
             </section>

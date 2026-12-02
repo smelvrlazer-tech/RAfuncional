@@ -88,18 +88,26 @@
 /* Cabeçalho mais expressivo (pedido depois de comparar com a referência): mais alto,
    a foto respira mais, a saudação ganha mais presença. */
 .inicio-treinador__capa {
-  min-height: 260px;
+  min-height: 240px;
   align-items: end;
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
 }
+/* Véu mais suave que o padrão das outras capas: aqui a foto (pessoas treinando) precisa
+   ficar visível e transmitir energia, não só servir de fundo escuro pro texto — pedido
+   explícito ("não quero uma fotografia escura... a imagem precisa ser visível"). Escurece
+   forte só onde o texto fica (esquerda), quase sem véu embaixo/direita. */
+.inicio-treinador__capa.capa--com-foto::after {
+  background:
+    linear-gradient(90deg, rgba(8, 10, 10, 0.9) 0%, rgba(8, 10, 10, 0.58) 38%, rgba(8, 10, 10, 0.1) 68%, rgba(8, 10, 10, 0) 100%),
+    linear-gradient(180deg, rgba(8, 10, 10, 0.1) 0%, rgba(8, 10, 10, 0.5) 100%);
+}
 .inicio-treinador__capa .controle__texto { display: flex; align-items: center; gap: 18px; }
-/* 36-40px pedido na tabela de tipografia; o cabeçalho ficou maior (260px) mas o título
-   em si segue a escala pedida, não a altura do banner. */
-.inicio-treinador__capa .controle__titulo { font-size: clamp(2.25rem, 4vw, 2.5rem); }
+/* Saudação entre 38-44px pedida; Bebas Neue é condensada, então o clamp visa a faixa alta. */
+.inicio-treinador__capa .controle__titulo { font-size: clamp(2.5rem, 4vw, 2.75rem); }
 .inicio-treinador__capa .controle__sobre { font-size: var(--t-texto); }
 .inicio-treinador__capa .controle__lado { gap: 10px; }
-.inicio-treinador__capa .avatar--grande { width: 64px; height: 64px; }
+.inicio-treinador__capa .avatar--grande { width: 64px; height: 64px; box-shadow: 0 0 0 2px rgba(255,255,255,0.18), 0 0 0 1px var(--cor-acento); }
 .metricas--quatro {
   border: 1px solid var(--cor-linha);
   border-radius: 12px;

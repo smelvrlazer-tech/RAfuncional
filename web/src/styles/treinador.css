@@ -931,9 +931,39 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
 .tela-inicio-treinador__fundo .botao--contorno:hover:not(:disabled) {
   background: var(--cor-superficie-2);
 }
+/* Duas áreas pedidas: anel grande à esquerda, estatísticas à direita, separadas por um
+   filete (não só espaçamento) pra ficar claro que são dois blocos de informação. */
+/* Campo de aviso mais respirado e botão com presença visual (ícone + largura total). */
+.campo__entrada--aviso { padding: 14px 16px; font-size: var(--t-texto); line-height: 1.5; }
+.aviso__botao { width: 100%; justify-content: center; margin-top: 10px; }
+/* Estado vazio de "Treino de hoje" — pedido pra ficar mais elegante que um texto solto. */
+.treino__vazio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--raio-p);
+  background: var(--cor-papel-escuro);
+  color: var(--cor-texto-suave);
+  font-size: var(--t-pequeno);
+}
+.treino__vazio svg { flex: none; color: var(--cor-texto-suave); }
 .resumo-semana__topo { display: flex; align-items: center; gap: var(--espaco-5); }
-.resumo-semana__lista { display: grid; gap: 8px; min-width: 0; font-size: var(--t-texto); color: var(--cor-texto-suave); }
-.resumo-semana__lista strong { color: var(--cor-tinta); font-weight: 700; }
+.resumo-semana__lista {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding-left: var(--espaco-5);
+  border-left: 1px solid var(--cor-linha);
+}
+.resumo-semana__lista li { display: flex; align-items: baseline; gap: 8px; font-size: var(--t-texto); color: var(--cor-texto-suave); }
+.resumo-semana__lista strong {
+  color: var(--cor-tinta);
+  font-family: var(--fonte-numeros);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
 .metricas--cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* No celular (2 colunas), o 5º cartão (Frequência do mês, com o anel) sobra sozinho na
    linha e deixa a outra coluna vazia do lado — melhor ele ocupar a linha toda e usar
@@ -961,11 +991,18 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
   background: var(--cor-superficie);
   box-shadow: var(--sombra-cartao);
 }
+/* Destaque pontual (ex.: tem gente na fila agora) — acento âmbar na borda, não muda o
+   tamanho nem a posição do cartão entre os cinco. */
+.cartao-metrica.cartao-metrica--destaque,
+.tela-inicio-treinador__fundo .cartao-metrica.cartao-metrica--destaque,
+.tela-inicio-treinador__fundo .cartao-metrica.cartao-metrica--destaque:hover {
+  box-shadow: 0 0 0 1px var(--cor-aviso), inset 2px 0 0 0 var(--cor-aviso);
+}
 .cartao-metrica__icone {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   margin-bottom: 10px;
   border-radius: var(--raio-pilula);
 }
@@ -1004,27 +1041,45 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
 .acoes-rapidas__item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
   min-height: var(--alvo-toque);
-  padding: 12px 14px;
+  padding: 14px 16px;
   border-radius: var(--raio-g);
   background: var(--cor-superficie);
-  box-shadow: var(--sombra-cartao);
+  box-shadow: 0 0 0 1px var(--cor-linha);
   color: var(--cor-tinta);
   font-size: var(--t-pequeno);
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.25;
   text-decoration: none;
+  transition: box-shadow var(--rapido) var(--curva-saida), transform var(--rapido) var(--curva-saida), background var(--rapido) var(--curva-saida);
 }
-.acoes-rapidas__item:hover { background: var(--cor-superficie-2); }
-.acoes-rapidas__item svg { color: var(--cor-acento-texto); flex: none; }
-.acoes-rapidas__item span { min-width: 0; }
+.acoes-rapidas__item:hover {
+  background: var(--cor-superficie-2);
+  box-shadow: 0 0 0 1px var(--cor-linha-forte), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  transform: translateY(-1px);
+}
+.acoes-rapidas__rotulo { min-width: 0; }
+.acoes-rapidas__icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--raio-p);
+}
+.acoes-rapidas__icone--ciano { background: var(--cor-info-fundo); color: var(--cor-acento-texto); }
+.acoes-rapidas__icone--lima { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso-texto); }
 @media (min-width: 900px) {
   .acoes-rapidas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .inicio-treinador__grade { display: grid; gap: var(--espaco-4); }
+/* Tom de superfície ligeiramente diferente nos cartões de apoio (Treino/Aviso), pra não
+   parecerem cópias do cartão principal (Turmas de hoje) ao lado — mesma profundidade,
+   identidade própria. */
 .inicio-treinador__lado { display: grid; gap: var(--espaco-4); align-content: start; }
+.inicio-treinador__lado > .cartao { background: var(--cor-superficie-2); }
 /* Linha do tempo: a bolinha e o traço ficam presos na própria coluna da hora (que já é
    definida por .turmas-hoje__item em refinamento-final.css, com largura diferente por
    tela — 64/58/54px). Ancorar aqui, não em um valor de pixel chutado, resolve a bolinha
@@ -1053,6 +1108,33 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
 .turmas-hoje__texto { min-width: 0; display: grid; }
 .turmas-hoje__nome { font-weight: 600; }
 .turmas-hoje__meta { font-size: var(--t-legenda); color: var(--cor-texto-suave); }
+/* Barra de ocupação por turma (confirmados/vagas) — timeline premium pedida: mesmo dado
+   que já aparece em texto, só que também visual. */
+.turmas-hoje__barra {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 4px;
+  background: var(--cor-papel-escuro);
+  overflow: hidden;
+}
+.turmas-hoje__barra-preenchida {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--cor-acento-texto);
+  transition: width 0.3s ease;
+}
+/* Âmbar pra status que pede atenção do treinador (fechado ou lotado), só nesta tela —
+   nas demais telas .chip--bloqueada/--lotada continuam neutras (fechamento estrutural,
+   não alerta). Aqui o pedido explícito foi "âmbar: situação que exige atenção". */
+.turmas-hoje .chip--bloqueada,
+.turmas-hoje .chip--lotada {
+  background: var(--cor-aviso-fundo);
+  color: var(--cor-aviso-texto);
+}
 .pilha-avatares { display: inline-flex; margin-top: 4px; }
 .pilha-avatares__item {
   width: 22px;
