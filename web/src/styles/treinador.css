@@ -832,7 +832,17 @@
     text-decoration: none;
   }
   .lateral__treinador:hover { background: var(--cor-papel-escuro); }
-  .lateral__treinador strong { display: block; font-size: var(--t-pequeno); font-weight: 650; }
+  /* Nome longo (ex.: "Rafael Alvarenga") trunca em vez de espremer o avatar ou quebrar a
+     linha de forma apertada — o span precisa de min-width:0 pra isso valer dentro do flex. */
+  .lateral__treinador > span { min-width: 0; overflow: hidden; }
+  .lateral__treinador strong,
+  .lateral__treinador small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lateral__treinador strong { font-size: var(--t-pequeno); font-weight: 650; }
   .lateral__treinador small { color: var(--cor-texto-suave); font-size: var(--t-legenda); }
   .lateral__sair.botao--texto { align-self: flex-start; }
 

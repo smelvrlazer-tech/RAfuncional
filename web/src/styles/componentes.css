@@ -242,6 +242,7 @@
 /* ------------------------------------------------------------ avatar e sino */
 .avatar {
   display: inline-grid;
+  flex: none;
   place-items: center;
   width: var(--alvo-toque);
   height: var(--alvo-toque);
