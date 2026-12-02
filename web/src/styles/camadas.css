@@ -1,7 +1,8 @@
 /*
- * Sistema de duas camadas (refino de 11/11/2026). Carregado por último: ajusta a estrutura das telas
- * ao desenho do Rafael (topo, menu e destaques escuros; conteúdo claro) e corrige o que dependia do
- * tema escuro. As cores vêm de tokens.css (:root = camada clara, .sup-escura = camada escura).
+ * Ajustes de estrutura das telas ao desenho do Rafael (capa com foto, topo do celular, barra de
+ * progresso). Carregado por último. Até 02/12/2026 este arquivo também compatibilizava duas
+ * camadas de cor (clara/escura, ver tokens.css); hoje o app é só escuro, então as regras
+ * ".sup-escura X" que existiam aqui foram promovidas a regra única.
  *
  * Hierarquia de cada tela, de cima para baixo:
  *   1. capa escura (quem é você / o que vem agora)   2. números do mês   3. o que fazer hoje
@@ -81,25 +82,18 @@
   box-shadow: var(--sombra-cartao);
 }
 .metrica__numero { color: var(--cor-tinta); }
-.nivel--bronze { color: #a8652a; }
-.nivel--prata { color: #5b6872; }
-.nivel--ouro { color: #8a6500; }
-.sup-escura .nivel--bronze { color: #d9965b; }
-.sup-escura .nivel--prata { color: #c5c9ce; }
-.sup-escura .nivel--ouro { color: #ffd24a; }
+.nivel--bronze { color: #d9965b; }
+.nivel--prata { color: #c5c9ce; }
+.nivel--ouro { color: #ffd24a; }
 .desempenho__numero { color: var(--cor-acento-texto); }
 .anel__texto { fill: var(--cor-tinta); }
 
-/* ------------------------------------------------------------ progresso: escuro e legível no claro, cor de ação no escuro */
-.barra-vagas { background: var(--cor-papel-escuro); }
-.barra-vagas .barra-vagas__preenchido { background: var(--cor-acento-texto); }
-.sup-escura .barra-vagas { background: rgba(255, 255, 255, 0.14); }
-.sup-escura .barra-vagas .barra-vagas__preenchido { background: var(--cor-acento); }
+/* ------------------------------------------------------------ progresso */
+.barra-vagas { background: rgba(255, 255, 255, 0.14); }
+.barra-vagas .barra-vagas__preenchido { background: var(--cor-acento); }
 .plano--passou .barra-vagas .barra-vagas__preenchido { background: var(--cor-aviso); }
 
-/* ------------------------------------------------------------ botões e controles na camada clara */
-.botao--primario { box-shadow: inset 0 0 0 1px rgba(15, 20, 20, 0.16); }
-.sup-escura .botao--primario { box-shadow: none; }
+/* ------------------------------------------------------------ botões e controles */
 .nivel { font-weight: 700; }
 
 /* ------------------------------------------------------------ detalhe da aula: capa */

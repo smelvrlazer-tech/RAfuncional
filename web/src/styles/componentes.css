@@ -54,8 +54,11 @@
   color: var(--cor-tinta);
   border-color: var(--cor-tinta);
 }
+/* --cor-papel-escuro fica perto demais de --cor-papel no tema escuro: o hover quase não
+   mudava de tom. Usa a superfície secundária (pedido original só pra tela Hoje, agora
+   padrão em todo o app, já que o app inteiro ficou escuro). */
 .botao--contorno:hover:not(:disabled) {
-  background: var(--cor-papel-escuro);
+  background: var(--cor-superficie-2);
 }
 .botao--contorno.botao--compacto {
   min-height: var(--alvo-toque);
@@ -401,6 +404,24 @@
   border-radius: var(--raio-g);
   background: var(--cor-superficie);
   box-shadow: var(--sombra-cartao);
+  transition: box-shadow var(--rapido) var(--curva-saida), transform var(--rapido) var(--curva-saida);
+}
+/* Leve elevação ao passar o mouse (pedido original só pra tela Hoje, agora padrão em todo
+   o app). Cartões dentro de um cartão (ex.: .zona-perigo sem sombra) não usam .cartao no
+   elemento de fora, então não duplicam a sombra. */
+.cartao:not(.zona-perigo):hover,
+.cartao-metrica:hover,
+.acoes-rapidas__item:hover {
+  box-shadow: 0 0 0 1px var(--cor-linha-forte), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  transform: translateY(-1px);
+}
+/* Nem todo cartão tem o mesmo peso: quem usa esta classe (ex.: "Turmas de hoje") chama
+   atenção primeiro — marcação pontual, não automática. */
+.cartao--principal {
+  box-shadow: 0 0 0 1px var(--color-border), inset 0 2px 0 0 var(--color-cyan);
+}
+.cartao--principal:hover {
+  box-shadow: 0 0 0 1px var(--cor-linha-forte), inset 0 2px 0 0 var(--color-cyan), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
 }
 .cartao__titulo {
   font-family: var(--fonte-display);

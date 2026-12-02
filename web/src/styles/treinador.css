@@ -890,112 +890,18 @@
 }
 .tela-inicio-treinador__fundo .cartao__titulo { font-weight: 650; }
 
-/* Conteúdo da tela Hoje na paleta escura pedida pelo Pedro (só aqui — as outras telas do
-   treinador não mudam). O fundo escuro é da ÁREA DE CONTEÚDO inteira (:has no .painel__conteudo),
-   não um painel arredondado boiando dentro de uma página clara — por isso não há padding/raio/
-   fundo no wrapper interno, só nas superfícies (cartões) dentro dele. */
-.painel__conteudo:has(.tela-inicio-treinador) {
-  --cor-marca: #171a18;
-  --cor-marca-2: #202421;
-  /* Paleta oficial pedida (variáveis --color-* abaixo), aplicada direto nos tokens --cor-*
-     que os cartões já usam — assim ela é usada de verdade, não só declarada à parte. */
-  --cor-papel: #090d0f;
-  --cor-papel-escuro: #0d1214;
-  --cor-superficie: #151b1d;
-  --cor-superficie-2: #202729;
-  --cor-linha: #2b3639;
-  --cor-linha-forte: #3d484b;
-  --cor-tinta: #f5f7f7;
-  --cor-texto-suave: #a5b0b3;
-  --cor-texto-invertido: #0f1414;
-  --cor-texto-invertido-suave: #a5b0b3;
-  /* Texto/ícone na cor de ação precisa ser o próprio ciano aqui (no claro é uma versão escurecida
-     pra contrastar com fundo branco; sobre fundo escuro isso ficaria quase invisível). */
-  --cor-acento-texto: var(--cor-acento);
-  --cor-foco: var(--cor-acento);
-  --brilho-foco: 0 0 0 3px rgba(88, 224, 232, 0.25), 0 0 0 1.5px var(--cor-acento);
-  --cor-info-fundo: #0b2a2e;
-  /* Verde-limão como cor FUNCIONAL (progresso/positivo), nunca como identidade — o ciano
-     da marca continua sendo a única cor de ação/navegação. */
-  --cor-sucesso: #b5ec36;
-  --cor-sucesso-texto: #c3f05a;
-  --cor-sucesso-fundo: #1f2a0d;
-  --cor-aviso: #f5b82e;
-  --cor-aviso-texto: #f5b82e;
-  --cor-aviso-fundo: #2c2208;
-  --cor-bloqueio: #4b5563;
-  --cor-bloqueio-texto: #9aa0a6;
-  --cor-bloqueio-fundo: #1f2327;
-  --cor-perigo: #ef5350;
-  --cor-perigo-texto: #ff7976;
-  --cor-perigo-fundo: #2c1413;
-  --cor-esqueleto: #202421;
-  --cor-esqueleto-brilho: #2a2f2b;
-  --cor-barra: rgba(245, 247, 245, 0.32);
-  --sombra-elevada: 0 16px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--cor-linha);
-  /* Aliases pro nome exato pedido — mesmas variáveis acima, só com o nome da paleta
-     oficial. --color-cyan aponta pro ciano real da marca (--cor-acento, #58E0E8): a
-     referência pedia #35D6E5, mas o ciano do Rafael é o que já está em uso em todo o app
-     e continua sendo o único "ciano de identidade". */
-  --color-bg: var(--cor-papel);
-  --color-surface: var(--cor-superficie);
-  --color-surface-elevated: var(--cor-superficie-2);
-  --color-border: var(--cor-linha);
-  --color-text: var(--cor-tinta);
-  --color-muted: var(--cor-texto-suave);
-  --color-cyan: var(--cor-acento);
-  --color-lime: #b5ec36;
-  --color-blue: #579bff;
-  --color-violet: #a78bfa;
-  --color-amber: #f4b740;
-  --color-coral: #ff6b78;
-  --raio-g: 12px;
-  --raio-p: 10px;
-  background: var(--cor-papel);
-  color: var(--cor-tinta);
-  color-scheme: dark;
-}
-/* Rede de segurança: o grid pai (sidebar + conteúdo) também escuro, pra não sobrar
-   nenhuma tira clara em volta (ex.: abaixo da sidebar, se ela for mais curta que a página). */
-.painel:has(.tela-inicio-treinador) { background: #080a09; }
-/* E a própria página (body), que por padrão é clara — aparece como listra cinza nas
-   bordas quando o celular estica a rolagem (bounce) além do conteúdo. */
-body:has(.tela-inicio-treinador) { background: #080a09; }
+/* A paleta escura que só existia aqui (:has(.tela-inicio-treinador)) virou o :root — ver
+   tokens.css. O que sobra nesta tela é só a estrutura própria dela: a classe
+   .tela-inicio-treinador__fundo e os componentes que mais ninguém usa (resumo da semana,
+   anel de frequência do mês, grade de 5 métricas). As regras de cartão/hover/botão que eram
+   genéricas (não específicas da Hoje) foram promovidas pra .cartao/.cartao--principal/
+   .botao--contorno em componentes.css, valendo pra todo o app agora. */
 .tela-inicio-treinador__fundo {
   display: grid;
   gap: inherit;
   min-width: 0;
 }
 .tela-inicio-treinador__fundo > * { min-width: 0; }
-.tela-inicio-treinador__fundo .cartao,
-.tela-inicio-treinador__fundo .cartao-metrica,
-.tela-inicio-treinador__fundo .acoes-rapidas__item { box-sizing: border-box; min-width: 0; }
-/* Borda padrão explícita (var(--color-border)) e leve elevação no hover — acabamento
-   pedido pelo Pedro depois de ver a captura: bordas pareciam claras demais, tipo wireframe. */
-.tela-inicio-treinador__fundo .cartao,
-.tela-inicio-treinador__fundo .cartao-metrica,
-.tela-inicio-treinador__fundo .acoes-rapidas__item {
-  box-shadow: 0 0 0 1px var(--color-border);
-  transition: box-shadow var(--rapido) var(--curva-saida), transform var(--rapido) var(--curva-saida);
-}
-/* Nem todo cartão tem o mesmo peso: "Turmas de hoje" é a informação principal da tela
-   (pedido explícito: "a informação mais importante deve chamar atenção primeiro"). */
-.tela-inicio-treinador__fundo .cartao--principal {
-  box-shadow: 0 0 0 1px var(--color-border), inset 0 2px 0 0 var(--color-cyan);
-}
-.tela-inicio-treinador__fundo .cartao:hover,
-.tela-inicio-treinador__fundo .cartao-metrica:hover,
-.tela-inicio-treinador__fundo .acoes-rapidas__item:hover {
-  box-shadow: 0 0 0 1px var(--cor-linha-forte), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
-  transform: translateY(-1px);
-}
-/* --cor-papel-escuro fica perto demais de --cor-papel no escuro: o hover do botão contorno
-   (Abrir/Chamada, Editar treino...) quase não mudava de tom. Usa a superfície secundária. */
-.tela-inicio-treinador__fundo .botao--contorno:hover:not(:disabled) {
-  background: var(--cor-superficie-2);
-}
-/* Duas áreas pedidas: anel grande à esquerda, estatísticas à direita, separadas por um
-   filete (não só espaçamento) pra ficar claro que são dois blocos de informação. */
 /* Campo de aviso mais respirado e botão com presença visual (ícone + largura total). */
 .campo__entrada--aviso { padding: 14px 16px; font-size: var(--t-texto); line-height: 1.5; }
 .aviso__botao { width: 100%; justify-content: center; margin-top: 10px; }
