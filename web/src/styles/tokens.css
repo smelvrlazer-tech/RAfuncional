@@ -191,3 +191,26 @@
   --cor-info-fundo: #0b2a2e;
   --brilho-foco: 0 0 0 3px rgba(88, 224, 232, 0.25), 0 0 0 1.5px var(--cor-acento);
 }
+
+/*
+ * Design system global (redesign em andamento, etapa 1/14) — tokens de cor compartilhados
+ * por todo o app, pra uso das próximas etapas (sidebar, telas do treinador, telas do aluno).
+ * Puramente aditivo aqui: nenhuma página usa essas variáveis ainda, então nada muda na
+ * tela até a etapa seguinte aplicar. --color-cyan NÃO usa o ciano de referência do
+ * documento (#35D6E5): aponta pro ciano real da marca do Rafael (--cor-acento, #58E0E8),
+ * que continua sendo o único "ciano de identidade" do app.
+ */
+:root {
+  --color-bg: #090d0f;
+  --color-surface: #151b1d;
+  --color-surface-elevated: #202729;
+  --color-border: #2b3639;
+  --color-text: #f5f7f7;
+  --color-muted: #a5b0b3;
+  --color-cyan: var(--cor-acento);
+  --color-lime: #b5ec36;
+  --color-blue: #579bff;
+  --color-violet: #a78bfa;
+  --color-amber: #f4b740;
+  --color-coral: #ff6b78;
+}
