@@ -1,0 +1,154 @@
+/* Central de Aprendizagem (Guia de uso): escurece a própria página, nos mesmos moldes já
+   usados na tela Hoje do treinador (tokens locais + "rede de segurança" do fundo). O ciano
+   de referência pedido (#35D6E5) NÃO é usado — aponta pro ciano real da marca
+   (--cor-acento, #58E0E8), que é o único "ciano de identidade" do app. */
+.painel__conteudo:has(.tela-guia),
+.app-aluno__conteudo:has(.tela-guia) {
+  --cor-papel: #090d0f;
+  --cor-superficie: #151b1d;
+  --cor-superficie-2: #202729;
+  --cor-linha: #2b3639;
+  --cor-tinta: #f5f7f7;
+  --cor-texto-suave: #a5b0b3;
+  --raio-g: 12px;
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  color-scheme: dark;
+}
+.painel:has(.tela-guia), body:has(.tela-guia) { background: #080a09; }
+
+.tela-guia {
+  --guia-bg: var(--cor-papel);
+  --guia-surface: var(--cor-superficie);
+  --guia-surface-elevada: var(--cor-superficie-2);
+  --guia-border: var(--cor-linha);
+  --guia-text: var(--cor-tinta);
+  --guia-muted: var(--cor-texto-suave);
+  --guia-cyan: var(--cor-acento);
+  --guia-lime: #b5ec36;
+}
+
+/* ---------------------------------------------------------------- cabeçalho */
+.guia-cabecalho { margin-bottom: 4px; }
+.guia-cabecalho__etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--guia-cyan);
+}
+.guia-cabecalho__titulo { margin: 0 0 8px; font-size: 34px; font-weight: 750; line-height: 1.15; color: var(--guia-text); }
+.guia-cabecalho__subtitulo { margin: 0 0 28px; font-size: 15px; color: var(--guia-muted); max-width: 56ch; }
+
+/* ---------------------------------------------------------------- abas aluno/treinador */
+.guia-abas { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
+@media (min-width: 900px) { .guia-abas { grid-template-columns: 1fr 1fr; } }
+.guia-abas__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--guia-border);
+  background: var(--guia-surface);
+  color: var(--guia-muted);
+  text-align: left;
+  cursor: pointer;
+}
+.guia-abas__item strong { display: block; font-size: 14px; color: var(--guia-text); }
+.guia-abas__item small { display: block; font-size: 12px; color: var(--guia-muted); margin-top: 2px; }
+.guia-abas__item--ativa.guia-abas__item--cyan { border-color: var(--guia-cyan); background: color-mix(in srgb, var(--guia-cyan) 14%, var(--guia-surface)); color: var(--guia-cyan); }
+.guia-abas__item--ativa.guia-abas__item--lime { border-color: var(--guia-lime); background: color-mix(in srgb, var(--guia-lime) 14%, var(--guia-surface)); color: var(--guia-lime); }
+.guia-abas__item--ativa strong { color: var(--guia-text); }
+.guia-abas__item:hover { border-color: var(--guia-muted); }
+
+/* ---------------------------------------------------------------- grade de tópicos */
+.guia-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) { .guia-grade { grid-template-columns: 1fr 1fr; } }
+.topico-guia { min-width: 0; }
+.topico-guia__cabeca {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--guia-border);
+  background: var(--guia-surface);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+}
+.topico-guia__cabeca:hover { border-color: var(--guia-muted); }
+.topico-guia__cabeca:focus-visible { outline: none; box-shadow: var(--brilho-foco); }
+.topico-guia__numero {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--guia-bg);
+}
+.topico-guia__numero--cyan { background: var(--guia-cyan); }
+.topico-guia__numero--lime { background: var(--guia-lime); }
+.topico-guia__icone { flex: none; width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: var(--guia-surface-elevada); color: var(--guia-text); box-sizing: border-box; }
+.topico-guia__textos { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.topico-guia__titulo { font-size: 17px; font-weight: 700; color: var(--guia-text); }
+.topico-guia__resumo { font-size: 13px; color: var(--guia-muted); line-height: 1.4; }
+.topico-guia__ver { flex: none; align-self: center; font-size: 12px; font-weight: 650; color: var(--guia-cyan); white-space: nowrap; }
+
+.topico-guia__corpo {
+  margin-top: 10px;
+  padding: 16px 18px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--guia-border);
+  background: var(--guia-surface-elevada);
+  display: grid;
+  gap: 14px;
+  animation: guia-abrir 160ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) { .topico-guia__corpo { animation: none; } }
+@keyframes guia-abrir { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.miniatura-guia { width: 100%; height: auto; display: block; border-radius: 10px; }
+.topico-guia__secao h3 { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--guia-text); }
+.topico-guia__secao p { margin: 0; font-size: 13px; color: var(--guia-muted); line-height: 1.5; }
+.topico-guia__secao ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--guia-muted); line-height: 1.5; }
+.topico-guia__dica {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--guia-cyan) 12%, transparent);
+  color: var(--guia-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.topico-guia__dica svg { flex: none; margin-top: 1px; color: var(--guia-cyan); }
+
+.guia-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--guia-muted);
+  text-decoration: none;
+}
+.guia-voltar:hover { color: var(--guia-text); }
+
+@media (max-width: 899px) {
+  .guia-cabecalho__titulo { font-size: 26px; }
+}

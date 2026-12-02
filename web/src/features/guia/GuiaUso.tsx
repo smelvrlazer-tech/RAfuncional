@@ -1,116 +1,104 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthContext'
 import { Icone } from '../../components/Icone'
+import { Miniatura } from './Miniatura'
+import { TOPICOS_ALUNO, TOPICOS_TREINADOR, type Topico } from './topicos'
 
-type Topico = { titulo: string; texto: string }
+type Papel = 'aluno' | 'treinador'
 
-const TOPICOS_ALUNO: Topico[] = [
-  {
-    titulo: 'Início',
-    texto:
-      'Mostra a sua próxima aula, os números do mês (quantas aulas você já fez e quantas reservou), ' +
-      'o treino do dia (quando o seu treinador publica um) e avisos que o treinador enviar.',
-  },
-  {
-    titulo: 'Agenda',
-    texto:
-      'Mostra as aulas dos próximos dias. Toque numa aula para reservar a sua vaga. Se a turma estiver ' +
-      'lotada, você pode entrar na lista de espera: se alguém desistir, a sua vaga é confirmada automaticamente. ' +
-      'Já reservou? O mesmo lugar permite cancelar, respeitando o prazo mínimo antes do início da aula.',
-  },
-  {
-    titulo: 'Minhas aulas',
-    texto:
-      'Reúne as suas aulas em três listas: Próximas (o que está reservado), Lista de espera (turmas lotadas ' +
-      'em que você aguarda uma vaga) e Histórico (aulas que já aconteceram, com presença ou falta). Também ' +
-      'mostra a sua frequência: quantas aulas você compareceu em relação às reservadas.',
-  },
-  {
-    titulo: 'Perfil',
-    texto:
-      'Edite seu nome e telefone, troque a foto, mude a aparência do app (claro/escuro) e troque a sua senha. ' +
-      'Dá também para instalar o app na tela inicial do celular e ativar avisos (notificações push), quando o ' +
-      'navegador permitir.',
-  },
-]
+function TopicoCard({ topico, cor }: { topico: Topico; cor: 'cyan' | 'lime' }) {
+  const [aberto, setAberto] = useState(false)
+  const tituloId = `guia-topico-${cor}-${topico.numero}`
+  return (
+    <li className="topico-guia">
+      <button type="button" className="topico-guia__cabeca" aria-expanded={aberto} aria-controls={tituloId} onClick={() => setAberto((a) => !a)}>
+        <span className={`topico-guia__numero topico-guia__numero--${cor}`}>{topico.numero}</span>
+        <Icone nome={topico.icone} tamanho={22} className="topico-guia__icone" />
+        <span className="topico-guia__textos">
+          <span className="topico-guia__titulo">{topico.titulo}</span>
+          <span className="topico-guia__resumo">{topico.resumo}</span>
+        </span>
+        <span className="topico-guia__ver">{aberto ? 'Fechar' : 'Ver passo a passo'}</span>
+      </button>
+      {aberto && (
+        <div className="topico-guia__corpo" id={tituloId}>
+          <Miniatura tipo={topico.miniatura} cor={cor} />
+          <div className="topico-guia__secao">
+            <h3>O que é</h3>
+            <p>{topico.oQueE}</p>
+          </div>
+          <div className="topico-guia__secao">
+            <h3>Para que serve</h3>
+            <p>{topico.paraQueServe}</p>
+          </div>
+          <div className="topico-guia__secao">
+            <h3>Como utilizar</h3>
+            <ol>
+              {topico.comoUtilizar.map((passo, i) => <li key={i}>{passo}</li>)}
+            </ol>
+          </div>
+          <p className="topico-guia__dica">
+            <Icone nome="info" tamanho={16} /> {topico.dica}
+          </p>
+        </div>
+      )}
+    </li>
+  )
+}
 
-const TOPICOS_TREINADOR: Topico[] = [
-  {
-    titulo: 'Hoje',
-    texto:
-      'É o painel do seu dia: as turmas de hoje com vagas e confirmados, o treino do dia, avisos para enviar ' +
-      'aos alunos, atalhos rápidos e alunos que precisam de atenção (muitas faltas ou muito tempo sem aparecer). ' +
-      'Também mostra a frequência do estúdio nas últimas semanas e um resumo da semana atual.',
-  },
-  {
-    titulo: 'Chamada',
-    texto:
-      'Para cada aula do dia, marque presença ou falta de cada aluno reservado. Também é aqui que você cancela ' +
-      'uma aula, se precisar.',
-  },
-  {
-    titulo: 'Turmas',
-    texto: 'Crie e edite as turmas recorrentes do estúdio: dia da semana, horário e número de vagas.',
-  },
-  {
-    titulo: 'Treinos',
-    texto: 'Registre e publique o treino do dia, para que ele apareça no Início de todos os alunos.',
-  },
-  {
-    titulo: 'Alunos',
-    texto:
-      'Convide novos alunos, monte o plano semanal de cada um, ative ou desative uma conta e, se precisar, ' +
-      'redefina a senha de um aluno. Também dá para ver o relatório mensal de frequência de cada um.',
-  },
-  {
-    titulo: 'Perfil',
-    texto:
-      'Além dos seus próprios dados, aqui o treinador também ajusta a aparência (claro/escuro) para todo o estúdio.',
-  },
-]
+function Abas({ ativa, onMudar }: { ativa: Papel; onMudar: (p: Papel) => void }) {
+  return (
+    <div className="guia-abas" role="tablist">
+      <button type="button" role="tab" aria-selected={ativa === 'aluno'}
+        className={`guia-abas__item guia-abas__item--cyan ${ativa === 'aluno' ? 'guia-abas__item--ativa' : ''}`}
+        onClick={() => onMudar('aluno')}>
+        <Icone nome="pessoa" tamanho={20} />
+        <span>
+          <strong>Sou aluno</strong>
+          <small>Reservar, acompanhar e usar o app no dia a dia</small>
+        </span>
+      </button>
+      <button type="button" role="tab" aria-selected={ativa === 'treinador'}
+        className={`guia-abas__item guia-abas__item--lime ${ativa === 'treinador' ? 'guia-abas__item--ativa' : ''}`}
+        onClick={() => onMudar('treinador')}>
+        <Icone nome="pessoas" tamanho={20} />
+        <span>
+          <strong>Sou treinador</strong>
+          <small>Turmas, treinos, alunos e o dia a dia do estúdio</small>
+        </span>
+      </button>
+    </div>
+  )
+}
 
 export function GuiaUso() {
   const { perfil } = useAuth()
   const ehTreinador = perfil?.papel === 'treinador'
+  const [aba, setAba] = useState<Papel>(ehTreinador ? 'treinador' : 'aluno')
   const voltar = ehTreinador ? '/treinador/perfil' : '/perfil'
+  const topicos = aba === 'treinador' ? TOPICOS_TREINADOR : TOPICOS_ALUNO
+  const cor: 'cyan' | 'lime' = aba === 'treinador' ? 'lime' : 'cyan'
 
   return (
-    <div className="tela">
-      <header className="titulo-aba">
-        <h1 className="titulo-aba__titulo">Guia de uso</h1>
+    <div className="tela tela-guia">
+      <header className="guia-cabecalho">
+        <p className="guia-cabecalho__etiqueta"><Icone nome="livro" tamanho={16} /> Central de aprendizagem</p>
+        <h1 className="guia-cabecalho__titulo">Aprenda a usar o RA Funcional</h1>
+        <p className="guia-cabecalho__subtitulo">
+          Encontre orientações práticas para aproveitar todos os recursos disponíveis no aplicativo.
+        </p>
       </header>
 
-      <p className="desempenho__apoio">
-        Um resumo rápido de cada parte do RA Funcional e para que ela serve.
-      </p>
+      {ehTreinador && <Abas ativa={aba} onMudar={setAba} />}
 
-      <section className="cartao" aria-labelledby="guia-aluno-titulo">
-        <h2 className="cartao__titulo" id="guia-aluno-titulo">Para alunos</h2>
-        {TOPICOS_ALUNO.map((t) => (
-          <details className="cartao guia-uso__item" key={t.titulo}>
-            <summary>
-              <Icone nome="livro" tamanho={16} /> {t.titulo}
-            </summary>
-            <p>{t.texto}</p>
-          </details>
-        ))}
-      </section>
+      <ul className="guia-grade">
+        {topicos.map((t) => <TopicoCard key={t.titulo} topico={t} cor={cor} />)}
+      </ul>
 
-      {ehTreinador && (
-        <section className="cartao" aria-labelledby="guia-treinador-titulo">
-          <h2 className="cartao__titulo" id="guia-treinador-titulo">Para o treinador</h2>
-          {TOPICOS_TREINADOR.map((t) => (
-            <details className="cartao guia-uso__item" key={t.titulo}>
-              <summary>
-                <Icone nome="livro" tamanho={16} /> {t.titulo}
-              </summary>
-              <p>{t.texto}</p>
-            </details>
-          ))}
-        </section>
-      )}
-
-      <Link to={voltar} className="inicio__link">Voltar ao Perfil</Link>
+      <Link to={voltar} className="guia-voltar">
+        <Icone nome="voltar" tamanho={16} /> Voltar ao Perfil
+      </Link>
     </div>
   )
 }
