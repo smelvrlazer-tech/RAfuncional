@@ -7,6 +7,7 @@ import { VisaoDispositivo } from './components/VisaoDispositivo'
 import { Convite } from './features/acesso/Convite'
 import { Entrar } from './features/acesso/Entrar'
 import { Agenda } from './features/agenda/Agenda'
+import { GuiaUso } from './features/guia/GuiaUso'
 import { InicioAluno } from './features/inicio/InicioAluno'
 import { LayoutAluno } from './features/LayoutAluno'
 import { MinhasAulas } from './features/minhas-aulas/MinhasAulas'
@@ -47,6 +48,7 @@ export function Rotas() {
         <Route path="treinos" element={<Treinos />} />
         <Route path="alunos" element={<Alunos />} />
         <Route path="perfil" element={<Perfil />} />
+        <Route path="guia" element={<GuiaUso />} />
         <Route path="*" element={<Navigate to="/treinador" replace />} />
       </Route>
       <Route element={<ExigeAluno />}>
@@ -56,6 +58,7 @@ export function Rotas() {
           <Route path="/minhas-aulas" element={<MinhasAulas />} />
           <Route path="/notificacoes" element={<Notificacoes />} />
           <Route path="/perfil" element={<Perfil />} />
+          <Route path="/guia" element={<GuiaUso />} />
         </Route>
         {/* O detalhe tem a própria barra de ação fixa; sem a barra de abas. */}
         <Route path="/sessao/:id" element={<DetalheSessao />} />

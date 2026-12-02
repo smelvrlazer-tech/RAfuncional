@@ -46,6 +46,13 @@ export function FrequenciaEstudio({ demo = false }: { demo?: boolean }) {
   const lista = atencao && atencao.length > 0 ? atencao : null
   if (!serie && !lista) return null
 
+  /* Escala do eixo vertical se ajusta ao maior valor real da série (nunca inventa dado,
+   * só decide até onde desenhar o eixo) — pedido depois do gráfico ficar achatado com
+   * ocupação baixa (0-3%) numa escala fixa de 0-100%. */
+  const ESCALAS_EIXO = [5, 10, 25, 50, 75, 100]
+  const maiorValor = serie ? Math.max(0, ...serie.map((s) => pct(s.confirmados, s.vagas))) : 0
+  const escalaEixo = ESCALAS_EIXO.find((e) => maiorValor <= e) ?? 100
+
   return (
     <div className="frequencia-estudio">
       {serie && (
@@ -63,7 +70,7 @@ export function FrequenciaEstudio({ demo = false }: { demo?: boolean }) {
           <GraficoLinha
             legenda="Ocupação por semana, em porcentagem"
             nomeSerie="Ocupação"
-            maximo={100}
+            maximo={escalaEixo}
             sufixo="%"
             pontos={serie.map((s, i) => ({
               rotulo: dm(s.semana_inicio),

@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthContext'
 import { Aviso, Avatar, Botao, Campo } from '../../components/Basicos'
 import { Icone } from '../../components/Icone'
@@ -151,6 +152,10 @@ export function Perfil() {
         </section>
       )}
       </div>
+
+      <Link to={perfil?.papel === 'treinador' ? '/treinador/guia' : '/guia'} className="cartao perfil__guia">
+        <Icone nome="livro" /> Guia de uso
+      </Link>
 
       <details className="cartao seguranca">
         <summary>Segurança: trocar senha</summary>

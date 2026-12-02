@@ -144,7 +144,11 @@ export function InicioTreinador() {
             numero={<>{fila}<span> {fila === 1 ? 'aluno aguardando' : 'alunos aguardando'}</span></>}
             apoio={fila > 0 && maiorFila ? `${maiorFila.turma_nome} ${formatarHora(maiorFila.inicia_em)} tem a maior fila` : 'Nenhuma fila hoje'} />
           <CartaoMetrica icone="relogio" rotulo="Frequência do mês" tom="violeta"
-            numero={<AnelProgresso percentual={pct(compareceuMes, reservasMes)} rotuloAria={`Frequência de ${pct(compareceuMes, reservasMes)}% no mês`} />}
+            numero={
+              <span className={`anel-frequencia-mes ${reservasMes === 0 ? 'anel-frequencia-mes--vazio' : ''}`}>
+                <AnelProgresso percentual={pct(compareceuMes, reservasMes)} rotuloAria={`Frequência de ${pct(compareceuMes, reservasMes)}% no mês`} />
+              </span>
+            }
             apoio={semMarcacao > 0 ? `${semMarcacao} aulas sem presença marcada` : `${compareceuMes} de ${reservasMes} aulas`} />
         </section>
 

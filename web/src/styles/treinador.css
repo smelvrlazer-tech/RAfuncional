@@ -976,11 +976,11 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  min-height: 84px;
+  min-height: 80px;
 }
 /* Anel um pouco menor nesta seção específica, pra caber no card mais compacto (~150px de
    altura total) pedido — o "grande" (128px) continua do tamanho normal nas demais telas. */
-.resumo-semana .anel--grande { width: 84px; height: 84px; }
+.resumo-semana .anel--grande { width: 72px; height: 72px; }
 /* As três colunas de largura igual só cabem a partir do desktop; no celular/tablet
    (abaixo de 900px) empilha, pra não espremer nem criar rolagem horizontal. */
 @media (max-width: 899px) {
@@ -1009,9 +1009,16 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
    de métrica) continua separado, em violeta. */
 .resumo-semana .anel__valor { stroke: var(--color-lime, var(--cor-sucesso-texto)); }
 .metricas--cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-/* Anel de "Frequência do mês" (sempre o 5º/último cartão) em violeta, combinando com o
-   ícone — os outros anéis do app (constância do aluno etc.) continuam ciano. */
-.metricas--cinco > *:last-child .anel__valor { stroke: var(--color-violet); }
+/* Anel de "Frequência do mês": 64px/5px de traço, trilha visível mesmo em 0% (o cinza
+   quase preto do tema escuro tornava a trilha invisível sem progresso), progresso em
+   violeta — combinando com o ícone. Os outros anéis do app (constância do aluno etc.)
+   continuam do jeito que estavam. */
+.anel-frequencia-mes .anel { width: 64px; height: 64px; }
+.anel-frequencia-mes .anel__fundo { stroke: #303039; stroke-width: 6.25; }
+.anel-frequencia-mes .anel__valor { stroke: var(--color-violet); stroke-width: 6.25; }
+.anel-frequencia-mes .anel__texto { fill: var(--cor-tinta); }
+/* Sem aulas no mês ainda: estado neutro, discreto, sem parecer erro. */
+.anel-frequencia-mes--vazio { opacity: 0.6; }
 /* No celular (2 colunas), o 5º cartão (Frequência do mês, com o anel) sobra sozinho na
    linha e deixa a outra coluna vazia do lado — melhor ele ocupar a linha toda e usar
    esse espaço de verdade (ícone+texto ao lado do anel, não embaixo). */

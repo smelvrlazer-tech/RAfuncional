@@ -47,8 +47,9 @@
 .linha-link__titulo { font-weight: 650; font-size: var(--t-texto); overflow-wrap: anywhere; }
 .dia-agenda { gap: var(--espaco-3); }
 
-/* Aulas encerradas, calendário e troca de senha: recolhidos por padrão (a informação segue a um toque). */
-.encerradas > summary, .calendario-detalhe > summary, .seguranca > summary {
+/* Aulas encerradas, calendário, troca de senha e os tópicos do guia de uso: recolhidos
+   por padrão (a informação segue a um toque). */
+.encerradas > summary, .calendario-detalhe > summary, .seguranca > summary, .guia-uso__item > summary {
   display: flex;
   align-items: center;
   min-height: 48px;
@@ -62,13 +63,13 @@
   cursor: pointer;
   list-style: none;
 }
-.encerradas > summary::-webkit-details-marker, .calendario-detalhe > summary::-webkit-details-marker, .seguranca > summary::-webkit-details-marker { display: none; }
-.encerradas > summary::after, .calendario-detalhe > summary::after, .seguranca > summary::after { content: '+'; margin-left: auto; font-size: var(--t-destaque); font-weight: 400; line-height: 1; }
-.encerradas[open] > summary::after, .calendario-detalhe[open] > summary::after, .seguranca[open] > summary::after { content: '\2212'; }
-.encerradas[open] > summary, .calendario-detalhe[open] > summary { margin-bottom: var(--espaco-3); }
-.encerradas > summary:hover, .calendario-detalhe > summary:hover, .seguranca > summary:hover { color: var(--cor-tinta); }
-.seguranca { padding: 0; background: transparent; box-shadow: none; }
-.seguranca[open] > .cartao { margin-top: var(--espaco-3); }
+.encerradas > summary::-webkit-details-marker, .calendario-detalhe > summary::-webkit-details-marker, .seguranca > summary::-webkit-details-marker, .guia-uso__item > summary::-webkit-details-marker { display: none; }
+.encerradas > summary::after, .calendario-detalhe > summary::after, .seguranca > summary::after, .guia-uso__item > summary::after { content: '+'; margin-left: auto; font-size: var(--t-destaque); font-weight: 400; line-height: 1; }
+.encerradas[open] > summary::after, .calendario-detalhe[open] > summary::after, .seguranca[open] > summary::after, .guia-uso__item[open] > summary::after { content: '\2212'; }
+.encerradas[open] > summary, .calendario-detalhe[open] > summary, .guia-uso__item[open] > summary { margin-bottom: var(--espaco-3); }
+.encerradas > summary:hover, .calendario-detalhe > summary:hover, .seguranca > summary:hover, .guia-uso__item > summary:hover { color: var(--cor-tinta); }
+.seguranca, .guia-uso__item { padding: 0; background: transparent; box-shadow: none; }
+.seguranca[open] > .cartao, .guia-uso__item[open] > .cartao { margin-top: var(--espaco-3); }
 
 /* Perfil: preferências (aparência, avisos, instalar) num cartão só, separadas por filete. */
 .grupo-cartoes { display: grid; border-radius: var(--raio-g); background: var(--cor-superficie); box-shadow: var(--sombra-cartao); }
@@ -129,7 +130,7 @@
 .grafico-linha__legenda { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: var(--t-legenda); color: var(--cor-texto-suave); }
 .grafico-linha__amostra { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--color-violet, var(--cor-acento-texto)); }
 .grafico-linha__vazio { color: var(--cor-texto-suave); font-size: var(--t-pequeno); }
-.grafico-linha__svg { width: 100%; height: 120px; overflow: visible; }
+.grafico-linha__svg { width: 100%; height: 125px; overflow: visible; }
 .grafico-linha__grade { stroke: var(--cor-linha); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.8; }
 .grafico-linha__eixo { fill: var(--cor-texto-suave); font-size: 10px; font-weight: 600; font-family: var(--fonte-texto); }
 /* Violeta pedido especificamente pra este gráfico, diferenciando de ciano/verde-lima
