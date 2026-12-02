@@ -8,4 +8,9 @@ describe('AnelProgresso', () => {
     expect(screen.getByRole('img', { name: 'Adesão de 75% no mês' })).toBeInTheDocument()
     expect(screen.getByText('75%')).toBeInTheDocument()
   })
+
+  it('com tamanho="grande", ganha a classe de destaque', () => {
+    const { container } = render(<AnelProgresso percentual={50} rotuloAria="x" tamanho="grande" />)
+    expect(container.querySelector('svg')).toHaveClass('anel--grande')
+  })
 })

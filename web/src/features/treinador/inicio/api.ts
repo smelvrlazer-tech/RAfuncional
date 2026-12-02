@@ -1,3 +1,4 @@
+import { buscarQuemVai, type ColegaConfirmado } from '../../../lib/inicio'
 import { intervaloSemanaSP } from '../../../lib/semana'
 import { supabase } from '../../../lib/supabase'
 import type { AulaTreinador } from '../painel/api'
@@ -74,6 +75,16 @@ export async function buscarAlunosAtencao(): Promise<AlunoEmAtencao[]> {
   const { data, error } = await supabase.rpc('treinador_alunos_atencao')
   if (error) throw error
   return (data ?? []) as AlunoEmAtencao[]
+}
+
+/** Quem confirmou em cada aula do dia, pra mostrar na agenda (não é a mesma coisa que
+ * "confirmados", o número — aqui são nome e foto de verdade). Uma falha isolada não
+ * derruba as outras: vira lista vazia pra aquela aula. */
+export async function buscarConfirmadosPorAula(sessaoIds: string[]): Promise<Record<string, ColegaConfirmado[]>> {
+  const entradas = await Promise.all(
+    sessaoIds.map(async (id) => [id, await buscarQuemVai(id).catch(() => [])] as const),
+  )
+  return Object.fromEntries(entradas)
 }
 
 /** Quantos alunos ativos existem hoje (mesma consulta que a tela Alunos já faz). */

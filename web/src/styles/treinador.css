@@ -918,10 +918,9 @@
 .tela-inicio-treinador__fundo .botao--contorno:hover:not(:disabled) {
   background: var(--cor-superficie-2);
 }
-.resumo-semana__topo { display: flex; align-items: center; gap: var(--espaco-4); margin-bottom: var(--espaco-4); }
-.resumo-semana__topo > div { min-width: 0; }
-.resumo-semana__numero { font-family: var(--fonte-numeros); font-size: var(--t-numero); line-height: 1; }
-.resumo-semana__numero span { font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--cor-texto-suave); font-weight: 400; }
+.resumo-semana__topo { display: flex; align-items: center; gap: var(--espaco-5); }
+.resumo-semana__lista { display: grid; gap: 8px; min-width: 0; font-size: var(--t-texto); color: var(--cor-texto-suave); }
+.resumo-semana__lista strong { color: var(--cor-tinta); font-weight: 700; }
 .metricas--cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cartao-metrica {
   position: relative;
@@ -1001,13 +1000,28 @@
 .turmas-hoje__texto { flex: 1 1 140px; min-width: 0; display: grid; }
 .turmas-hoje__nome { font-weight: 600; }
 .turmas-hoje__meta { font-size: var(--t-legenda); color: var(--cor-texto-suave); }
-.semana-barras { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-items: end; }
-.semana-barras__dia { display: grid; justify-items: center; gap: 6px; }
-.semana-barras__valor { font-size: var(--t-legenda); color: var(--cor-texto-suave); }
-.semana-barras__coluna { display: flex; align-items: flex-end; width: 100%; max-width: 56px; height: 64px; border-radius: var(--raio-p); background: var(--cor-marca); overflow: hidden; }
-.semana-barras__preenchido { display: block; width: 100%; background: var(--cor-acento); }
-.semana-barras__rotulo { font-size: var(--t-legenda); font-weight: 600; color: var(--cor-texto-suave); }
-.semana-barras__dia--hoje .semana-barras__rotulo { color: var(--cor-acento-texto); }
+.pilha-avatares { display: inline-flex; margin-top: 4px; }
+.pilha-avatares__item {
+  width: 22px;
+  height: 22px;
+  font-size: 0.65rem;
+  border: 2px solid var(--cor-superficie);
+  margin-left: -8px;
+}
+.pilha-avatares__item:first-child { margin-left: 0; }
+.pilha-avatares__resto {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: -8px;
+  border: 2px solid var(--cor-superficie);
+  border-radius: 50%;
+  background: var(--cor-superficie-2);
+  color: var(--cor-texto-suave);
+  font-size: 0.6rem;
+  font-weight: 650;
+}
 @media (min-width: 900px) {
   .metricas--cinco { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .inicio-treinador__grade { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }

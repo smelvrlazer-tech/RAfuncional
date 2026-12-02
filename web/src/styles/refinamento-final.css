@@ -84,15 +84,19 @@
 
 /* Início do treinador */
 .tela-inicio-treinador { gap: 18px; }
+/* Cabeçalho mais expressivo (pedido depois de comparar com a referência): mais alto,
+   a foto respira mais, a saudação ganha mais presença. */
 .inicio-treinador__capa {
-  min-height: 168px;
+  min-height: 260px;
   align-items: end;
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
 }
-.inicio-treinador__capa .controle__texto { display: flex; align-items: center; gap: 14px; }
-.inicio-treinador__capa .controle__titulo { font-size: clamp(2rem, 4vw, 3rem); }
+.inicio-treinador__capa .controle__texto { display: flex; align-items: center; gap: 18px; }
+.inicio-treinador__capa .controle__titulo { font-size: clamp(2.5rem, 5vw, 3.6rem); }
+.inicio-treinador__capa .controle__sobre { font-size: var(--t-texto); }
 .inicio-treinador__capa .controle__lado { gap: 10px; }
+.inicio-treinador__capa .avatar--grande { width: 64px; height: 64px; }
 .metricas--quatro {
   border: 1px solid var(--cor-linha);
   border-radius: 12px;
@@ -123,9 +127,9 @@
 .frequencia-estudio { gap: 16px; }
 .frequencia-estudio > .cartao { border-radius: 12px; padding: 18px; }
 @media (max-width: 899px) {
-  .inicio-treinador__capa { min-height: 150px; }
+  .inicio-treinador__capa { min-height: 200px; }
   .inicio-treinador__capa .controle__texto { gap: 10px; }
-  .inicio-treinador__capa .controle__titulo { font-size: 2.2rem; }
+  .inicio-treinador__capa .controle__titulo { font-size: 2.4rem; }
   .metricas--quatro > .metrica { min-height: 104px; padding: 13px; }
   .inicio-treinador__grade { grid-template-columns: minmax(0,1fr); }
   .inicio-treinador__grade .cartao { padding: 16px; }

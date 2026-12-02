@@ -1200,6 +1200,7 @@
 .desempenho__meta { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--cor-linha); }
 .desempenho__meta-linha { display: flex; justify-content: space-between; gap: 12px; font-size: var(--t-pequeno); }
 .anel { width: 84px; height: 84px; flex: none; }
+.anel--grande { width: 128px; height: 128px; }
 .anel__fundo { fill: none; stroke: var(--cor-marca); stroke-width: 8; }
 .anel__valor { fill: none; stroke: var(--cor-acento); stroke-width: 8; stroke-linecap: round; transition: stroke-dasharray var(--medio) var(--curva-saida); }
 @media (prefers-reduced-motion: reduce) { .anel__valor { transition: none; } }

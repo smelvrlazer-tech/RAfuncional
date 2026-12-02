@@ -4,6 +4,7 @@ import { useAuth } from '../../../auth/AuthContext'
 import { AnelProgresso } from '../../../components/AnelProgresso'
 import { Aviso, Avatar, Botao } from '../../../components/Basicos'
 import { CartaoMetrica } from '../../../components/CartaoMetrica'
+import { PilhaAvatares } from '../../../components/PilhaAvatares'
 import { AcoesRapidas } from './AcoesRapidas'
 import { FrequenciaEstudio } from './FrequenciaEstudio'
 import { Capa } from '../../../components/Capa'
@@ -18,19 +19,20 @@ import { relatorioMensal } from '../alunos/api'
 import { Anuncio, EstadoLista, type Retorno } from '../comum'
 import { buscarAulasDoDia } from '../painel/api'
 import { useCarga } from '../useCarga'
-import { buscarSemana, buscarTreinoDoDia, contarAlunosAtivos, contarPresencas } from './api'
+import { buscarConfirmadosPorAula, buscarSemana, buscarTreinoDoDia, contarAlunosAtivos, contarPresencas } from './api'
 
 async function carregar(hoje: string) {
   const aulas = await buscarAulasDoDia(hoje)
   const ativas = aulas.filter((a) => !a.cancelada)
-  const [semana, presencas, treino, relatorio, alunosAtivos] = await Promise.all([
+  const [semana, presencas, treino, relatorio, alunosAtivos, confirmadosPorAula] = await Promise.all([
     buscarSemana(hoje),
     contarPresencas(ativas.map((a) => a.id)),
     buscarTreinoDoDia(hoje).catch(() => null),
     relatorioMensal(Number(hoje.slice(0, 4)), Number(hoje.slice(5, 7))).catch(() => []),
     contarAlunosAtivos().catch(() => null),
+    buscarConfirmadosPorAula(ativas.map((a) => a.id)),
   ])
-  return { aulas, semana, presencas, treino, relatorio, alunosAtivos }
+  return { aulas, semana, presencas, treino, relatorio, alunosAtivos, confirmadosPorAula }
 }
 
 const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0)
@@ -73,6 +75,10 @@ export function InicioTreinador() {
   const semanaConf = dias.reduce((n, d) => n + (porDia.get(d.chave)?.conf ?? 0), 0)
   const semanaVagas = dias.reduce((n, d) => n + (porDia.get(d.chave)?.vagas ?? 0), 0)
   const diasComAula = dias.filter((d) => (porDia.get(d.chave)?.vagas ?? 0) > 0).length
+  const melhorDia = dias
+    .map((d) => ({ rotulo: `${d.semanaCurta} ${d.numero}`, pct: pct(porDia.get(d.chave)?.conf ?? 0, porDia.get(d.chave)?.vagas ?? 0) }))
+    .filter((d) => d.pct > 0)
+    .sort((a, b) => b.pct - a.pct)[0]
 
   async function enviar(e: FormEvent) {
     e.preventDefault()
@@ -148,6 +154,7 @@ export function InicioTreinador() {
                       <span className="turmas-hoje__texto">
                         <span className="turmas-hoje__nome">{a.turma_nome}</span>
                         <span className="turmas-hoje__meta">{a.confirmados}/{a.vagas} vagas{a.na_espera > 0 ? ` · ${a.na_espera} na fila` : ''}</span>
+                        <PilhaAvatares pessoas={dados?.confirmadosPorAula[a.id] ?? []} />
                       </span>
                       <Chip tom={estado.tom}>{estado.rotulo}</Chip>
                       <Link to={`/treinador/sessao/${a.id}`} className="botao botao--contorno botao--pequeno">
@@ -194,27 +201,13 @@ export function InicioTreinador() {
         <section className="cartao resumo-semana" aria-labelledby="titulo-semana">
           <h2 className="cartao__titulo" id="titulo-semana">Resumo da semana</h2>
           <div className="resumo-semana__topo">
-            <AnelProgresso percentual={pct(semanaConf, semanaVagas)} rotuloAria={`Ocupação de ${pct(semanaConf, semanaVagas)}% nesta semana`} />
-            <div>
-              <p className="resumo-semana__numero">{semanaConf}<span> de {semanaVagas} vagas preenchidas</span></p>
-              <p className="desempenho__apoio">{diasComAula} {diasComAula === 1 ? 'dia com aula' : 'dias com aula'} nesta semana (seg. a sáb.)</p>
-            </div>
+            <AnelProgresso tamanho="grande" percentual={pct(semanaConf, semanaVagas)} rotuloAria={`Ocupação de ${pct(semanaConf, semanaVagas)}% nesta semana`} />
+            <ul className="resumo-semana__lista">
+              <li><strong>{semanaConf}</strong> de {semanaVagas} vagas preenchidas</li>
+              <li><strong>{diasComAula}</strong> {diasComAula === 1 ? 'dia com aula' : 'dias com aula'} nesta semana (seg. a sáb.)</li>
+              {melhorDia && <li>Dia mais cheio: <strong>{melhorDia.rotulo}</strong> ({melhorDia.pct}%)</li>}
+            </ul>
           </div>
-          <ul className="semana-barras">
-            {dias.map((d) => {
-              const v = porDia.get(d.chave)
-              const p = v ? pct(v.conf, v.vagas) : 0
-              return (
-                <li key={d.chave} className={`semana-barras__dia ${d.hoje ? 'semana-barras__dia--hoje' : ''}`}>
-                  <span className="semana-barras__valor">{v ? `${v.conf}/${v.vagas}` : '–'}</span>
-                  <span className="semana-barras__coluna" role="img" aria-label={v ? `${v.conf} de ${v.vagas} vagas, ${p}%` : 'sem aulas'}>
-                    <span className="semana-barras__preenchido" style={{ height: `${p}%` }} />
-                  </span>
-                  <span className="semana-barras__rotulo">{d.semanaCurta} {d.numero}</span>
-                </li>
-              )
-            })}
-          </ul>
         </section>
       </EstadoLista>
       </div>
