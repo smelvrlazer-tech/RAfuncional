@@ -137,7 +137,7 @@ export function InicioTreinador() {
         </section>
 
         <div className="inicio-treinador__grade">
-          <section className="cartao" aria-labelledby="titulo-turmas-hoje">
+          <section className="cartao cartao--principal" aria-labelledby="titulo-turmas-hoje">
             <div className="cartao__cabeca">
               <h2 className="cartao__titulo" id="titulo-turmas-hoje">Turmas de hoje</h2>
               <Link to="/treinador/turmas" className="inicio__link">Ver agenda →</Link>

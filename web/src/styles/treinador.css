@@ -745,7 +745,7 @@
     border: 0;
   }
   .lateral__marca { padding-inline: 12px; }
-  .lateral__nav ul { grid-template-columns: 1fr; gap: 2px; }
+  .lateral__nav ul { grid-template-columns: 1fr; gap: 4px; }
   .lateral__item {
     display: flex;
     align-items: center;
@@ -764,12 +764,15 @@
   }
   .lateral__item.active svg { color: var(--cor-sobre-acento); }
   .lateral__item.active::after { display: none; }
+  /* Traço separa o grupo de navegação do grupo de identidade (frase + perfil + sair),
+     em vez de só espaçamento igual pra tudo. */
   .lateral__motivacao {
     display: flex;
     align-items: center;
     gap: 8px;
     margin-top: auto;
-    padding: 10px 12px;
+    padding: 14px 12px 0;
+    border-top: 1px solid var(--cor-linha);
     border-radius: var(--raio-m);
     background: var(--cor-superficie-2);
     color: var(--cor-texto-suave);
@@ -906,6 +909,11 @@
 .tela-inicio-treinador__fundo .acoes-rapidas__item {
   box-shadow: 0 0 0 1px #303632;
   transition: box-shadow var(--rapido) var(--curva-saida), transform var(--rapido) var(--curva-saida);
+}
+/* Nem todo cartão tem o mesmo peso: "Turmas de hoje" é a informação principal da tela
+   (pedido explícito: "a informação mais importante deve chamar atenção primeiro"). */
+.tela-inicio-treinador__fundo .cartao--principal {
+  box-shadow: 0 0 0 1px #303632, inset 0 2px 0 0 var(--cor-acento);
 }
 .tela-inicio-treinador__fundo .cartao:hover,
 .tela-inicio-treinador__fundo .cartao-metrica:hover,

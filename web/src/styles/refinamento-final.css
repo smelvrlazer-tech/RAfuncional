@@ -93,7 +93,9 @@
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
 }
 .inicio-treinador__capa .controle__texto { display: flex; align-items: center; gap: 18px; }
-.inicio-treinador__capa .controle__titulo { font-size: clamp(2.5rem, 5vw, 3.6rem); }
+/* 36-40px pedido na tabela de tipografia; o cabeçalho ficou maior (260px) mas o título
+   em si segue a escala pedida, não a altura do banner. */
+.inicio-treinador__capa .controle__titulo { font-size: clamp(2.25rem, 4vw, 2.5rem); }
 .inicio-treinador__capa .controle__sobre { font-size: var(--t-texto); }
 .inicio-treinador__capa .controle__lado { gap: 10px; }
 .inicio-treinador__capa .avatar--grande { width: 64px; height: 64px; }
