@@ -49,10 +49,11 @@
     line-height: 1.05;
     white-space: nowrap;
   }
-  .lateral__item svg { width: 19px; height: 19px; }
+  .lateral__item svg { width: 21px; height: 21px; }
   .lateral__item.active {
     color: var(--cor-acento);
     background: var(--cor-superficie-2);
+    border-radius: var(--raio-p);
   }
   .lateral__item.active::after { left: 32%; right: 32%; height: 2px; }
   .painel__conteudo {
@@ -129,22 +130,32 @@
 .frequencia-estudio { gap: 16px; }
 .frequencia-estudio > .cartao { border-radius: 12px; padding: 18px; }
 @media (max-width: 899px) {
-  .inicio-treinador__capa { min-height: 200px; }
+  /* Cabeçalho mais baixo no celular: o pedido explícito foi "evitar cabeçalho excessivamente
+     alto" — 200px deixava sobra vazia acima do texto (align-items: end). */
+  .inicio-treinador__capa { min-height: 150px; }
   .inicio-treinador__capa .controle__texto { gap: 10px; }
-  .inicio-treinador__capa .controle__titulo { font-size: 2.4rem; }
+  .inicio-treinador__capa .controle__titulo { font-size: 2rem; }
+  .inicio-treinador__capa .avatar--grande { width: 52px; height: 52px; }
   .metricas--quatro > .metrica { min-height: 104px; padding: 13px; }
   .inicio-treinador__grade { grid-template-columns: minmax(0,1fr); }
   .inicio-treinador__grade .cartao { padding: 16px; }
-  .turmas-hoje__item { grid-template-columns: 58px minmax(0,1fr) auto; gap: 5px 9px; }
+  .turmas-hoje__item { grid-template-columns: 58px minmax(0,1fr) auto; gap: 5px 9px; padding: 12px 0; border-bottom: 1px solid var(--cor-linha); }
+  .turmas-hoje__item:last-child { border-bottom: 0; }
   .turmas-hoje__hora { font-size: 1.7rem; }
   .turmas-hoje__item > .chip { font-size: .7rem; }
-  .turmas-hoje__item > .botao { min-height: 40px; }
+  /* Alvo de toque de ~44-48px pedido para o celular (Chamada/Abrir). */
+  .turmas-hoje__item > .botao { min-height: 44px; padding-inline: 14px; }
   .semana-barras__coluna { height: 82px; }
 }
+@media (max-width: 430px) {
+  .inicio-treinador__capa { min-height: 136px; }
+  .inicio-treinador__capa .controle__titulo { font-size: 1.8rem; }
+}
 @media (max-width: 390px) {
-  .turmas-hoje__item { grid-template-columns: 54px minmax(0,1fr); grid-template-areas: 'hora texto' 'hora status' 'hora acao'; }
+  .turmas-hoje__item { grid-template-columns: 54px minmax(0,1fr); grid-template-areas: 'hora texto' 'hora status' 'hora acao'; row-gap: 8px; }
   .turmas-hoje__item > .chip,
   .turmas-hoje__item > .botao { justify-self: start; }
+  .turmas-hoje__item > .botao { width: 100%; }
 }
 
 /* Chamada e detalhe de sessão */
