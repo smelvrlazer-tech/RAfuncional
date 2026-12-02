@@ -277,6 +277,14 @@
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
+/* Rodada "Chamada": cada número do placar ganha a cor do que ele representa (mesma paleta
+   compartilhada da tela Hoje), pra escanear o dia mais rápido. Só nestes dois placares
+   (painel do dia e da sessão) — o resto do app continua com a cor neutra de --placar dd. */
+.placar--dia div:nth-child(1) dd { color: var(--color-cyan); }
+.placar--dia div:nth-child(2) dd { color: var(--color-lime); }
+.placar--dia div:nth-child(3) dd { color: var(--color-amber); }
+.placar--sessao div:nth-child(1) dd { color: var(--color-lime); }
+.placar--sessao div:nth-child(2) dd { color: var(--color-amber); }
 
 /* ------------------------------------------------------------ painel do dia: aulas */
 .grade-aulas {
@@ -293,6 +301,22 @@
   box-shadow: var(--sombra-cartao);
 }
 .aula:hover { box-shadow: 0 0 0 1px var(--cor-tinta); }
+/* Rodada "Chamada": uma faixa de 3px no topo do cartão, pela cor do estado da aula — dá pra
+   escanear o dia inteiro (aberta/lotada/encerrada/cancelada) sem ler o chip de cada uma.
+   Puramente decorativo (não é o único sinal: o chip com ícone continua ali). */
+.aula::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--color-cyan);
+}
+.aula--lotada::before,
+.aula--bloqueada::before { background: var(--color-amber); }
+.aula--cancelada::before { background: var(--color-coral); }
+.aula--encerrada::before { background: var(--cor-linha-forte); }
+/* A faixa amber de "fila" já fica no rodapé: se a aula também estiver lotada/fechada, o topo
+   já avisa. Aberta sem fila e sem estar lotada é a única "tudo bem, segue o jogo" (ciano). */
 .aula__faixa {
   display: flex;
   align-items: center;
@@ -352,6 +376,13 @@
 }
 .aula--encerrada .aula__hora,
 .aula--cancelada .aula__nome { color: var(--cor-texto-suave); }
+/* Âmbar pra status que pede atenção do treinador (fechado ou lotado), só na grade de aulas do
+   dia — mesmo critério já usado em .turmas-hoje (rodada 5 da tela Hoje): "âmbar = atenção". */
+.grade-aulas .chip--bloqueada,
+.grade-aulas .chip--lotada {
+  background: var(--cor-aviso-fundo);
+  color: var(--cor-aviso-texto);
+}
 /* Fila de espera: rodapé em amarelo claro (é a exceção que pede atenção). */
 .aula__fila-faixa {
   padding: 12px 16px 14px;
@@ -373,10 +404,15 @@
 .chamada__ok { flex: none; color: var(--cor-sucesso-texto); }
 .chamada__pos {
   flex: none;
-  min-width: 30px;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--cor-aviso-fundo);
   font-family: var(--fonte-numeros);
   font-weight: 700;
-  font-size: var(--t-destaque);
+  font-size: var(--t-pequeno);
   color: var(--cor-aviso-texto);
   text-align: center;
 }
@@ -399,6 +435,12 @@
 .controle__status { display: flex; }
 .sessao-grade { display: grid; gap: var(--espaco-4); align-items: start; }
 .lista-sessao__num { color: var(--cor-texto-suave); }
+/* Confirmados (lime) e Lista de espera (âmbar) ganham um filete colorido no topo — mesma
+   lógica de "cor com sentido, não decoração" e a mesma técnica (sombra inset, acompanha o
+   raio do cartão) já usada em .cartao-metrica--destaque na tela Hoje: lima é quem já tem
+   vaga garantida, âmbar é quem está esperando (chamando atenção pra promover/organizar). */
+.lista-sessao--confirmados { box-shadow: var(--sombra-cartao), inset 0 2px 0 0 var(--color-lime); }
+.lista-sessao--fila { box-shadow: var(--sombra-cartao), inset 0 2px 0 0 var(--color-amber); }
 .lista-sessao__itens { display: grid; }
 .lista-sessao__item {
   display: flex;

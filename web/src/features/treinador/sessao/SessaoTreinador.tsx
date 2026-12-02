@@ -26,7 +26,7 @@ function ListaAlunos({ titulo, alunos, fila, onRemover, podeRemover, onPresenca 
 }) {
   const Tag = fila ? 'ol' : 'ul'
   return (
-    <section className="cartao lista-sessao" aria-label={titulo}>
+    <section className={`cartao lista-sessao ${fila ? 'lista-sessao--fila' : 'lista-sessao--confirmados'}`} aria-label={titulo}>
       <h2 className="cartao__titulo">{titulo} <span className="lista-sessao__num">({alunos.length})</span></h2>
       {alunos.length === 0 ? (
         <p className="aula__nada">{fila ? 'Ninguém na lista de espera.' : 'Ninguém confirmado.'}</p>
@@ -137,7 +137,7 @@ export function SessaoTreinador() {
               subtitulo={`${formatarIntervalo(aula.inicia_em, aula.duracao_min)} · ${aula.duracao_min} min`}
             >
               <div className="controle__status"><Chip tom={estado.tom}>{estado.rotulo}</Chip></div>
-              <dl className="placar">
+              <dl className="placar placar--sessao">
                 <div><dt>Confirmados</dt><dd>{lista.confirmados.length}/{aula.vagas}</dd></div>
                 <div><dt>Na fila</dt><dd>{lista.espera.length}</dd></div>
               </dl>

@@ -51,7 +51,7 @@ export function PainelDia() {
             <Icone nome="seta" tamanho={20} /><span className="sr-only">Próximo dia</span>
           </button>
         </nav>
-        <dl className="placar">
+        <dl className="placar placar--dia">
           <div><dt>Aulas</dt><dd>{dados ? resumo.aulas : '–'}</dd></div>
           <div><dt>Confirmados</dt><dd>{dados ? `${resumo.confirmados}/${resumo.vagas}` : '–'}</dd></div>
           <div><dt>Na fila</dt><dd>{dados ? resumo.fila : '–'}</dd></div>
