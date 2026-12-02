@@ -146,6 +146,9 @@
    ~240px, pedido explícito pra não ficarem desproporcionais um com o outro. */
 @media (min-width: 900px) {
   .frequencia-estudio:has(> :nth-child(2)) > .cartao { min-height: 240px; }
+  /* "Precisa de atenção" não precisa da mesma altura do gráfico ao lado (que fica intocado):
+     ~160px, altura automática, alinhado ao topo — pedido explícito desta rodada. */
+  .frequencia-estudio > .cartao:nth-child(2) { min-height: 160px; height: auto; padding: 16px; align-self: start; }
   .frequencia-estudio > .cartao:first-child { padding: 16px; }
   .frequencia-estudio > .cartao .cartao__titulo { font-size: 18px; }
   .frequencia-estudio__cabeca + .desempenho__apoio { font-size: 12px; }

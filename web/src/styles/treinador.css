@@ -980,7 +980,13 @@ body:has(.tela-inicio-treinador) { background: #080a09; }
 }
 /* Anel um pouco menor nesta seção específica, pra caber no card mais compacto (~150px de
    altura total) pedido — o "grande" (128px) continua do tamanho normal nas demais telas. */
-.resumo-semana .anel--grande { width: 72px; height: 72px; }
+.resumo-semana .anel--grande { width: 72px; height: 72px; flex-shrink: 0; min-width: 72px; min-height: 72px; }
+/* Traço 6px e trilha visível (pedido explícito): o SVG tem viewBox 80 renderizado em 72px
+   (escala 0.9), então stroke-width/font-size em CSS precisam do valor "real" dividido pela
+   escala pra renderizar exatamente 6px e 16px — mesma lógica já usada no anel de Frequência do mês. */
+.resumo-semana .anel--grande .anel__fundo { stroke: #303638; stroke-width: 6.667; }
+.resumo-semana .anel--grande .anel__valor { stroke-width: 6.667; }
+.resumo-semana .anel--grande .anel__texto { font-size: 17.78px; font-weight: 700; }
 /* As três colunas de largura igual só cabem a partir do desktop; no celular/tablet
    (abaixo de 900px) empilha, pra não espremer nem criar rolagem horizontal. */
 @media (max-width: 899px) {
