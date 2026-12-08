@@ -698,6 +698,49 @@
   color: var(--cor-acento-texto);
 }
 
+/* Vídeo do YouTube: miniatura real (capa 16:9 + botão de play por cima), não só um link. */
+.video-miniatura {
+  display: block;
+  border-radius: var(--raio-g);
+  overflow: hidden;
+  box-shadow: var(--sombra-cartao);
+  color: var(--cor-tinta);
+  text-decoration: none;
+}
+.video-miniatura__capa {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--cor-superficie-2);
+}
+.video-miniatura__imagem { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-miniatura__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 48px;
+  height: 48px;
+  padding-left: 3px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(9, 13, 15, 0.72);
+  color: var(--cor-acento);
+  transition: background var(--rapido) ease, color var(--rapido) ease;
+}
+.video-miniatura:hover .video-miniatura__play { background: var(--cor-acento); color: var(--cor-marca); }
+.video-miniatura__legenda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: var(--t-pequeno);
+  background: var(--cor-superficie);
+}
+.video-miniatura__plataforma { font-weight: 500; font-size: var(--t-legenda); color: var(--cor-acento-texto); white-space: nowrap; }
+
 
 /* ------------------------------------------------------------ notificações */
 .notificacoes__topo {

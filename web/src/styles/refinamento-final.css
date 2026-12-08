@@ -279,6 +279,10 @@
   .nav-inferior__item svg { width: 21px; height: 21px; }
   .nav-inferior__espaco { height: calc(76px + env(safe-area-inset-bottom, 0px)); }
   .app-aluno__conteudo { padding-bottom: 8px; }
+  /* O detalhe da aula (/sessao/:id) agora também mora dentro da casca com a barra de abas —
+     a própria barra de ação (Reservar/Cancelar) para por cima dela, não atrás. */
+  .app-aluno .barra-acao { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .app-aluno .tela--detalhe .barra-acao { margin-bottom: 0; }
 }
 @media (min-width: 900px) {
   /* Mesma largura de sidebar do redesign global (etapa 2), pro app do aluno e do treinador
@@ -292,9 +296,6 @@
 }
 .tela--inicio { gap: 20px; }
 .tela--inicio > .seu-mes { border-radius: 12px; padding: 18px; }
-.seu-mes__grade { margin-top: 12px; }
-.seu-mes__grade > div { gap: 4px; }
-.seu-mes .metrica__numero { font-size: clamp(1.9rem, 4vw, 2.4rem); }
 .hero-aula { border-radius: 12px; padding: 18px; }
 .hero-aula__quando { font-size: clamp(2.25rem, 8vw, 2.8rem); }
 .dia-agenda { gap: 12px; }

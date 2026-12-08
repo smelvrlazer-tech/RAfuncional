@@ -4,11 +4,9 @@
  * cartão para o que cabe numa linha; espaço reservado enquanto carrega (sem salto de layout).
  */
 
-/* "Seu mês": um cartão só, três números separados por filete (antes eram três cartões). */
-.seu-mes__grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--espaco-1); }
-.seu-mes__grade > div { padding: 0 var(--espaco-3); display: grid; align-content: start; gap: 2px; }
-.seu-mes__grade > div:first-child { padding-left: 0; }
-.seu-mes__grade > div + div { border-left: 1px solid var(--cor-linha); }
+/* "Seu mês" voltou a usar CartaoMetrica (ver telas.css), igual ao tratamento premium que a
+   Hoje do treinador já tem — as regras de grade com filete que existiam aqui (fase A1,
+   11/11/2026) ficaram sem efeito e foram removidas. */
 .seu-mes .plano, .desempenho .plano {
   margin-top: var(--espaco-4);
   padding: var(--espaco-3) 0 0;
@@ -89,10 +87,7 @@
 .anel__texto { font-size: 20px; }
 
 /* Espaço reservado (sem salto de layout enquanto os dados chegam). */
-.seu-mes__grade > div { min-height: 76px; }
 .calendario-detalhe { min-height: 48px; }
-.seu-mes .metrica__apoio { min-height: 1.4em; }
-.seu-mes__grade .metrica__numero { min-height: 1.1em; }
 .seu-mes { min-height: 200px; }
 
 /* Carregamento que demorou (ex.: sem internet): mensagem + tentar de novo, nunca fica preso. */
@@ -143,24 +138,12 @@
 .grafico-linha__rotulos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; text-align: center; }
 .grafico-linha__rotulos li { font-size: var(--t-legenda); color: var(--cor-texto-suave); line-height: 1.5; }
 .grafico-linha__rotulos li.grafico-linha__rotulo--atual { font-weight: 650; color: var(--cor-tinta); }
+/* Linha de referência tracejada (ex.: plano semanal do aluno) — mesma ideia que a Hoje do
+   treinador não precisou, mas o app do aluno sempre teve (antes em .barras-sem__marco). */
+.grafico-linha__marco { stroke: var(--cor-tinta); stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0.75; }
+.grafico-linha__marco-legenda { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: var(--t-legenda); color: var(--cor-texto-suave); }
+.grafico-linha__marco-traco { display: inline-block; width: 18px; border-top: 2px dashed var(--cor-tinta); }
 
-/* ---- Fase B: barras semanais e lista de atenção ---- */
-.barras-sem { margin: 0; display: grid; gap: var(--espaco-2); }
-.barras-sem__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; align-items: end; }
-.barras-sem__item { display: grid; justify-items: center; gap: 4px; min-width: 0; }
-.barras-sem__valor { font-family: var(--fonte-numeros); font-size: var(--t-destaque); line-height: 1; font-variant-numeric: tabular-nums; }
-/* padding-top reserva respiro: a barra e a linha de meta nunca colam no número acima, mesmo quando o valor bate no topo da escala. */
-.barras-sem__coluna { position: relative; width: 100%; max-width: 40px; height: 96px; padding-top: 14px; border-radius: var(--raio-p); background: var(--cor-superficie-2); box-shadow: inset 0 0 0 1px var(--cor-linha); display: flex; align-items: flex-end; }
-.barras-sem__preenchido { display: block; width: 100%; background: var(--cor-acento-texto); border-radius: var(--raio-p) var(--raio-p) 0 0; min-height: 0; transition: height var(--medio) var(--curva-saida); }
-.barras-sem__item--atual .barras-sem__preenchido { background: var(--cor-acento); box-shadow: inset 0 0 0 1px var(--cor-acento-texto); }
-.barras-sem__marco { position: absolute; left: -3px; right: -3px; height: 0; border-top: 2px dashed var(--cor-tinta); transition: bottom var(--medio) var(--curva-saida); }
-@media (prefers-reduced-motion: reduce) {
-  .barras-sem__preenchido, .barras-sem__marco { transition: none; }
-}
-.barras-sem__rotulo { font-size: var(--t-legenda); color: var(--cor-texto-suave); white-space: nowrap; }
-.barras-sem__item--atual .barras-sem__rotulo { color: var(--cor-tinta); font-weight: 650; }
-.barras-sem__legenda { display: flex; align-items: center; gap: 8px; font-size: var(--t-legenda); color: var(--cor-texto-suave); }
-.barras-sem__traco { display: inline-block; width: 18px; border-top: 2px dashed var(--cor-tinta); }
 .evolucao { display: grid; gap: var(--espaco-2); margin-top: var(--espaco-4); padding-top: var(--espaco-3); border-top: 1px solid var(--cor-linha); }
 .evolucao__titulo { font-family: var(--fonte-texto); font-size: var(--t-pequeno); font-weight: 650; letter-spacing: 0; }
 .frequencia-estudio { display: grid; gap: var(--espaco-4); grid-template-columns: minmax(0, 1fr); align-items: start; }

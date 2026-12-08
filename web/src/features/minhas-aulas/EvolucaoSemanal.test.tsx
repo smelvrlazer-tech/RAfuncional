@@ -22,7 +22,8 @@ describe('EvolucaoSemanal', () => {
       : { data: { aulas_semana: 3, usadas_semana: 2 }, error: null })
     render(<EvolucaoSemanal />)
     expect(await screen.findByRole('heading', { name: /Suas últimas 2 semanas/ })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: /Semana de 02\/11: 2 aulas com presença de 3 reservadas/ })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Aulas com presença por semana' })).toBeInTheDocument()
+    expect(screen.getAllByText('Semana de 02/11: 2 aulas com presença de 3 reservadas').length).toBeGreaterThan(0)
     expect(await screen.findByText('Seu plano: 3 por semana')).toBeInTheDocument()
   })
 

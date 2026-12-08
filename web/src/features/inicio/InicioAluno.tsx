@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthContext'
 import { Aviso, Avatar, Botao } from '../../components/Basicos'
 import { Capa } from '../../components/Capa'
+import { CartaoMetrica } from '../../components/CartaoMetrica'
 import { Coach } from '../../components/Coach'
 import { Icone } from '../../components/Icone'
 import { chaveDiaSP, formatarHora, formatarIntervalo, rotuloDiaLongo } from '../../lib/datetime'
@@ -96,22 +97,23 @@ export function InicioAluno() {
 
       <section className="cartao seu-mes" aria-labelledby="titulo-seu-mes">
         <h2 className="cartao__titulo" id="titulo-seu-mes">Seu mês</h2>
-        <div className="seu-mes__grade">
-          <div>
-            <p className="metrica__numero">{painel?.compareceu_mes ?? '–'}</p>
-            <p className="metrica__rotulo">Aulas no mês</p>
-            <p className="metrica__apoio">{painel ? `Constância ${constanciaDoMes(painel.compareceu_mes, painel.reservas_mes)}%` : ' '}</p>
-          </div>
-          <div>
-            <p className="metrica__numero">{painel?.semanas_seguidas ?? '–'}</p>
-            <p className="metrica__rotulo">Semanas seguidas</p>
-            <p className="metrica__apoio">sem faltas</p>
-          </div>
-          <div>
-            <p className="metrica__numero">{painel ? `${meta?.percentual}%` : '–'}</p>
-            <p className="metrica__rotulo">Meta do trimestre</p>
-            <p className={`metrica__apoio nivel nivel--${meta?.nivel ?? 'sem'}`}>{meta?.rotulo ?? ' '}</p>
-          </div>
+        <div className="metricas metricas--tres">
+          <CartaoMetrica
+            icone="check" tom="sucesso" rotulo="Aulas no mês"
+            numero={painel?.compareceu_mes ?? '–'}
+            apoio={painel ? `Constância ${constanciaDoMes(painel.compareceu_mes, painel.reservas_mes)}%` : ' '}
+          />
+          <CartaoMetrica
+            icone="relogio" tom="azul" rotulo="Semanas seguidas"
+            numero={painel?.semanas_seguidas ?? '–'}
+            apoio="sem faltas"
+          />
+          <CartaoMetrica
+            icone="prancheta" tom="violeta" rotulo="Meta do trimestre"
+            numero={painel ? `${meta?.percentual}%` : '–'}
+            apoio={<span className={`nivel nivel--${meta?.nivel ?? 'sem'}`}>{meta?.rotulo ?? ' '}</span>}
+            progresso={meta?.percentual}
+          />
         </div>
         <PlanoSemana versao={linhas?.length ?? 0} />
       </section>

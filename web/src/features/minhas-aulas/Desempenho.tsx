@@ -15,7 +15,7 @@ export function Desempenho({ painel, hoje, children }: { painel: MeuPainel; hoje
           <p className="desempenho__numero">{painel.compareceu_mes} <span>{painel.compareceu_mes === 1 ? 'aula' : 'aulas'}</span></p>
           <p className="desempenho__apoio">com presença confirmada pelo treinador</p>
         </div>
-        <AnelProgresso percentual={constancia} rotuloAria={`Constância de ${constancia}% no mês`} />
+        <AnelProgresso percentual={constancia} rotuloAria={`Constância de ${constancia}% no mês`} tamanho="grande" />
       </div>
       <div className="desempenho__meta">
         <div className="desempenho__meta-linha">

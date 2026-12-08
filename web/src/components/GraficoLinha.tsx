@@ -17,7 +17,7 @@ const TOPO = 10
 const BASE = 101
 
 /** Gráfico de linha/área em SVG (sem dependência). Cada ponto tem seu valor lido por texto, não só pelo desenho. */
-export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie }: {
+export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie, marco, rotuloMarco }: {
   pontos: PontoLinha[]
   maximo: number
   legenda: string
@@ -25,6 +25,10 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie }
   sufixo?: string
   /** Quando dado, mostra uma legenda (bolinha + nome) acima do gráfico. */
   nomeSerie?: string
+  /** Linha de referência tracejada (ex.: o plano semanal do aluno). */
+  marco?: number | null
+  /** Texto abaixo do gráfico para o marco (padrão: "Meta: {marco}{sufixo}"). */
+  rotuloMarco?: string
 }) {
   if (pontos.length === 0) {
     return <p className="grafico-linha__vazio">Ainda não há dados nesse período.</p>
@@ -41,6 +45,7 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie }
   const primeiro = coords[0]
   const ultimo = coords[coords.length - 1]
   const area = primeiro && ultimo ? `${linha} L${ultimo.x},${BASE} L${primeiro.x},${BASE} Z` : linha
+  const yMarco = marco ? BASE - Math.min(1, marco / topo) * (BASE - TOPO) : null
 
   return (
     <figure className="grafico-linha">
@@ -54,6 +59,9 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie }
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
           <line key={f} className="grafico-linha__grade" x1={MARGEM_ESQUERDA} x2={LARGURA} y1={BASE - f * (BASE - TOPO)} y2={BASE - f * (BASE - TOPO)} />
         ))}
+        {yMarco !== null && (
+          <line className="grafico-linha__marco" x1={MARGEM_ESQUERDA} x2={LARGURA} y1={yMarco} y2={yMarco} />
+        )}
         <path className="grafico-linha__area" d={area} />
         <path className="grafico-linha__traco" d={linha} />
         {coords.map((c) => (
@@ -70,6 +78,11 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie }
           </li>
         ))}
       </ul>
+      {marco ? (
+        <figcaption className="grafico-linha__marco-legenda">
+          <span className="grafico-linha__marco-traco" aria-hidden="true" /> {rotuloMarco ?? `Meta: ${marco}${sufixo}`}
+        </figcaption>
+      ) : null}
       <ul className="sr-only">
         {pontos.map((p) => <li key={p.rotulo}>{p.texto}</li>)}
       </ul>

@@ -618,6 +618,7 @@
 /* ------------------------------------------------------------ treinos */
 .semana-treinos { display: grid; gap: 10px; }
 .dia-treino {
+  position: relative;
   display: grid;
   align-content: start;
   justify-items: start;
@@ -635,6 +636,17 @@
 .dia-treino:hover { box-shadow: 0 0 0 1px var(--cor-tinta); }
 .dia-treino--vazio { background: var(--cor-superficie-2); }
 .dia-treino[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--cor-tinta); }
+/* Mesma faixa de 3px no topo que a Chamada usa pra escanear o estado sem ler o chip
+   (publicado=ciano, rascunho=âmbar, sem treino=neutro). */
+.dia-treino::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--color-cyan);
+}
+.dia-treino--rascunho::before { background: var(--color-amber); }
+.dia-treino--vazio::before { background: var(--cor-linha-forte); }
 .dia-treino__dia {
   font-size: var(--t-legenda);
   font-weight: 600;

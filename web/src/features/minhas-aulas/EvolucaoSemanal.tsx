@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BarrasSemanais } from '../../components/BarrasSemanais'
+import { GraficoLinha } from '../../components/GraficoLinha'
 import { buscarMeuPlano, buscarMinhasSemanas, type SemanaDoAluno } from './api'
 
 const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`
@@ -22,12 +22,13 @@ export function EvolucaoSemanal({ versao = 0 }: { versao?: number }) {
   return (
     <section className="evolucao" aria-labelledby="titulo-evolucao">
       <h3 className="evolucao__titulo" id="titulo-evolucao">Suas últimas {semanas.length} semanas</h3>
-      <BarrasSemanais
+      <GraficoLinha
         legenda="Aulas com presença por semana"
+        nomeSerie="Presenças"
         maximo={maximo}
         marco={plano}
         rotuloMarco={plano ? `Seu plano: ${plano} por semana` : undefined}
-        barras={semanas.map((s, i) => ({
+        pontos={semanas.map((s, i) => ({
           rotulo: dm(s.semana_inicio),
           valor: s.compareceu,
           atual: i === semanas.length - 1,

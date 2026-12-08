@@ -16,7 +16,7 @@ export function CartaoMetrica({ icone, rotulo, numero, apoio, tom = 'neutro', pr
   icone: NomeIcone
   rotulo: string
   numero: ReactNode
-  apoio: string
+  apoio: ReactNode
   tom?: TomMetrica
   progresso?: number
   destaque?: boolean

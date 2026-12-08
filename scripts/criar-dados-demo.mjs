@@ -37,6 +37,10 @@ const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
 if (flag === '--remover') {
   if (!existsSync(MANIFESTO)) { console.log('Nada pra remover (manifesto não existe).'); process.exit(0) }
   const m = JSON.parse(readFileSync(MANIFESTO, 'utf8'))
+  for (const id of m.sessaoIds ?? []) {
+    const { error } = await admin.from('sessoes').delete().eq('id', id)
+    if (error) console.error('falhou ao remover sessão', id, error.message)
+  }
   for (const t of m.turmaIds ?? []) {
     const { error } = await admin.from('turmas').delete().eq('id', t)
     if (error) console.error('falhou ao remover turma', t, error.message)
@@ -77,8 +81,9 @@ const TURMAS = [
   { nome: 'HIIT', dia_semana: 5, hora_inicio: '19:00', duracao_min: 45, vagas: 12 },
 ]
 
-// Vídeo opcional: passe uma URL de verdade como 3º argumento (este script nunca inventa um link).
-const videoUrl = process.argv[4] ?? null
+// Vídeo opcional: passe uma URL de verdade como 2º argumento, no lugar de --remover
+// (este script nunca inventa um link).
+const videoUrl = flag && flag !== '--remover' ? flag : null
 
 const alunoIds = []
 for (const a of ALUNOS) {
@@ -106,8 +111,24 @@ const { error: eSessoes } = await admin.rpc('gerar_sessoes')
 if (eSessoes) console.error('Aviso: gerar_sessoes falhou —', eSessoes.message, '(as turmas foram criadas; o cron diário ainda gera as aulas)')
 else console.log('Aulas geradas a partir das turmas novas.')
 
-const hoje = new Date()
-const dataTreino = hoje.toISOString().slice(0, 10)
+// Data de "hoje" no fuso do estúdio (não UTC): gerar_sessoes só cobre o dia da semana de cada
+// turma, que pode não ser hoje — por isso criamos também uma aula avulsa pra hoje aparecer
+// na hora no Início (e ser onde o treino do dia e o vídeo ficam visíveis).
+const dataTreino = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+const sessaoIds = []
+{
+  const { data, error } = await admin.from('sessoes').insert({
+    turma_id: turmaIds[0],
+    inicia_em: `${dataTreino}T18:30:00-03:00`,
+    vagas: TURMAS[0].vagas,
+  }).select('id').single()
+  if (error) console.error('Aviso: não consegui criar a aula de hoje —', error.message)
+  else {
+    sessaoIds.push(data.id)
+    console.log(`Aula extra hoje às 18:30 (${TURMAS[0].nome}), pra aparecer no Início na hora.`)
+  }
+}
+
 const treinoIds = []
 {
   const { data, error } = await admin.from('treinos').insert({
@@ -122,5 +143,5 @@ const treinoIds = []
   console.log(`Treino: publicado em ${dataTreino}${videoUrl ? ' (com vídeo)' : ' (sem vídeo — passe a URL como 3º argumento se quiser)'}`)
 }
 
-writeFileSync(MANIFESTO, JSON.stringify({ alunoIds, turmaIds, treinoIds }, null, 2))
+writeFileSync(MANIFESTO, JSON.stringify({ alunoIds, turmaIds, sessaoIds, treinoIds }, null, 2))
 console.log(`\nPronto. Para desfazer: node scripts/criar-dados-demo.mjs ${arquivoEnv} --remover`)

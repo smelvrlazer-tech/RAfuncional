@@ -61,9 +61,10 @@ export function Rotas() {
           <Route path="/notificacoes" element={<Notificacoes />} />
           <Route path="/perfil" element={<Perfil />} />
           <Route path="/guia" element={<GuiaUso />} />
+          {/* A barra de abas continua visível aqui também; a própria barra de ação fica
+              por cima dela (ver .app-aluno .barra-acao em refinamento-final.css). */}
+          <Route path="/sessao/:id" element={<DetalheSessao />} />
         </Route>
-        {/* O detalhe tem a própria barra de ação fixa; sem a barra de abas. */}
-        <Route path="/sessao/:id" element={<DetalheSessao />} />
       </Route>
       <Route path="*" element={<NaoEncontrada />} />
     </Routes>

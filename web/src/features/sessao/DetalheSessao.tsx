@@ -8,7 +8,7 @@ import {
 } from '../../lib/datetime'
 import { mensagemErro } from '../../lib/erros'
 import { estadoSessao, fracaoOcupada, proximaComVaga, tempoParaFechar, textoVagas } from '../../lib/estadoSessao'
-import { blocosDoTreino, descreverVideo } from '../../lib/texto'
+import { blocosDoTreino, descreverVideo, miniaturaYoutube } from '../../lib/texto'
 import type { LinhaAgenda } from '../../lib/tipos'
 import { enderecoNoPainel } from '../../lib/rotas'
 import { useAoFocar } from '../../lib/useFoco'
@@ -19,10 +19,28 @@ import { Coach } from '../../components/Coach'
 import { AcoesSessao } from './AcoesSessao'
 import { QuemVai } from './QuemVai'
 
-/** Vídeo do treino: o treino é presencial, então a demonstração é só um link discreto. */
+/** Vídeo do treino: o treino é presencial, então a demonstração é só um complemento.
+ * Link do YouTube ganha a miniatura real (sem incorporar o player de terceiros); os demais
+ * (Instagram, Google Drive, outros) continuam como um link discreto — não há uma API pública
+ * de miniatura pra eles sem autenticação. */
 function BlocoVideo({ url }: { url: string }) {
   const info = descreverVideo(url)
   if (!info.seguro) return null
+  const miniatura = miniaturaYoutube(url)
+  if (miniatura) {
+    return (
+      <a className="video-miniatura" href={url} target="_blank" rel="noopener noreferrer">
+        <span className="video-miniatura__capa">
+          <img src={miniatura} alt="" loading="lazy" className="video-miniatura__imagem" />
+          <span className="video-miniatura__play" aria-hidden="true"><Icone nome="play" tamanho={20} /></span>
+        </span>
+        <span className="video-miniatura__legenda">
+          Ver demonstração em vídeo
+          <span className="video-miniatura__plataforma">{info.plataforma} <span className="sr-only">(abre em nova aba)</span> ↗</span>
+        </span>
+      </a>
+    )
+  }
   return (
     <a className="video" href={url} target="_blank" rel="noopener noreferrer">
       <span className="video__play" aria-hidden="true"><Icone nome="play" tamanho={14} /></span>
