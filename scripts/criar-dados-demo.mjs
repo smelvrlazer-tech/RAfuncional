@@ -93,7 +93,7 @@ for (const a of ALUNOS) {
   const id = data.user.id
   // Não existe trigger que crie a linha em "perfis" ao criar o usuário no Auth — é preciso inserir.
   const { error: e2 } = await admin.from('perfis')
-    .upsert({ id, nome: a.nome, telefone: a.telefone, papel: 'aluno', ativo: true, plano_aulas_semana: a.plano }, { onConflict: 'id' })
+    .upsert({ id, nome: a.nome, telefone: a.telefone, papel: 'aluno', ativo: true, plano_aulas_semana: a.plano, is_demo: true }, { onConflict: 'id' })
   if (e2) throw e2
   alunoIds.push(id)
   console.log(`Aluno: ${a.nome} (${email})`)
@@ -101,7 +101,7 @@ for (const a of ALUNOS) {
 
 const turmaIds = []
 for (const t of TURMAS) {
-  const { data, error } = await admin.from('turmas').insert({ ...t, ativa: true }).select('id').single()
+  const { data, error } = await admin.from('turmas').insert({ ...t, ativa: true, is_demo: true }).select('id').single()
   if (error) throw error
   turmaIds.push(data.id)
   console.log(`Turma: ${t.nome}`)
@@ -137,6 +137,7 @@ const treinoIds = []
     descricao: '4 séries: 12 agachamentos, 10 flexões, 15 afundos (cada perna), 30s de prancha. Descanse 1 min entre as séries.',
     video_url: videoUrl,
     publicado_em: new Date().toISOString(),
+    is_demo: true,
   }).select('id').single()
   if (error) throw error
   treinoIds.push(data.id)

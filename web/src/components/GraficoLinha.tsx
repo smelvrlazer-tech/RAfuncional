@@ -12,7 +12,9 @@ export interface PontoLinha {
 const LARGURA = 320
 const ALTURA = 125
 const MARGEM_ESQUERDA = 24
-const MARGEM_DIREITA = 10
+// Pouquíssima margem à direita (só o raio do ponto, pra não cortar o círculo): a grade já ia
+// até o fim (x2=LARGURA), mas o último ponto parava antes — a linha "não chegava no final".
+const MARGEM_DIREITA = 5
 const TOPO = 10
 const BASE = 101
 
@@ -46,6 +48,9 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie, 
   const ultimo = coords[coords.length - 1]
   const area = primeiro && ultimo ? `${linha} L${ultimo.x},${BASE} L${primeiro.x},${BASE} Z` : linha
   const yMarco = marco ? BASE - Math.min(1, marco / topo) * (BASE - TOPO) : null
+  // Com muitos pontos (ex.: 30 dias), rotular todo mundo vira ilegível — mostra só alguns,
+  // sempre espaçados, mais o mais recente; os pontos no desenho continuam todos, um por dia.
+  const passoRotulo = Math.max(1, Math.ceil(pontos.length / 8))
 
   return (
     <figure className="grafico-linha">
@@ -64,17 +69,17 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie, 
         )}
         <path className="grafico-linha__area" d={area} />
         <path className="grafico-linha__traco" d={linha} />
-        {coords.map((c) => (
-          <circle key={c.ponto.rotulo} className={`grafico-linha__ponto ${c.ponto.atual ? 'grafico-linha__ponto--atual' : ''}`}
+        {coords.map((c, i) => (
+          <circle key={`${c.ponto.rotulo}-${i}`} className={`grafico-linha__ponto ${c.ponto.atual ? 'grafico-linha__ponto--atual' : ''}`}
             cx={c.x} cy={c.y} r={c.ponto.atual ? 4.5 : 3}>
             <title>{c.ponto.texto}</title>
           </circle>
         ))}
       </svg>
       <ul className="grafico-linha__rotulos" aria-hidden="true">
-        {pontos.map((p) => (
-          <li key={p.rotulo} className={p.atual ? 'grafico-linha__rotulo--atual' : ''}>
-            {p.valor}{sufixo}<br />{p.rotulo}
+        {pontos.map((p, i) => (
+          <li key={`${p.rotulo}-${i}`} className={p.atual ? 'grafico-linha__rotulo--atual' : ''}>
+            {(i % passoRotulo === 0 || i === pontos.length - 1) && <>{p.valor}{sufixo}<br />{p.rotulo}</>}
           </li>
         ))}
       </ul>
@@ -84,7 +89,7 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie, 
         </figcaption>
       ) : null}
       <ul className="sr-only">
-        {pontos.map((p) => <li key={p.rotulo}>{p.texto}</li>)}
+        {pontos.map((p, i) => <li key={`${p.rotulo}-${i}`}>{p.texto}</li>)}
       </ul>
     </figure>
   )

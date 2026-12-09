@@ -9,6 +9,7 @@ import { supabase } from '../../lib/supabase'
 import { useInstalacao } from '../../pwa'
 import { CartaoAparencia } from './CartaoAparencia'
 import { CartaoAvisos } from './CartaoAvisos'
+import { CartaoDadosDemo } from './CartaoDadosDemo'
 import { CartaoTrocarSenha } from './TrocarSenha'
 
 export function Perfil() {
@@ -125,6 +126,8 @@ export function Perfil() {
         <CartaoAparencia />
 
         <CartaoAvisos />
+
+        <CartaoDadosDemo />
 
       {/* Já instalado é o padrão: não ocupa espaço. O cartão só aparece quando há o que fazer. */}
       {!instalacao.instalado && (

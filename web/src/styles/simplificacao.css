@@ -127,8 +127,10 @@
 .grafico-linha__amostra { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--color-violet, var(--cor-acento-texto)); }
 .grafico-linha__vazio { color: var(--cor-texto-suave); font-size: var(--t-pequeno); }
 /* Mantém a proporção do viewBox (320x125): sem isso, em cartões largos o SVG esticava só
-   na horizontal (preserveAspectRatio="none" antigo) e os pontos redondos viravam ovais. */
-.grafico-linha__svg { display: block; width: 100%; aspect-ratio: 320 / 125; overflow: visible; }
+   na horizontal (preserveAspectRatio="none" antigo) e os pontos redondos viravam ovais.
+   O max-width trava o tamanho (senão, em cartões largos do computador, a altura — presa
+   à mesma proporção — crescia junto e o gráfico ficava enorme). */
+.grafico-linha__svg { display: block; width: 100%; max-width: 400px; aspect-ratio: 320 / 125; overflow: visible; }
 .grafico-linha__grade { stroke: var(--cor-linha); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.8; }
 .grafico-linha__eixo { fill: var(--cor-texto-suave); font-size: 10px; font-weight: 600; font-family: var(--fonte-texto); }
 /* Violeta pedido especificamente pra este gráfico, diferenciando de ciano/verde-lima
@@ -166,8 +168,11 @@
 .frequencia-estudio__periodo select:hover { border-color: var(--cor-linha-forte); }
 .frequencia-estudio__periodo select:focus-visible { outline: none; border-color: var(--cor-foco); box-shadow: var(--brilho-foco); }
 /* Duas colunas de mesma largura (não 60/40) — pedido explícito depois de ver o card
-   "Frequência do estúdio" excessivamente horizontal e o gráfico achatado. */
-@media (min-width: 900px) { .frequencia-estudio:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } }
+   "Frequência do estúdio" excessivamente horizontal e o gráfico achatado. Sempre (não só
+   quando há um segundo cartão): "Precisa de atenção" agora sempre renderiza — com um
+   estado de "tudo certo" quando a lista vem vazia — pra nunca sobrar uma coluna só
+   esticando o gráfico. */
+@media (min-width: 900px) { .frequencia-estudio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } }
 .atencao { list-style: none; margin: 0 0 var(--espaco-2); padding: 0; display: grid; }
 .atencao__item { display: flex; align-items: flex-start; gap: 10px; padding: var(--espaco-2) 0; border-bottom: 1px solid var(--cor-linha); }
 .atencao__item:last-child { border-bottom: 0; }

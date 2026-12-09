@@ -56,6 +56,14 @@ export interface SemanaEstudio {
   compareceu: number
 }
 
+export interface DiaEstudio {
+  dia: string
+  aulas: number
+  vagas: number
+  confirmados: number
+  compareceu: number
+}
+
 export interface AlunoEmAtencao {
   aluno_id: string
   nome: string
@@ -69,6 +77,13 @@ export async function buscarEstudioSemanal(semanas = 8): Promise<SemanaEstudio[]
   const { data, error } = await supabase.rpc('treinador_estudio_semanal', { p_semanas: semanas })
   if (error) throw error
   return (data ?? []) as SemanaEstudio[]
+}
+
+/** Ocupação dos últimos dias, um ponto por dia (exige a migration 0023; sem ela, lança erro). */
+export async function buscarEstudioDiario(dias = 7): Promise<DiaEstudio[]> {
+  const { data, error } = await supabase.rpc('treinador_estudio_diario', { p_dias: dias })
+  if (error) throw error
+  return (data ?? []) as DiaEstudio[]
 }
 
 export async function buscarAlunosAtencao(): Promise<AlunoEmAtencao[]> {

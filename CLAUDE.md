@@ -28,7 +28,7 @@ npm run build
 
 ## Como verificar telas (aprendido no caminho)
 - O Pedro quer **prova visual real**, não relato. Use um navegador de verdade.
-- `resize_window` da extensão do Chrome **não funciona**; para largura de celular use o painel embutido (`mcp__Claude_Browser__*`, confira `innerWidth`) ou o seletor "Ver como Celular" do próprio app (iframe de 390px).
+- `resize_window` da extensão do Chrome **não funciona**; para largura de celular use o painel embutido (`mcp__Claude_Browser__*`, confira `innerWidth`). O seletor "Ver como Celular/Computador" do próprio app foi removido em 09/12/2026 (atrapalhava o uso real, sobrepondo outros elementos) — não recriar.
 - Faça também uma auditoria de overflow por JS (`scrollWidth` vs `innerWidth`).
 - Capturas de tela da extensão às vezes saem cortadas/ladrilhadas: confie no DOM e nas medidas, não só no print.
 - Em grids, itens precisam de `min-width: 0` (já aplicado em `.tela > *` e `.tela-treinador > *`).

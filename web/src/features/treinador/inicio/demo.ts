@@ -1,7 +1,7 @@
 import type { AulaTreinador } from '../painel/api'
 import type { LinhaRelatorio } from '../alunos/api'
 import type { ColegaConfirmado } from '../../../lib/inicio'
-import type { SemanaEstudio, AlunoEmAtencao } from './api'
+import type { SemanaEstudio, DiaEstudio, AlunoEmAtencao } from './api'
 
 /**
  * Só pra visualizar a tela preenchida (pedido do Pedro: "ver como vão ficar os gráficos e
@@ -66,6 +66,25 @@ export function estudioSemanalDemo(): SemanaEstudio[] {
     confirmados: Math.round((p / 100) * 180),
     compareceu: Math.round((p / 100) * 180 * 0.9),
   }))
+}
+
+/** Uma ocupação "ondulada" plausível por dia, pro filtro de 1 semana/1 mês ter sempre `dias` pontos. */
+export function estudioDiarioDemo(dias: number): DiaEstudio[] {
+  const hoje = Date.parse('2026-12-09')
+  return Array.from({ length: dias }, (_, i) => {
+    const d = new Date(hoje - (dias - 1 - i) * 86400000)
+    const diaSemana = d.getUTCDay()
+    // Fins de semana com menos aulas/ocupação, igual um estúdio de verdade.
+    const vagas = diaSemana === 0 ? 0 : diaSemana === 6 ? 20 : 60
+    const p = diaSemana === 6 ? 55 : 60 + Math.round(15 * Math.sin(i / 2))
+    return {
+      dia: d.toISOString().slice(0, 10),
+      aulas: vagas > 0 ? Math.round(vagas / 20) : 0,
+      vagas,
+      confirmados: Math.round((p / 100) * vagas),
+      compareceu: Math.round((p / 100) * vagas * 0.9),
+    }
+  })
 }
 
 export function alunosAtencaoDemo(): AlunoEmAtencao[] {
