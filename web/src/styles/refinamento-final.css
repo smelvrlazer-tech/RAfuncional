@@ -270,7 +270,9 @@
     padding-bottom: 12px;
   }
   .nav-inferior {
-    z-index: 1100;
+    /* Acima até do selo "Powered by Netlify" (iframe fixo, z-index 2147483645
+       no plano grátis) pra ele nunca tampar as abas de verdade do app. */
+    z-index: 2147483646;
     padding: 5px 10px calc(7px + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 -10px 26px rgba(0,0,0,.18);
     backdrop-filter: blur(14px);

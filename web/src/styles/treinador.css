@@ -487,7 +487,7 @@
 .veu {
   position: fixed;
   inset: 0;
-  z-index: 1100;
+  z-index: 2147483647; /* acima do .nav-inferior (ver refinamento-final.css) */
   display: grid;
   place-items: center;
   padding: 16px;
