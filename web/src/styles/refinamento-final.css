@@ -351,7 +351,9 @@
 @media (max-width: 899px) {
   .lateral__nav {
     position: fixed;
-    z-index: 30;
+    /* Acima até do selo "Powered by Netlify" (iframe fixo, z-index 2147483645
+       no plano grátis) pra ele nunca tampar as abas de verdade do app. */
+    z-index: 2147483646;
     left: 0;
     right: 0;
     bottom: 0;
