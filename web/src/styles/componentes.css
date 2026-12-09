@@ -436,7 +436,9 @@
 /* ------------------------------------------------------------ ver como celular / computador */
 .visao {
   position: fixed;
-  z-index: 60;
+  /* Acima até do selo "Powered by Netlify" (iframe fixo no canto inferior direito,
+     z-index 2147483645 no plano grátis), que fica bem onde este botão mora. */
+  z-index: 2147483646;
   right: 16px;
   bottom: 16px;
   display: flex;

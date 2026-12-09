@@ -126,7 +126,9 @@
 .grafico-linha__legenda { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: var(--t-legenda); color: var(--cor-texto-suave); }
 .grafico-linha__amostra { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--color-violet, var(--cor-acento-texto)); }
 .grafico-linha__vazio { color: var(--cor-texto-suave); font-size: var(--t-pequeno); }
-.grafico-linha__svg { width: 100%; height: 125px; overflow: visible; }
+/* Mantém a proporção do viewBox (320x125): sem isso, em cartões largos o SVG esticava só
+   na horizontal (preserveAspectRatio="none" antigo) e os pontos redondos viravam ovais. */
+.grafico-linha__svg { display: block; width: 100%; aspect-ratio: 320 / 125; overflow: visible; }
 .grafico-linha__grade { stroke: var(--cor-linha); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.8; }
 .grafico-linha__eixo { fill: var(--cor-texto-suave); font-size: 10px; font-weight: 600; font-family: var(--fonte-texto); }
 /* Violeta pedido especificamente pra este gráfico, diferenciando de ciano/verde-lima

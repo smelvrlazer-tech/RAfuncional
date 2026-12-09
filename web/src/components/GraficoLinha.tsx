@@ -52,7 +52,7 @@ export function GraficoLinha({ pontos, maximo, legenda, sufixo = '', nomeSerie, 
       {nomeSerie && (
         <p className="grafico-linha__legenda"><span className="grafico-linha__amostra" aria-hidden="true" /> {nomeSerie}</p>
       )}
-      <svg className="grafico-linha__svg" role="img" aria-label={legenda} viewBox={`0 0 ${LARGURA} ${ALTURA}`} preserveAspectRatio="none">
+      <svg className="grafico-linha__svg" role="img" aria-label={legenda} viewBox={`0 0 ${LARGURA} ${ALTURA}`}>
         {[0, 0.5, 1].map((f) => (
           <text key={f} className="grafico-linha__eixo" x={0} y={BASE - f * (BASE - TOPO) - 2}>{Math.round(topo * f)}{sufixo}</text>
         ))}
